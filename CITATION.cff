@@ -9,6 +9,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-3965-4760"
 license: MIT
 version: "1.0.0"
+doi: "10.5281/zenodo.24972627"
 keywords:
   - micropolar fluid
   - Couette flow
@@ -23,4 +24,4 @@ preferred-citation:
   title: "Torque of a micropolar fluid in circular Couette flow with velocity and microrotation slip"
   journal: "Journal of the Brazilian Society of Mechanical Sciences and Engineering"
   year: 2026
-  notes: "Under review (revised version). DOI to be added."
+  notes: "Under review (revised version)."

@@ -2,7 +2,7 @@
 
 Python scripts, recorded outputs and figure data for the paper
 
-> M. Ş. Demir, *Torque of a micropolar fluid in circular Couette flow with velocity and microrotation slip*, Journal of the Brazilian Society of Mechanical Sciences and Engineering (under review, revised version). Archived release: DOI [DOI].
+> M. Ş. Demir, *Torque of a micropolar fluid in circular Couette flow with velocity and microrotation slip*, Journal of the Brazilian Society of Mechanical Sciences and Engineering (under review, revised version). Archived release: https://doi.org/10.5281/zenodo.24972627 (all versions: https://doi.org/10.5281/zenodo.24972626).
 
 ## What the paper is about
 
@@ -157,7 +157,7 @@ Two scripts depend on run time or resources: the Monte Carlo part (c2) of `resul
 
 ## Citation
 
-Please cite the paper and the archived release (see `CITATION.cff`). Preferred citation: M. Ş. Demir, *Torque of a micropolar fluid in circular Couette flow with velocity and microrotation slip*, Journal of the Brazilian Society of Mechanical Sciences and Engineering, 2026, DOI [DOI].
+Please cite the paper and the archived release (see `CITATION.cff`). Preferred citation: M. Ş. Demir, *Torque of a micropolar fluid in circular Couette flow with velocity and microrotation slip*, Journal of the Brazilian Society of Mechanical Sciences and Engineering, 2026. Code and data: https://doi.org/10.5281/zenodo.24972627.
 
 ## Licence
 
