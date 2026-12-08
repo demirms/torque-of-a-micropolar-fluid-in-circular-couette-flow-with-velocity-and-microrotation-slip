@@ -1,0 +1,45 @@
+Parameters: kappa=2.0, Dm=0.5, lm=2.0, ls2 = Dm*ls1; evaluation grid of 2001 points
+
+A) Closed form in double precision vs mpmath (50 digits), at 41 points
+  ls1=0.00: max|dv|=2.2e-16  max|dpsi|=5.6e-16  G(mp)=-4.07194606184467  G(double)=-4.071946061844672
+  ls1=0.10: max|dv|=2.2e-16  max|dpsi|=4.4e-16  G(mp)=-2.93035221585717  G(double)=-2.930352215857167
+  ls1=0.50: max|dv|=1.1e-16  max|dpsi|=3.3e-16  G(mp)=-1.39526182845962  G(double)=-1.395261828459622
+  ls1=1.00: max|dv|=1.1e-16  max|dpsi|=1.1e-16  G(mp)=-0.847410824719163  G(double)=-0.847410824719163
+
+B) solve_bvp tol=1e-08 (initial mesh of 11 nodes): verification table
+  ls1   nodes  max|v_an-v_num|(grid)   max|psi_an-psi_num|(grid)    max|dv|(nodes) max|dpsi|(nodes)  G_num(1)      G_num(1.5)    G_num(kap)    G_closed
+  0.00    361    4.98e-13                2.60e-11                    2.03e-13      5.26e-12     -4.0719461  -4.0719461  -4.0719461  -4.0719461
+  0.10    340    2.38e-12                2.44e-11                    2.33e-13      4.20e-12     -2.9303522  -2.9303522  -2.9303522  -2.9303522
+  0.50    317    4.33e-13                1.19e-11                    2.57e-13      2.58e-12     -1.3952618  -1.3952618  -1.3952618  -1.3952618
+  1.00    303    2.33e-13                8.87e-12                    2.33e-13      2.94e-12     -0.8474108  -0.8474108  -0.8474108  -0.8474108
+
+B) solve_bvp tol=1e-10 (initial mesh of 11 nodes): verification table
+  ls1   nodes  max|v_an-v_num|(grid)   max|psi_an-psi_num|(grid)    max|dv|(nodes) max|dpsi|(nodes)  G_num(1)      G_num(1.5)    G_num(kap)    G_closed
+  0.00   1547    3.49e-15                6.33e-14                    7.77e-16      1.36e-14     -4.0719461  -4.0719461  -4.0719461  -4.0719461
+  0.10   1500    1.89e-15                4.95e-14                    7.77e-16      1.04e-14     -2.9303522  -2.9303522  -2.9303522  -2.9303522
+  0.50   1437    7.22e-16                2.80e-14                    7.22e-16      6.77e-15     -1.3952618  -1.3952618  -1.3952618  -1.3952618
+  1.00   1380    6.11e-16                2.13e-14                    5.55e-16      5.90e-15     -0.8474108  -0.8474108  -0.8474108  -0.8474108
+
+C) Chebyshev collocation: resolution independence (ls1 = 0.1) and N = 32 for all ls1
+  N    max|v_an-v_ch|  max|psi_an-psi_ch|  G_ch(1)            G_ch(kap)          |G_ch(1)-G_closed|
+    6    8.09e-06        8.15e-05          -2.93017202286460  -2.93037484421248  1.8e-04
+    8    2.46e-07        1.94e-06          -2.93034671212923  -2.93034931669985  5.5e-06
+   12    2.91e-10        1.28e-09          -2.93035221044454  -2.93035220939197  5.4e-09
+   16    3.21e-13        1.09e-12          -2.93035221585153  -2.93035221584892  5.6e-12
+   24    2.48e-13        2.70e-12          -2.93035221585788  -2.93035221585757  7.1e-13
+   32    1.32e-12        9.10e-12          -2.93035221585624  -2.93035221585596  9.3e-13
+   48    3.48e-11        8.56e-11          -2.93035221579284  -2.93035221579434  6.4e-11
+   64    1.20e-10        4.42e-10          -2.93035221562461  -2.93035221561818  2.3e-10
+
+  ls1   max|v_an-v_ch|  max|psi_an-psi_ch|  (N=32)
+  0.00    2.26e-12        1.80e-11
+  0.10    1.32e-12        9.10e-12
+  0.50    8.92e-12        3.65e-12
+  1.00    1.47e-13        5.45e-14
+
+D) Newtonian limit: Dm = 1e-9, ls1 = 0.2, ls2 = Dm*ls1 ; comparison with the Newtonian closed form
+  A=-0.166666666667  B=0.833333333333
+  max|v_closed(Dm=1e-9) - v_Newton| = 1.38e-10
+  max|v_bvp(tol=1e-8)     - v_Newton| = 1.40e-10 (grid), 1.39e-10 (nodes)
+  max|v_bvp(tol=1e-10)    - v_Newton| = 1.38e-10 (grid)
+  max|v_cheb(N=32)        - v_Newton| = 1.39e-10

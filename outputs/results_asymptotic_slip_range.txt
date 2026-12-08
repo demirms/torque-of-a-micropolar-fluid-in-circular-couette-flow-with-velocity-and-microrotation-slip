@@ -1,0 +1,114 @@
+Asymptotic torque, Eqs. (25)-(26): range of the velocity slip length and narrow-gap scalings
+==========================================================================================
+Note: ExactSlipSolution and the asymptotic functions are copied verbatim from results_large_lm_narrow_gap.py; error = |G_as/G_exact - 1|; q = lambda_m sqrt((2+Dm)/(1+Dm)).
+
+(a) Reproduction of the dense scan of results_large_lm_narrow_gap.py
+   dense scan, two-term error >= 0.1: largest q(kappa-1) = 6.91
+   dense scan, two-term error >= 0.01: largest q(kappa-1) = 15.47
+   dense scan, two-term error >= 0.001: largest q(kappa-1) = 38.87
+   dense scan, one-term error >= 0.1: largest q(kappa-1) = 19.48
+   dense scan, one-term error >= 0.01: largest q(kappa-1) = 194.80
+   dense scan definition: W and Z; no slip and reference slip (lambda_s1,i = lambda_s1,o = 0.1, lambda_s2,i = lambda_s2,o = 0.05); Dm in [0.1, 0.5, 2.0]; kappa in [1.01, 1.02, 1.05, 1.1, 1.25, 2, 4]; lambda_m = logspace(0.3, 3.3, 61) (1.995 ... 1995); 5124 points.
+   values quoted in Sect. 4: 15.5 / 195; reproduced 15.47 / 194.80 (two-term 0.1 % threshold: 38.87)
+
+(b) Slip range: scan of lambda_s1 with equal wall slip
+   50400 points; lambda_m = logspace(0.3, 4.0, 75) = 1.995 ... 10000.0; kappa in [1.01, 1.02, 1.05, 1.1, 1.25, 2, 4]; Dm in [0.1, 0.5, 2.0]; lambda_s2 in [0.0, 0.05]; conditions W, Z
+
+   Threshold table (worst case over all lambda_s2, conditions, Dm, kappa; lambda_m 2 ... 1e4):
+      ls1 | two-term 1% two-term 0.1% one-term 1% | not (not reached on the grid: >)
+        0 |       12.29         34.64      194.80 | -
+     0.01 |       13.79         38.87      218.57 | -
+     0.03 |       15.47         43.61      218.57 | -
+      0.1 |       19.48         61.60      275.16 | -
+      0.3 |       34.64        109.54      436.10 | -
+        1 |       87.01        275.16      976.32 | -
+        3 |      245.24        775.52     2452.40 | -
+       10 |      775.52       2452.40     7755.16 | -
+
+   Same, restricted to lambda_m <= 2000 (range of the control grid; same kappa and Dm):
+      ls1 | two-term 1% two-term 0.1% one-term 1% | not
+        0 |       12.29         34.64      194.80 | not reached: [False, False, True]
+     0.01 |       13.79         38.87      218.57 | -
+     0.03 |       15.47         43.61      218.57 | -
+      0.1 |       19.48         61.60      275.16 | -
+      0.3 |       34.64        109.54      436.10 | -
+        1 |       87.01        275.16      976.32 | -
+        3 |      245.24        775.52     2452.40 | -
+       10 |      775.52       2452.40     6911.79 | not reached: [False, False, True]
+
+   Thresholds versus lambda_s2 (lambda_s1 x lambda_s2; two-term 1% and 0.1% only; lambda_m 2 ... 1e4):
+   lambda_s1 =     0, lambda_s2 =    0: 1%     12.29   0.1%     34.64
+   lambda_s1 =     0, lambda_s2 = 0.05: 1%     10.95   0.1%     24.52
+   lambda_s1 =  0.01, lambda_s2 =    0: 1%     13.79   0.1%     38.87
+   lambda_s1 =  0.01, lambda_s2 = 0.05: 1%     10.95   0.1%     24.52
+   lambda_s1 =  0.03, lambda_s2 =    0: 1%     15.47   0.1%     43.61
+   lambda_s1 =  0.03, lambda_s2 = 0.05: 1%     12.29   0.1%     27.52
+   lambda_s1 =   0.1, lambda_s2 =    0: 1%     19.48   0.1%     61.60
+   lambda_s1 =   0.1, lambda_s2 = 0.05: 1%     15.47   0.1%     38.87
+   lambda_s1 =   0.3, lambda_s2 =    0: 1%     34.64   0.1%    109.54
+   lambda_s1 =   0.3, lambda_s2 = 0.05: 1%     24.52   0.1%     54.90
+   lambda_s1 =     1, lambda_s2 =    0: 1%     87.01   0.1%    275.16
+   lambda_s1 =     1, lambda_s2 = 0.05: 1%     48.93   0.1%     97.63
+   lambda_s1 =     3, lambda_s2 =    0: 1%    245.24   0.1%    775.52
+   lambda_s1 =     3, lambda_s2 = 0.05: 1%     87.01   0.1%    173.62
+   lambda_s1 =    10, lambda_s2 =    0: 1%    775.52   0.1%   2452.40
+   lambda_s1 =    10, lambda_s2 = 0.05: 1%    173.62   0.1%    346.41
+
+   Configuration that sets the threshold (lambda_s1 = 1 and 10, 1%):
+   lambda_s1 = 1: condition W, kappa 4, Dm 2.0, lambda_s2 0.0, lambda_m 25.1, q(kappa-1) = 87.01, h^2 lambda_s1/q = 0.138, err2 = 1.16 %
+   lambda_s1 = 10: condition W, kappa 4, Dm 2.0, lambda_s2 0.0, lambda_m 223.9, q(kappa-1) = 775.52, h^2 lambda_s1/q = 0.155, err2 = 1.10 %
+
+   Scaling test: largest error for h^2 lambda_s1/q <= c and q(kappa-1) > threshold (points with lambda_s1 > 0; all lambda_s2, conditions, Dm, kappa)
+        c | q(kappa-1) > 15.5:      n   max err2 % | q(kappa-1) > 38.9:      n   max err2 %
+    0.003 |                    16528       0.1235 |                    14232       0.0786
+     0.01 |                    19536       0.6019 |                    16540       0.1049
+     0.03 |                    21492       0.7844 |                    17940       0.2188
+      0.1 |                    22908       1.5749 |                    18884       0.7324
+      0.3 |                    23668       5.2386 |                    19340       4.8877
+        1 |                    24112      76.3137 |                    19560      76.3137
+   largest c (from the list): q(kappa-1) > 15.5 and H <= c -> error < 1 %: c = 0.03;  q(kappa-1) > 38.9 and H <= c -> error < 0.1 %: c = 0.003
+   err2 / (1/[q(kappa-1)]^2 + H^2): q(kappa-1) > 15.5, lambda_s1 > 0 (24304 points): min 0, median 0.000293, max 1.26e+03
+   H >= 0.1 and q(kappa-1) > 15.5 (1396 points): err2 range 0.0000 ... 736272.309 %; err2/H^2 range 0 ... 1.26e+03
+   Threshold/lambda_s1 (two-term 1%): 1: 87.0, 3: 81.7, 10: 77.6
+   Largest lambda_s1 that does NOT exceed the thresholds (15.5 / 38.9 / 195) (all three): 0; for the two-term 1 % only: 0.03; for the two-term 0.1 % only: 0.01
+
+(c) Perfect velocity slip (lambda_s2 = 0.05, kappa = 2, Dm = 0.5)
+      lm     ls1 |       G exact plateau (22) as plateau exact(oo) | G/plateau(22) |        G_Eq25     G25/G    F/(q A0)
+      30    1000 | -6.103944e-03  -4.895632e-03   -4.895326e-03 |     1.24681 |  1.553644e-04   -0.0255     -6.7198
+      30      oo | -4.895326e-03  -4.895632e-03   -4.895326e-03 |     0.99994 |      Eq.(25): 1/|G| -> infinity (G -> 0)
+     100    1000 | -1.565862e-03  -5.773909e-04   -5.773896e-04 |     2.71196 | -4.315349e-03    2.7559     -0.7941
+     100      oo | -5.773896e-04  -5.773909e-04   -5.773896e-04 |     1.00000 |      Eq.(25): 1/|G| -> infinity (G -> 0)
+    1000    1000 | -8.966726e-04  -6.564982e-06   -6.564982e-06 |   136.58416 | -8.967505e-04    1.0001     -0.0090
+    1000      oo | -6.564982e-06  -6.564982e-06   -6.564982e-06 |     1.00000 |      Eq.(25): 1/|G| -> infinity (G -> 0)
+   (G exact: condition W, exact solver; plateau (22) as: Gplato_as; G_Eq25: two-term Eq. (25); F/(q A0): ratio of the second term to the leading term.)
+
+(e) Leading-order formulas of Sect. 3.1 against the exact narrow-gap table
+   Rows of results_large_lm_narrow_gap.csv (Dm = 0.5): exact value | leading order | exact/leading
+   kappa    lm   q(k-1) | W-Z % exact  lead  ratio | W-S % exact  lead  ratio | max psi-red % exact  lead  ratio | plateau(ls2=0)/G0 % exact  lead  ratio | plateau(.05)/G0 % exact  lead(ls2=O(1))  ratio | G0/GN0 exact  lead  ratio
+    1.02   100     2.58 |    0.2239  0.2582  0.867 |  12.4864  12.9150  0.967 |   11.1003  12.9150  0.859 |    0.00524   0.00506  1.035 |   0.000615   0.001961  0.314 |   1.4061   1.4114  0.996
+    1.02  1000    25.82 |    0.0258  0.0258  1.000 |   1.3084   1.2915  1.013 |    1.2915   1.2915  1.000 |    0.00050   0.00051  0.987 |   0.000008   0.000020  0.389 |   1.2664   1.2661  1.000
+    1.05   100     6.45 |    0.2584  0.2582  1.001 |   5.4414   5.1763  1.051 |    5.1606   5.1763  0.997 |    0.01170   0.01230  0.952 |   0.001565   0.004762  0.329 |   1.3180   1.3147  1.003
+    1.05  1000    64.55 |    0.0258  0.0258  1.000 |   0.5203   0.5176  1.005 |    0.5176   0.5176  1.000 |    0.00122   0.00123  0.995 |   0.000019   0.000048  0.392 |   1.2565   1.2565  1.000
+    1.10     2     0.26 |    9.3100 12.9099  0.721 |  29.0829 130.2731  0.223 |   22.5304 130.2731  0.173 |    7.09246   1.17363  6.043 |   3.533743  22.727273  0.155 |   1.6135   2.8784  0.561
+    1.10    30     3.87 |    0.8409  0.8607  0.977 |   9.0986   8.6849  1.048 |    8.3398   8.6849  0.960 |    0.07483   0.07824  0.956 |   0.024774   0.101010  0.245 |   1.3637   1.3586  1.004
+    1.10   100    12.91 |    0.2592  0.2582  1.004 |   2.6757   2.6055  1.027 |    2.6060   2.6055  1.000 |    0.02287   0.02347  0.974 |   0.003067   0.009091  0.337 |   1.2834   1.2826  1.001
+    1.10  1000   129.10 |    0.0258  0.0258  1.000 |   0.2612   0.2605  1.003 |    0.2606   0.2605  1.000 |    0.00234   0.00235  0.997 |   0.000036   0.000091  0.393 |   1.2533   1.2533  1.000
+    2.00     2     2.58 |   14.5462 12.9099  1.127 |  22.1584  19.3649  1.144 |   18.1391  19.3649  0.937 |    6.52665   6.45497  1.011 |   5.629054 125.000000  0.045 |   1.5270   1.4921  1.023
+    2.00    30    38.73 |    0.8717  0.8607  1.013 |   1.3124   1.2910  1.017 |    1.2954   1.2910  1.003 |    0.42744   0.43033  0.993 |   0.144957   0.555556  0.261 |   1.2664   1.2661  1.000
+    2.00   100   129.10 |    0.2592  0.2582  1.004 |   0.3892   0.3873  1.005 |    0.3877   0.3873  1.001 |    0.12885   0.12910  0.998 |   0.017255   0.050000  0.345 |   1.2549   1.2548  1.000
+    2.00  1000  1290.99 |    0.0258  0.0258  1.000 |   0.0387   0.0387  1.000 |    0.0387   0.0387  1.000 |    0.01291   0.01291  1.000 |   0.000197   0.000500  0.394 |   1.2505   1.2505  1.000
+   Leading order: W-Z = Dm/[(1+Dm)q]; W-S = max psi-reduction = Dm(k^2-k+1)/[(1+Dm)k(k-1)q]; plateau(ls2=0) = Dm(k-1)/[(1+Dm)kq];
+   plateau(ls2) = Dm(k^2-1)/[k lm^2 (k ls2,i + ls2,o)] (ls2 = O(1), q ls2 >> 1); G0/GN0 = (1+Dm/2)[1 + Dm(k^2-k+1)/((1+Dm)k(k-1)q)]
+   The plateau/G0 (ls2 = 0.05) column refers to ls2 = 0.05 at both walls.
+
+   Plateau/G0 and G0/GN0 values at lambda_m = 100 (Dm = 0.5, no slip):
+   kappa = 1.02: G0/G_N0 = 1.4061; G0 = -72.420055; plateau/G0 (ls2 = 0) = 0.00524 %; plateau/G0 (ls2 = 0.05) = 0.00062 %
+   kappa = 2.0: G0/G_N0 = 1.2549; G0 = -3.346307; plateau/G0 (ls2 = 0) = 0.12885 %; plateau/G0 (ls2 = 0.05) = 0.01725 %
+
+CSV: data/results_asymptotic_slip_range.csv (55524 rows); all values finite: True; elapsed 21.9 s
+
+Checks
+CHECK a: yes  - (a) dense-scan threshold equals the recorded 15.47
+CHECK b: yes  - (b) thresholds finite and reached for lambda_s1 = 1, 10
+CHECK c: yes  - (c) Eq. (25) deviation under perfect velocity slip reported
+CHECK finite: yes  - all error values finite

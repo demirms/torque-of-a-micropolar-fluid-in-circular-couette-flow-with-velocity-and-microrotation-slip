@@ -1,0 +1,40 @@
+1) Equal values: FourSlipSolution(l, l, m, m) vs WallConditionSolution(ls1=l, ls2=m, chi=1, n=0)
+  45 fields (15 cases x C, G, v(1), psi(1)) : max |difference| = 0.0e+00
+2) No slip: G(0,0,0,0) = -4.0719460618  (WallConditionSolution: -4.0719460618)
+
+3) Limit formulas vs solver (oo = 1e8), separate values
+  (ii) kap=2, Dm=0.5, lm=2, ls1i=0.1, ls1o=0.0: formula -2.5000000000, solver -2.5000000021, relative 8.4e-10
+  (ii) kap=2, Dm=0.5, lm=2, ls1i=0.0, ls1o=0.1: formula -3.2000000000, solver -3.2000000022, relative 7.0e-10
+  (ii) kap=2, Dm=0.5, lm=2, ls1i=0.3, ls1o=1.2: formula -1.3333333333, solver -1.3333333344, relative 8.3e-10
+  (ii) kap=4, Dm=2, lm=0.5, ls1i=0.05, ls1o=0.5: formula -3.4224598930, solver -3.4224599776, relative 2.5e-08
+  (ii) kap=1.25, Dm=1, lm=10, ls1i=1, ls1o=0.2: formula -0.8180628272, solver -0.8180628273, relative 1.5e-10
+  (i)  kap=2, Dm=0.5, lm=2, ls2i=0.05, ls2o=0.0: formula -0.2402244984, solver -0.2402245128, relative 6.0e-08
+  (i)  kap=2, Dm=0.5, lm=2, ls2i=0.0, ls2o=0.05: formula -0.2523485596, solver -0.2523485765, relative 6.7e-08
+  (i)  kap=2, Dm=0.5, lm=2, ls2i=0.5, ls2o=2.0: formula -0.0634406151, solver -0.0634406453, relative 4.8e-07
+  (i)  kap=4, Dm=2, lm=0.5, ls2i=0.01, ls2o=0.1: formula -6.6851098571, solver -6.6851099601, relative 1.5e-08
+  (i)  kap=1.25, Dm=1, lm=10, ls2i=1, ls2o=0.3: formula -0.0072829804, solver -0.0072829874, relative 9.7e-07
+  (iii) kap=2, Dm=0.5, lm=2, (ai,ao,ri,ro)=(1,2,0.5,0.1): L*G = -1.04838651, G1 = -1.04838710, relative 5.6e-07; v(1.5)/1.5 = 0.16129060, c = 0.16129032
+  (iii) kap=2, Dm=0.5, lm=2, (ai,ao,ri,ro)=(1,0.2,0.05,1): L*G = -3.21998665, G1 = -3.22000000, relative 4.1e-06; v(1.5)/1.5 = 0.07999979, c = 0.08000000
+  (iii) kap=4, Dm=2, lm=0.5, (ai,ao,ri,ro)=(0.3,1,1,3): L*G = -9.83978621, G1 = -9.83979328, relative 7.2e-07; v(1.5)/1.5 = 0.13178317, c = 0.13178295
+  Newtonian limit (Dm = 1e-9, ls2 = 0.05 at both walls):
+   ls1i=0.2, ls1o=0: G_N = -1.7391304348, solver -1.7391304364, relative 9.3e-10
+   ls1i=0, ls1o=0.2: G_N = -2.5000000000, solver -2.5000000023, relative 9.2e-10
+   ls1i=0.1, ls1o=0.4: G_N = -1.9047619048, solver -1.9047619064, relative 8.4e-10
+
+4) Sensitivity per wall: central difference (closed form) vs formulas of Eq. (30)
+   set                                   | FD (ls1i, ls1o, ls2i, ls2o)                          | max relative
+   kap=2, Dm=0.5, lm=2, ls=[0.0, 0.0, 0.0, 0.0] | [12.636952  2.225413  2.139114  0.086967] | 1.7e-06
+                                            formula: [12.636952  2.225413  2.139114  0.086967]
+   kap=2, Dm=0.5, lm=2, ls=[0.1, 0.1, 0.05, 0.05] | [6.374569 1.124104 1.315841 0.018743] | 1.4e-09
+                                            formula: [6.374569 1.124104 1.315841 0.018743]
+   kap=2, Dm=0.5, lm=2, ls=[0.1, 0.0, 0.05, 0.05] | [6.90721  1.233067 1.410713 0.034374] | 8.1e-08
+                                            formula: [6.90721  1.233067 1.410713 0.034374]
+   kap=2, Dm=0.5, lm=2, ls=[0.0, 1.0, 0.0, 0.5] | [5.451151 0.873631 1.019715 0.009258] | 8.7e-08
+                                            formula: [5.451151 0.873631 1.019715 0.009258]
+   kap=2, Dm=5, lm=2, ls=[0.3, 2.0, 1.0, 0.01] | [2.909844 0.162818 0.445938 0.687637] | 2.7e-08
+                                            formula: [2.909844 0.162818 0.445938 0.687637]
+   kap=1.25, Dm=1, lm=0.5, ls=[0.3, 0.03, 3.0, 0.2] | [5.810184 3.622681 0.361137 0.181388] | 4.0e-09
+                                            formula: [5.810184 3.622681 0.361137 0.181388]
+   kap=4, Dm=0.5, lm=10, ls=[10.0, 0.1, 0.01, 1.0] | [9.313240e-03 3.796422e-04 7.033546e-01 2.296080e-07] | 1.1e-05
+                                            formula: [9.313240e-03 3.796422e-04 7.033546e-01 2.296105e-07]
+  largest relative difference: 1.1e-05

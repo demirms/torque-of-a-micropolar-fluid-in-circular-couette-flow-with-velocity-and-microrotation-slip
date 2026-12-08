@@ -1,0 +1,12 @@
+Fig. 2a plateaus -G_i(ls2) (ls1 -> infinity): ls2=0: 0.26576 (curve at ls1=100 / plateau = 1.055), ls2=0.05: 0.22921 (curve at ls1=100 / plateau = 1.063), ls2=0.5: 0.10243 (curve at ls1=100 / plateau = 1.128), ls2=5: 0.01568 (curve at ls1=100 / plateau = 1.693)
+Fig. 2: no-slip torque G0 = -4.071946 (reference Delta_m = 0.5)
+Fig. 2b: no-slip torques -G0 for Delta_m = 0.01: 2.6951, 0.5: 4.0719, 1: 5.4604, 2: 8.2198, 5: 16.4624, 10: 30.1778
+  audit fig2_torque_vs_slip: 174.0 x 68.0 mm | 37 text items, base size 8.0-9.0 pt | thinnest line 0.50 pt | overflowing 0 | overlapping pairs 0
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+written: figures/fig2_torque_vs_slip.pdf + .png
+  pdf check fig2_torque_vs_slip.pdf: 174.0 x 68.0 mm | 106 spans, smallest 5.60 pt, spans below 7.9 pt (sub/superscripts included): 43

@@ -1,0 +1,31 @@
+A) General separate slip: 30 random points, closed form (solver_four_slip_lengths) vs solve_bvp
+  #0: kap=1.25, Dm=2.3986, lm=0.3833, ls=(1.51, 0.03882, 0.5244, 0.004923): G(closed)=-22.3966626603, G_bvp(1)=-22.3966626603, G_bvp(kap)=-22.3966626603
+  #1: kap=2.0, Dm=0.1324, lm=11.7126, ls=(23.39, 0.09992, 0.1728, 0.006242): G(closed)=-0.0462748073, G_bvp(1)=-0.0462748073, G_bvp(kap)=-0.0462748073
+  #2: kap=4.0, Dm=0.0292, lm=1.5036, ls=(0.07023, 42.41, 3.011, 46.83): G(closed)=-0.8380257358, G_bvp(1)=-0.8380257358, G_bvp(kap)=-0.8380257358
+  #3: kap=2.0, Dm=9.8562, lm=2.2784, ls=(1.606, 0.3362, 0.01393, 67.58): G(closed)=-5.0887463362, G_bvp(1)=-5.0887463362, G_bvp(kap)=-5.0887463362
+  #4: kap=4.0, Dm=0.1709, lm=12.1028, ls=(48.57, 0.1501, 44.95, 0.289): G(closed)=-0.0204341281, G_bvp(1)=-0.0204341281, G_bvp(kap)=-0.0204341281
+  30 points: max relative |dG| (r=1) = 1.1e-13, (r=kap) = 2.9e-11; max|dv(1)| = 5.7e-14; max|dpsi(1)| = 5.7e-14
+
+B) Limit (ii) direct BC psi'(1)=psi'(kap)=0, separate ls1i, ls1o
+  kap=2, Dm=0.5, lm=2, ls1i=0.1, ls1o=0: G_ii=-2.500000000000, bvp=-2.500000000000, relative 3.1e-14, max|psi-om/2|=2.9e-14
+  kap=2, Dm=0.5, lm=2, ls1i=0, ls1o=0.1: G_ii=-3.200000000000, bvp=-3.200000000000, relative 2.7e-14, max|psi-om/2|=3.3e-14
+  kap=2, Dm=0.5, lm=2, ls1i=0.3, ls1o=1.2: G_ii=-1.333333333333, bvp=-1.333333333333, relative 3.5e-14, max|psi-om/2|=2.6e-14
+  kap=4, Dm=2, lm=0.5, ls1i=0.05, ls1o=0.5: G_ii=-3.422459893048, bvp=-3.422459893048, relative 2.5e-13, max|psi-om/2|=6.1e-14
+  kap=1.25, Dm=1, lm=10, ls1i=1, ls1o=0.2: G_ii=-0.818062827225, bvp=-0.818062827225, relative 5.4e-15, max|psi-om/2|=3.9e-15
+  largest relative difference: 2.5e-13
+
+C) Limit (i) direct BC T(1)=T(kap)=0, separate ls2i, ls2o
+  kap=2, Dm=0.5, lm=2, ls2i=0.05, ls2o=0: G_i=-0.240224498393, bvp=-0.240224498393, relative 1.3e-14, g psi'(1)/G = 1.000000000000
+  kap=2, Dm=0.5, lm=2, ls2i=0, ls2o=0.05: G_i=-0.252348559624, bvp=-0.252348559624, relative 1.5e-14, g psi'(1)/G = 1.000000000000
+  kap=2, Dm=0.5, lm=2, ls2i=0.5, ls2o=2: G_i=-0.063440615097, bvp=-0.063440615097, relative 1.8e-14, g psi'(1)/G = 1.000000000000
+  kap=4, Dm=2, lm=0.5, ls2i=0.01, ls2o=0.1: G_i=-6.685109857122, bvp=-6.685109857123, relative 8.1e-14, g psi'(1)/G = 1.000000000000
+  kap=1.25, Dm=1, lm=10, ls2i=1, ls2o=0.3: G_i=-0.007282980382, bvp=-0.007282980382, relative 4.0e-15, g psi'(1)/G = 1.000000000000
+  largest relative difference: 8.1e-14
+
+D) Sensitivity per wall: bvp central difference vs the formulas of Eq. (30)
+  kap=2, Dm=0.5, lm=2, ls=[0.1, 0.1, 0.05, 0.05]: FD=[6.3745686 1.1241036 1.3158405 0.0187429], formula=[6.3745686 1.1241036 1.3158405 0.0187429], relative 2.8e-09
+  kap=2, Dm=0.5, lm=2, ls=[0.1, 0.02, 0.05, 0.3]: FD=[6.7582044 1.1820701 1.4048333 0.0127446], formula=[6.7582044 1.1820701 1.4048333 0.0127446], relative 2.0e-09
+  kap=2, Dm=5, lm=2, ls=[0.3, 2.0, 1.0, 0.01]: FD=[2.9098436 0.1628185 0.4459383 0.6876371], formula=[2.9098436 0.1628185 0.4459383 0.6876371], relative 5.1e-09
+  largest relative difference: 5.1e-09
+
+Elapsed time 3.5 s

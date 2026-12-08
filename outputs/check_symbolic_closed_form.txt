@@ -1,0 +1,38 @@
+--- 1) Nondimensionalisation ---
+theta-momentum / (mu(1+Dm) Om / R) = Eq. (13a)                 identical (0)
+z angular momentum / (kv Om / lm^2) = Eq. (13b)                identical (0)
+t_rtheta/(mu Om) = Eq. (14)                                    identical (0)
+bc1 / (b1 Om R) = Eq. (15), inner velocity  [ls1=mu/(b1 R)]    identical (0)
+bc2 / (b1 Om R) = Eq. (15), outer velocity                     identical (0)
+bc3 / (b2 Om) = Eq. (15), inner microrotation  [ls2=ga/(b2 R)] identical (0)
+bc4 / (b2 Om) = Eq. (15), outer microrotation                  identical (0)
+(r^2 t + r m)/(mu Om R^2) = Eq. (20)                           identical (0)
+--- 2) General solution (Eqs. (16)-(18)) ---
+q^2 = lm^2 (2-a) = lm^2 (2+Dm)/(1+Dm)                          identical (0)
+c0 = lm^2/q^2                                                  identical (0)
+(1+a c0)/2 = (1+Dm)/(2+Dm)                                     identical (0)
+dv/dr = V'.C (Eq. (18))                                        identical (0)
+dpsi/dr = Psi'.C (Eq. (18))                                    identical (0)
+first integral, Eq. (16): om - C1 - a psi (q=q(lm,Dm))         identical (0)
+Eq. (13a) residual                                             identical (0)
+Eq. (13b) residual (q = q(lm,Dm))                              identical (0)
+modified Bessel equation residual                              identical (0)
+first-order form v'' <-> Eq. (13a)                             identical (0)
+first-order form psi'' <-> Eq. (13b)                           identical (0)
+--- 3) Torque (Eq. (20) -> Eq. (21)) ---
+G + (2+Dm) C4 == 0  (q = q(lm,Dm))                             identical (0)
+dG/dr == 0                                                     identical (0)
+--- 4) Newtonian limit (Eq. (24) with Dm = 0) ---
+BC1 <=> A + (1+2ls1)B = 1                                      identical (0)
+BC2 <=> kap A + (1/kap - 2 ls1/kap^2) B = 0                    identical (0)
+   Newton + slip closed form: A = -(kappa - 2*lambda_s1)/((kappa + 1)*(2*kappa**2*lambda_s1 + kappa**2 - 2*kappa*lambda_s1 - kappa + 2*lambda_s1)) ,  B = kappa**3/((kappa + 1)*(2*kappa**2*lambda_s1 + kappa**2 - 2*kappa*lambda_s1 - kappa + 2*lambda_s1))
+ls1=0: A = -1/(kap^2-1)                                        identical (0)
+ls1=0: B = kap^2/(kap^2-1)                                     identical (0)
+   Newton + slip torque G = -2B = -2*kappa**3/((kappa + 1)*(2*kappa**2*lambda_s1 + kappa**2 - 2*kappa*lambda_s1 - kappa + 2*lambda_s1)) ;  kap=2, ls1=0: -8/3
+Dm->0: -(2+Dm)C4 -> -2C4                                       identical (0)
+--- 5) Pressure (radial momentum balance) ---
+d(pressure)/dr = radial momentum equation                      identical (0)
+--- 6) Dimensionless power balance (Eq. (27)) ---
+d(flux)/dr - r Phibar == 0 (on the solution)                   identical (0)
+
+Total checks: 28, differences found: 0

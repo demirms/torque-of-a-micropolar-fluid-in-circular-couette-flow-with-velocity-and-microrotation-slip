@@ -1,0 +1,50 @@
+Reference case kap=2.0, Dm=0.5, lm=2.0; G0 (no slip) = -4.0719460618
+
+0) Reference values
+  G(0.1, 0.05)            = -2.930352
+  G_i(0.05)/G0            = 0.0563
+  S1 = dG/dls1 (at zero)  = 14.86
+  S2 = dG/dls2 (at zero)  = 2.23
+  inner/outer velocity  S1i/S1o     = 5.678
+  inner/outer microrot. S2i/S2o     = 24.597
+  S1/S2                   = 6.676
+
+1) Derivative ratios and finite reduction ratios
+  a) VELOCITY slip, inner only / outer only; ls2i = ls2o = 0.05; Gr = G(0,0,0.05,0.05)
+     Gr = -3.97541470; derivative ratio at Gr, dG/dls1i / dG/dls1o = 5.8854
+     ls1      G_inner      G_outer      (Gr-G_inner)/(Gr-G_outer)   G_inner/G0   G_outer/G0
+     0.001    -3.96300730  -3.97330058      5.8688            0.9732    0.9758
+     0.01     -3.85503920  -3.95438724      5.7247            0.9467    0.9711
+     0.1      -3.04808476  -3.77587026      4.6472            0.7486    0.9273
+     0.5      -1.68072846  -3.16213999      2.8215            0.4128    0.7766
+     1        -1.16221800  -2.65418303      2.1292            0.2854    0.6518
+  d) Linearisation, Eq. (30) with the no-slip solution
+     (ls1, ls2) = (0.001, 0.0005): G_lin = -4.055971, G_exact = -4.056034, relative error 0.00 %
+     (ls1, ls2) = (0.01, 0.005): G_lin = -3.912192, G_exact = -3.918343, relative error 0.16 %
+     (ls1, ls2) = (0.01, 0.05): G_lin = -3.812018, G_exact = -3.835280, relative error 0.61 %
+     (ls1, ls2) = (0.1, 0.05): G_lin = -2.474405, G_exact = -2.930352, relative error 15.56 %
+     (ls1, ls2) = (0.5, 0.05): G_lin = 3.470541, G_exact = -1.521513, relative error 328.10 %
+     reference: torque reduction linear -1.597541 vs exact -1.141594 (ratio 1.3994)
+
+2) Plateau ratios G_i(ls2)/G0 (kap = 2, Dm = 0.5)
+     lm     G0              ls2 = 0          ls2 = 0.05
+     0.5    -7.06062411    42.200 %         37.959 %
+     2      -4.07194606     6.527 %          5.629 %
+     10     -3.46888395     1.263 %          0.762 %
+
+3) Verification numbers (from recorded outputs and data)
+  check_numerical_weng_no_slip.txt: Largest difference (closed form): 4.56e-14
+  check_numerical_limits_and_sensitivities.txt: largest relative difference (finite-difference truncation error included): 9.4e-09
+  check_numerical_collocation_vs_closed_form.csv: largest difference 6.33e-14 (solve_bvp), 1.80e-11 (Chebyshev), 6 rows
+  plateau 5.6 %: 5.629 %;  inner/outer velocity ratio at zero slip 5.678
+
+4) Largest torque reduction by microrotation slip 1 - G_ii(ls1=0)/G0 (limit (24) / no-slip torque)
+   kap   lm     Dm=0.5    Dm=2     Dm=5      | G0 (Dm=0.5)     plateau G_i(0.05)/G0 (Dm=0.5)
+   2.00   2.0    18.14 %   35.12 %   43.30 %  | -4.071946     5.629 %
+   2.00  10.0     3.91 %    8.54 %   11.26 %  | -3.468884     0.762 %
+   2.00  30.0     1.30 %    2.87 %    3.82 %  | -3.377078     0.145 %
+   1.10   2.0    22.53 %   42.09 %   50.94 %  | -18.594088     3.534 %
+   1.10  10.0    15.02 %   30.61 %   38.65 %  | -16.950228     0.164 %
+   1.10  30.0     8.34 %   18.23 %   23.97 %  | -15.715398     0.025 %
+
+Elapsed 0.1 s

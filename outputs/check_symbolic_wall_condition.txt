@@ -1,0 +1,38 @@
+--- 1) Dimensional condition -> dimensionless rows ---
+inner wall: bc/(beta2 Omega) = Eq. (15), psi row  [ls2 = gamma/(beta2 R)] identical (0)
+outer wall: bc/(beta2 Omega) = Eq. (15), psi row                       identical (0)
+--- 2) W = V' + V/r = e1 + a Psi ---
+om - (C1 + a psi)                                                      identical (0)
+W[1] - (e1 + a Psi)[1]                                                 identical (0)
+W[2] - (e1 + a Psi)[2]                                                 identical (0)
+W[3] - (e1 + a Psi)[3]                                                 identical (0)
+W[4] - (e1 + a Psi)[4]                                                 identical (0)
+--- 3) Condition expression = row . C - right-hand side ---
+inner: psi - n om - ls2 psi' - chi = row_in(1).C - chi                 identical (0)
+outer: ... = row_out(kap).C - chi om2                                  identical (0)
+short form: row_in = (1 - n a) Psi - n e1 - ls2 Psi'                   identical (0)
+--- 4) Limits ---
+ls2 = 0: inner row -> psi(1) - n om(1) = chi (Dirichlet)               identical (0)
+Dm=0: velocity row, column 2 (V - ls1 T) = 0                           identical (0)
+Dm=0: velocity row, column 3 (V - ls1 T) = 0                           identical (0)
+Dm=0, om2=0: A (Newton + slip) = A                                     identical (0)
+   Newton + slip + outer rotation: A = (2*kappa**3*lambda_s1*omega2 + kappa**3*omega2 - kappa + 2*lambda_s1)/((kappa + 1)*(2*kappa**2*lambda_s1 + kappa**2 - 2*kappa*lambda_s1 - kappa + 2*lambda_s1)) ;  B = -kappa**3*(omega2 - 1)/((kappa + 1)*(2*kappa**2*lambda_s1 + kappa**2 - 2*kappa*lambda_s1 - kappa + 2*lambda_s1))
+Dm=0, ls1=0: classical Couette B = kap^2(1-om2)/(kap^2-1)              identical (0)
+--- 5) n = 1/2, chi = 0: Newtonian-type exact solution ---
+Eq. (13a) residual (psi = om/2, v = A r + B/r)                         identical (0)
+Eq. (13b) residual                                                     identical (0)
+microrotation condition (both walls, every ls2): psi - om/2 -/+ ls2 psi' = 0 identical (0)
+T = (1 + Dm/2)(v' - v/r)  (effective viscosity mu + kappa/2)           identical (0)
+G = -(2+Dm) B_h                                                        identical (0)
+inner velocity condition = Newton condition, ls1 -> ls1(1+Dm/2)        identical (0)
+--- 6) Rigid rotation (om2 = 1): v = r, psi = 1 ---
+Eq. (13) residuals (rigid rotation)                                    identical (0)
+T = 0 (no stress in rigid rotation), velocity conditions satisfied     identical (0)
+microrotation residual = 1 - chi - 2n  (zero <=> chi = 1 - 2n)         identical (0)
+--- 7) Power balance and wall dissipation ---
+P_motor - int(Phi r) = D_in + D_out (identity, Eq. (27))               identical (0)
+D_in = ls1 T1^2 + g[ls2 dpsi1^2 + dpsi1 (chi + n om1 - 1)]  (Sect. 2, Eq. (28)) identical (0)
+D_out = kap{ls1 Tk^2 + g[ls2 dpsik^2 - dpsik (chi om2 + n omk - om2)]}  (Sect. 2, Eq. (28)) identical (0)
+wall-rotation condition (chi = 1, n = 0): D_in = ls1 T1^2 + g ls2 dpsi1^2 (sum of squares) identical (0)
+
+Total checks: 28, differences found: 0

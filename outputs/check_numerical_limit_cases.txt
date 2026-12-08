@@ -1,0 +1,31 @@
+(a) No slip, Dm -> 0: max|v - v_Couette|, G and its difference from -8/3
+   Dm=  1e-02: max|dv|=1.07e-03   G=-2.6950914443   G+8/3=-2.84e-02   (G+8/3)/Dm=-2.8425
+   Dm=  1e-04: max|dv|=1.08e-05   G=-2.6669510096   G+8/3=-2.84e-04   (G+8/3)/Dm=-2.8434
+   Dm=  1e-06: max|dv|=1.08e-07   G=-2.6666695101   G+8/3=-2.84e-06   (G+8/3)/Dm=-2.8434
+   Dm=  1e-08: max|dv|=1.08e-09   G=-2.6666666951   G+8/3=-2.84e-08   (G+8/3)/Dm=-2.8434
+
+(b) Newtonian + slip (Dm = 1e-8, ls2 = Dm ls1): Newtonian closed form with Navier slip
+   ls1= 0.05: max|v - (A r + B/r)|=8.57e-10   G=-2.31884060  G_Newton(closed form)=-2.31884058
+   ls1= 0.10: max|v - (A r + B/r)|=1.05e-09   G=-2.05128207  G_Newton(closed form)=-2.05128205
+   ls1= 0.20: max|v - (A r + B/r)|=1.38e-09   G=-1.66666668  G_Newton(closed form)=-1.66666667
+   ls1= 0.50: max|v - (A r + B/r)|=1.38e-09   G=-1.06666668  G_Newton(closed form)=-1.06666667
+   ls1= 1.00: max|v - (A r + B/r)|=1.99e-09   G=-0.66666668  G_Newton(closed form)=-0.66666667
+   ls1=10.00: max|v - (A r + B/r)|=1.19e-08   G=-0.08602151  G_Newton(closed form)=-0.08602151
+
+(c) No-slip boundary values (Dm=0.5, lm=2)
+   v(1)=1.000000000000000  v(k)=0.00e+00  psi(1)=1.000000000000000  psi(k)=1.39e-17
+
+(d) Large slip (Dm=0.5, lm=2, ls2 = Dm ls1)
+   Dm=0.5: leading-order c = 0.12820513,  ls1*G -> -1.08974359
+     ls1=       1: G=-8.474e-01  ls1*G=-0.847411  max|v - c r|=1.72e-01  max|psi - c|=2.80e-01  v(1)=0.30052 v(k)=0.20731
+     ls1=      10: G=-1.059e-01  ls1*G=-1.058506  max|v - c r|=2.11e-02  max|psi - c|=4.05e-02  v(1)=0.14931 v(k)=0.25061
+     ls1=     100: G=-1.087e-02  ls1*G=-1.086521  max|v - c r|=2.16e-03  max|psi - c|=4.25e-03  v(1)=0.13037 v(k)=0.25582
+     ls1=    1000: G=-1.089e-03  ls1*G=-1.089420  max|v - c r|=2.17e-04  max|psi - c|=4.27e-04  v(1)=0.12842 v(k)=0.25635
+     ls1=   10000: G=-1.090e-04  ls1*G=-1.089711  max|v - c r|=2.17e-05  max|psi - c|=4.27e-05  v(1)=0.12823 v(k)=0.25640
+   Dm=2.0: leading-order c = 0.12820513,  ls1*G -> -1.08974359
+     ls1=       1: G=-9.537e-01  ls1*G=-0.953670  max|v - c r|=1.18e-01  max|psi - c|=7.29e-02  v(1)=0.24606 v(k)=0.23031
+     ls1=      10: G=-1.074e-01  ls1*G=-1.074194  max|v - c r|=1.37e-02  max|psi - c|=8.22e-03  v(1)=0.14189 v(k)=0.25355
+     ls1=     100: G=-1.088e-02  ls1*G=-1.088166  max|v - c r|=1.39e-03  max|psi - c|=8.46e-04  v(1)=0.12960 v(k)=0.25612
+     ls1=    1000: G=-1.090e-03  ls1*G=-1.089586  max|v - c r|=1.39e-04  max|psi - c|=8.48e-05  v(1)=0.12834 v(k)=0.25638
+     ls1=   10000: G=-1.090e-04  ls1*G=-1.089728  max|v - c r|=1.39e-05  max|psi - c|=8.48e-06  v(1)=0.12822 v(k)=0.25641
+   Note: c is independent of Dm (at leading order); with ls2 = Dm ls1 the ratio Dm/ls2 = 1/ls1.

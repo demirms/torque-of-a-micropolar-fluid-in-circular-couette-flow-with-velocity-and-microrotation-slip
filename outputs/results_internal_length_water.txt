@@ -1,0 +1,11 @@
+Mapping: {gamma_v: zeta, kappa_v: 2*eta_r, mu_v: eta0 - eta_r}
+ell / l_c = sqrt(2)/2
+Newtonian limit mu_v + kappa_v/2 = eta0 (must equal eta0)
+T= 328.4 K  l=sqrt(zeta/(2 eta_r))=1.735 nm  l_c=sqrt(zeta/eta_r)=2.453 nm  l_c/sqrt2=1.735 nm  Delta_m=kappa/mu=2.205
+T= 335.0 K  l=sqrt(zeta/(2 eta_r))=1.544 nm  l_c=sqrt(zeta/eta_r)=2.183 nm  l_c/sqrt2=1.544 nm  Delta_m=kappa/mu=4.083
+T= 331.7 K  l=sqrt(zeta/(2 eta_r))=1.665 nm  l_c=sqrt(zeta/eta_r)=2.354 nm  l_c/sqrt2=1.665 nm  Delta_m=kappa/mu=2.746
+T= 321.4 K  l=sqrt(zeta/(2 eta_r))=1.976 nm  l_c=sqrt(zeta/eta_r)=2.794 nm  l_c/sqrt2=1.976 nm  Delta_m=kappa/mu=1.386
+T= 327.6 K  l=sqrt(zeta/(2 eta_r))=1.786 nm  l_c=sqrt(zeta/eta_r)=2.525 nm  l_c/sqrt2=1.786 nm  Delta_m=kappa/mu=2.069
+T= 312.8 K  l=sqrt(zeta/(2 eta_r))=2.217 nm  l_c=sqrt(zeta/eta_r)=3.136 nm  l_c/sqrt2=2.217 nm  Delta_m=kappa/mu=0.953
+T= 316.4 K  l=sqrt(zeta/(2 eta_r))=2.128 nm  l_c=sqrt(zeta/eta_r)=3.010 nm  l_c/sqrt2=2.128 nm  Delta_m=kappa/mu=1.075
+rounded l_c=2.5 nm -> 2.5/sqrt2 = 1.768 nm (rounding artefact)

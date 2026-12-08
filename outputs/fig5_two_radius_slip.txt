@@ -1,0 +1,604 @@
+0) Torque consistency (same solver FourSlipSolution): |G_closed - G_r(r)|/|G| , r in [1, kap], whole grid
+   largest relative difference = 6.58e-16 ; largest condition number cond(M) = 1.80e+03
+   reference value: kap = 2, Dm = 0.5, lm = 2, no-slip G = -4.0719460618 (reference -4.0719460618, difference -4.5e-11)
+   same case mu_app/mu_v (l/R = 0.5) = 1.5269797732 = G/G_N0, G_N0 = -8/3
+
+(i) Newtonian (Dm = 0), geometrically similar pair (R, 2R): mu = 1, b1 = b1/l * l (l is only a length scale)
+   36 cases: max(|mu_ext - mu|, |b_ext/b1 - 1|, |mu_app - G_N formula|) = 6.30e-13
+   (iii-a) Newtonian, fixed gap h, varying radius (R, 2R; kap_i = 1 + h/R_i), x_i = c(kap_i)/R_i:
+           agreement of the torque with the formula, separation of x, (x1-x2)/x1, and extraction error (round-off amplification ~ eps x1/(x1-x2))
+     h/l=  0.1, R/l=      2: h/R=5.0e-02  (x1-x2)/x1=1.77e-03  error=2.1e-12
+     h/l=  0.1, R/l=     20: h/R=5.0e-03  (x1-x2)/x1=1.86e-05  error=6.0e-10
+     h/l=  0.1, R/l=    200: h/R=5.0e-04  (x1-x2)/x1=1.87e-07  error=6.4e-07
+     h/l=  0.1, R/l=   2000: h/R=5.0e-05  (x1-x2)/x1=1.87e-09  error=1.7e-03
+     h/l=  1.0, R/l=      2: h/R=5.0e-01  (x1-x2)/x1=1.00e-01  error=6.0e-15
+     h/l=  1.0, R/l=     20: h/R=5.0e-02  (x1-x2)/x1=1.77e-03  error=2.3e-12
+     h/l=  1.0, R/l=    200: h/R=5.0e-03  (x1-x2)/x1=1.86e-05  error=2.1e-10
+     h/l=  1.0, R/l=   2000: h/R=5.0e-04  (x1-x2)/x1=1.87e-07  error=2.3e-06
+     h/l= 10.0, R/l=      2: h/R=5.0e+00  (x1-x2)/x1=4.61e-01  error=4.4e-16
+     h/l= 10.0, R/l=     20: h/R=5.0e-01  (x1-x2)/x1=1.00e-01  error=2.8e-14
+     h/l= 10.0, R/l=    200: h/R=5.0e-02  (x1-x2)/x1=1.77e-03  error=1.8e-11
+     h/l= 10.0, R/l=   2000: h/R=5.0e-03  (x1-x2)/x1=1.86e-05  error=4.8e-09
+   36 cases: max |mu_app - G_N formula| = 1.5e-13 ; max extraction error = 3.3e-03
+   -> (x1-x2)/x1 ~ 0.19 (h/R)^2: in a narrow gap, varying R at fixed h does not separate the slip (ill-conditioned);
+      the error grows as round-off/((x1-x2)/x1); it is not a method error. Suitable variant (iii-b): fixed R, varying h.
+   (iii-b) Newtonian, fixed inner radius R, gaps h and 2h (kap_i = 1 + h_i/R), x_i = c(kap_i)/R:
+   24 cases (h/R = 1e-3..1, b1/R = 1e-4..0.1): max(|mu_ext - 1|, |b_ext/b1 - 1|) = 1.22e-12
+
+(ii) Micropolar, geometrically similar pair (R, 2R); l/R at the small radius.
+   e_mu = mu_ext/(mu_v(1+Dm/2)) - 1 ; b_ext/l ; b_lim/l (formula) ; e_b = (b_ext - b_lim)/l ;
+   b_ext/b_N - 1 (b_N = (1+Dm/2) b1, b1 > 0) ; beta_ext/beta1 - 1
+   kap=1.1, Dm=0.5, b1/l=0.0, b2/l=0.0:  b_lim/l = -0.12909944
+     l/R=  0.001: mu_app=1.25326541  e_mu=-3.006e-08  b_ext/l=-0.129104  e_b=-4.478e-06  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.291e-04
+     l/R=   0.01: mu_app=1.28344672  e_mu=-2.540e-06  b_ext/l=-0.129139  e_b=-3.931e-05  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.291e-03
+     l/R=   0.05: mu_app=1.40808024  e_mu=+1.688e-02  b_ext/l=-0.096404  e_b=+3.270e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-4.820e-03
+     l/R=    0.1: mu_app=1.47088760  e_mu=+8.033e-02  b_ext/l=-0.040583  e_b=+8.852e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-4.058e-03
+     l/R=   0.25: mu_app=1.52334623  e_mu=+1.583e-01  b_ext/l=-0.009814  e_b=+1.193e-01  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.453e-03
+     l/R=    0.5: mu_app=1.61353657  e_mu=+1.542e-01  b_ext/l=-0.010492  e_b=+1.186e-01  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-5.246e-03
+   kap=1.1, Dm=0.5, b1/l=0.0, b2/l=0.1:  b_lim/l = -0.11433842
+     l/R=  0.001: mu_app=1.25289118  e_mu=-2.358e-08  b_ext/l=-0.114342  e_b=-3.512e-06  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.143e-04
+     l/R=   0.01: mu_app=1.27953139  e_mu=-1.990e-06  b_ext/l=-0.114369  e_b=-3.083e-05  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.144e-03
+     l/R=   0.05: mu_app=1.39046120  e_mu=+1.343e-02  b_ext/l=-0.088139  e_b=+2.620e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-4.407e-03
+     l/R=    0.1: mu_app=1.45273176  e_mu=+6.665e-02  b_ext/l=-0.040732  e_b=+7.361e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-4.073e-03
+     l/R=   0.25: mu_app=1.50410000  e_mu=+1.462e-01  b_ext/l=-0.009401  e_b=+1.049e-01  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.350e-03
+     l/R=    0.5: mu_app=1.55089251  e_mu=+1.680e-01  b_ext/l=-0.005805  e_b=+1.085e-01  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.902e-03
+   kap=1.1, Dm=0.5, b1/l=0.0, b2/l=1.0:  b_lim/l = -0.05635083
+     l/R=  0.001: mu_app=1.25142321  e_mu=-5.725e-09  b_ext/l=-0.056352  e_b=-8.531e-07  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-5.635e-05
+     l/R=   0.01: mu_app=1.26438063  e_mu=-4.808e-07  b_ext/l=-0.056358  e_b=-7.488e-06  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-5.636e-04
+     l/R=   0.05: mu_app=1.32014052  e_mu=+3.474e-03  b_ext/l=-0.049392  e_b=+6.959e-03  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.470e-03
+     l/R=    0.1: mu_app=1.36729721  e_mu=+2.090e-02  b_ext/l=-0.033039  e_b=+2.331e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-3.304e-03
+     l/R=   0.25: mu_app=1.43008480  e_mu=+7.177e-02  b_ext/l=-0.012525  e_b=+4.383e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-3.131e-03
+     l/R=    0.5: mu_app=1.46757638  e_mu=+1.156e-01  b_ext/l=-0.004937  e_b=+5.141e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.469e-03
+   kap=1.1, Dm=0.5, b1/l=0.0, b2/l=10.0:  b_lim/l = -0.00928109
+     l/R=  0.001: mu_app=1.25023418  e_mu=-1.552e-10  b_ext/l=-0.009281  e_b=-2.314e-08  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-9.281e-06
+     l/R=   0.01: mu_app=1.25234579  e_mu=-1.299e-08  b_ext/l=-0.009281  e_b=-2.031e-07  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-9.281e-05
+     l/R=   0.05: mu_app=1.26168084  e_mu=+9.997e-05  b_ext/l=-0.009077  e_b=+2.045e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-4.538e-04
+     l/R=    0.1: mu_app=1.27261716  e_mu=+7.447e-04  b_ext/l=-0.008444  e_b=+8.375e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-8.444e-04
+     l/R=   0.25: mu_app=1.30029584  e_mu=+4.754e-03  b_ext/l=-0.006761  e_b=+2.521e-03  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.690e-03
+     l/R=    0.5: mu_app=1.33427626  e_mu=+1.440e-02  b_ext/l=-0.004922  e_b=+4.359e-03  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.461e-03
+   kap=1.1, Dm=0.5, b1/l=0.1, b2/l=0.0:  b_lim/l = -0.00409944
+     l/R=  0.001: mu_app=1.25010380  e_mu=-1.481e-07  b_ext/l=-0.004121  e_b=-2.202e-05  b_ext/b_N-1=-1.033e+00  beta_ext/beta1-1=-3.133e+01  (b_ext-b_N)/R=-1.291e-04
+     l/R=   0.01: mu_app=1.25107158  e_mu=-1.444e-05  b_ext/l=-0.004316  e_b=-2.161e-04  b_ext/b_N-1=-1.035e+00  beta_ext/beta1-1=-2.996e+01  (b_ext-b_N)/R=-1.293e-03
+     l/R=   0.05: mu_app=1.23363019  e_mu=+1.657e-02  b_ext/l=+0.029789  e_b=+3.389e-02  b_ext/b_N-1=-7.617e-01  beta_ext/beta1-1=+3.266e+00  (b_ext-b_N)/R=-4.761e-03
+     l/R=    0.1: mu_app=1.13703449  e_mu=+7.853e-02  b_ext/l=+0.092005  e_b=+9.610e-02  b_ext/b_N-1=-2.640e-01  beta_ext/beta1-1=+4.653e-01  (b_ext-b_N)/R=-3.300e-03
+     l/R=   0.25: mu_app=0.88220912  e_mu=+1.261e-01  b_ext/l=+0.118039  e_b=+1.221e-01  b_ext/b_N-1=-5.569e-02  beta_ext/beta1-1=+1.925e-01  (b_ext-b_N)/R=-1.740e-03
+     l/R=    0.5: mu_app=0.71221435  e_mu=-7.296e-02  b_ext/l=+0.062138  e_b=+6.624e-02  b_ext/b_N-1=-5.029e-01  beta_ext/beta1-1=+8.649e-01  (b_ext-b_N)/R=-3.143e-02
+   kap=1.1, Dm=0.5, b1/l=0.1, b2/l=0.1:  b_lim/l = +0.01066158
+     l/R=  0.001: mu_app=1.24973142  e_mu=-1.281e-07  b_ext/l=+0.010643  e_b=-1.905e-05  b_ext/b_N-1=-9.149e-01  beta_ext/beta1-1=+1.075e+01  (b_ext-b_N)/R=-1.144e-04
+     l/R=   0.01: mu_app=1.24734763  e_mu=-1.253e-05  b_ext/l=+0.010474  e_b=-1.876e-04  b_ext/b_N-1=-9.162e-01  beta_ext/beta1-1=+1.093e+01  (b_ext-b_N)/R=-1.145e-03
+     l/R=   0.05: mu_app=1.22000276  e_mu=+1.316e-02  b_ext/l=+0.037729  e_b=+2.707e-02  b_ext/b_N-1=-6.982e-01  beta_ext/beta1-1=+2.357e+00  (b_ext-b_N)/R=-4.364e-03
+     l/R=    0.1: mu_app=1.12572833  e_mu=+6.521e-02  b_ext/l=+0.090576  e_b=+7.991e-02  b_ext/b_N-1=-2.754e-01  beta_ext/beta1-1=+4.700e-01  (b_ext-b_N)/R=-3.442e-03
+     l/R=   0.25: mu_app=0.86919791  e_mu=+1.259e-01  b_ext/l=+0.122711  e_b=+1.120e-01  b_ext/b_N-1=-1.831e-02  beta_ext/beta1-1=+1.469e-01  (b_ext-b_N)/R=-5.723e-04
+     l/R=    0.5: mu_app=0.65385304  e_mu=+3.684e-02  b_ext/l=+0.097332  e_b=+8.667e-02  b_ext/b_N-1=-2.213e-01  beta_ext/beta1-1=+3.316e-01  (b_ext-b_N)/R=-1.383e-02
+   kap=1.1, Dm=0.5, b1/l=0.1, b2/l=1.0:  b_lim/l = +0.06864917
+     l/R=  0.001: mu_app=1.24827071  e_mu=-5.723e-08  b_ext/l=+0.068641  e_b=-8.513e-06  b_ext/b_N-1=-4.509e-01  beta_ext/beta1-1=+8.211e-01  (b_ext-b_N)/R=-5.636e-05
+     l/R=   0.01: mu_app=1.23293220  e_mu=-5.676e-06  b_ext/l=+0.068564  e_b=-8.497e-05  b_ext/b_N-1=-4.515e-01  beta_ext/beta1-1=+8.231e-01  (b_ext-b_N)/R=-5.644e-04
+     l/R=   0.05: mu_app=1.16523688  e_mu=+3.342e-03  b_ext/l=+0.075641  e_b=+6.992e-03  b_ext/b_N-1=-3.949e-01  beta_ext/beta1-1=+6.581e-01  (b_ext-b_N)/R=-2.468e-03
+     l/R=    0.1: mu_app=1.07255975  e_mu=+2.036e-02  b_ext/l=+0.093728  e_b=+2.508e-02  b_ext/b_N-1=-2.502e-01  beta_ext/beta1-1=+3.608e-01  (b_ext-b_N)/R=-3.127e-03
+     l/R=   0.25: mu_app=0.83459129  e_mu=+6.751e-02  b_ext/l=+0.118691  e_b=+5.004e-02  b_ext/b_N-1=-5.047e-02  beta_ext/beta1-1=+1.243e-01  (b_ext-b_N)/R=-1.577e-03
+     l/R=    0.5: mu_app=0.60105061  e_mu=+9.196e-02  b_ext/l=+0.125949  e_b=+5.730e-02  b_ext/b_N-1=+7.588e-03  beta_ext/beta1-1=+8.373e-02  (b_ext-b_N)/R=+4.743e-04
+   kap=1.1, Dm=0.5, b1/l=0.1, b2/l=10.0:  b_lim/l = +0.11571891
+     l/R=  0.001: mu_app=1.24708755  e_mu=-8.639e-09  b_ext/l=+0.115718  e_b=-1.285e-06  b_ext/b_N-1=-7.426e-02  beta_ext/beta1-1=+8.022e-02  (b_ext-b_N)/R=-9.282e-06
+     l/R=   0.01: mu_app=1.22147556  e_mu=-8.687e-07  b_ext/l=+0.115706  e_b=-1.300e-05  b_ext/b_N-1=-7.435e-02  beta_ext/beta1-1=+8.032e-02  (b_ext-b_N)/R=-9.294e-05
+     l/R=   0.05: mu_app=1.11923466  e_mu=+7.788e-05  b_ext/l=+0.115868  e_b=+1.493e-04  b_ext/b_N-1=-7.305e-02  beta_ext/beta1-1=+7.890e-02  (b_ext-b_N)/R=-4.566e-04
+     l/R=    0.1: mu_app=1.01270066  e_mu=+6.545e-04  b_ext/l=+0.116506  e_b=+7.875e-04  b_ext/b_N-1=-6.795e-02  beta_ext/beta1-1=+7.360e-02  (b_ext-b_N)/R=-8.494e-04
+     l/R=   0.25: mu_app=0.78574075  e_mu=+4.160e-03  b_ext/l=+0.118418  e_b=+2.699e-03  b_ext/b_N-1=-5.265e-02  beta_ext/beta1-1=+5.997e-02  (b_ext-b_N)/R=-1.645e-03
+     l/R=    0.5: mu_app=0.56992518  e_mu=+1.169e-02  b_ext/l=+0.120794  e_b=+5.075e-03  b_ext/b_N-1=-3.365e-02  beta_ext/beta1-1=+4.692e-02  (b_ext-b_N)/R=-2.103e-03
+   kap=1.1, Dm=0.5, b1/l=1.0, b2/l=0.0:  b_lim/l = +1.12090056
+     l/R=  0.001: mu_app=1.22235118  e_mu=-1.220e-06  b_ext/l=+1.120718  e_b=-1.824e-04  b_ext/b_N-1=-1.034e-01  beta_ext/beta1-1=+1.154e-01  (b_ext-b_N)/R=-1.293e-04
+     l/R=   0.01: mu_app=1.01960761  e_mu=-1.317e-04  b_ext/l=+1.118831  e_b=-2.070e-03  b_ext/b_N-1=-1.049e-01  beta_ext/beta1-1=+1.171e-01  (b_ext-b_N)/R=-1.312e-03
+     l/R=   0.05: mu_app=0.58380041  e_mu=+1.221e-02  b_ext/l=+1.156767  e_b=+3.587e-02  b_ext/b_N-1=-7.459e-02  beta_ext/beta1-1=+9.379e-02  (b_ext-b_N)/R=-4.662e-03
+     l/R=    0.1: mu_app=0.37628288  e_mu=+4.132e-02  b_ext/l=+1.218544  e_b=+9.764e-02  b_ext/b_N-1=-2.516e-02  beta_ext/beta1-1=+6.820e-02  (b_ext-b_N)/R=-3.146e-03
+     l/R=   0.25: mu_app=0.20457606  e_mu=-4.040e-01  b_ext/l=+0.523568  e_b=-5.973e-01  b_ext/b_N-1=-5.811e-01  beta_ext/beta1-1=+4.229e-01  (b_ext-b_N)/R=-1.816e-01
+     l/R=    0.5: mu_app=0.20769185  e_mu=-8.388e-01  b_ext/l=-0.002929  e_b=-1.124e+00  b_ext/b_N-1=-1.002e+00  beta_ext/beta1-1=-6.980e+01  (b_ext-b_N)/R=-6.265e-01
+   kap=1.1, Dm=0.5, b1/l=1.0, b2/l=0.1:  b_lim/l = +1.13566158
+     l/R=  0.001: mu_app=1.22199485  e_mu=-1.078e-06  b_ext/l=+1.135500  e_b=-1.611e-04  b_ext/b_N-1=-9.160e-02  beta_ext/beta1-1=+1.008e-01  (b_ext-b_N)/R=-1.145e-04
+     l/R=   0.01: mu_app=1.01711130  e_mu=-1.164e-04  b_ext/l=+1.133831  e_b=-1.831e-03  b_ext/b_N-1=-9.294e-02  beta_ext/beta1-1=+1.023e-01  (b_ext-b_N)/R=-1.162e-03
+     l/R=   0.05: mu_app=0.58049388  e_mu=+9.360e-03  b_ext/l=+1.162923  e_b=+2.726e-02  b_ext/b_N-1=-6.966e-02  beta_ext/beta1-1=+8.494e-02  (b_ext-b_N)/R=-4.354e-03
+     l/R=    0.1: mu_app=0.37414147  e_mu=+3.552e-02  b_ext/l=+1.218753  e_b=+8.309e-02  b_ext/b_N-1=-2.500e-02  beta_ext/beta1-1=+6.207e-02  (b_ext-b_N)/R=-3.125e-03
+     l/R=   0.25: mu_app=0.19455923  e_mu=-2.970e-01  b_ext/l=+0.697015  e_b=-4.386e-01  b_ext/b_N-1=-4.424e-01  beta_ext/beta1-1=+2.608e-01  (b_ext-b_N)/R=-1.382e-01
+     l/R=    0.5: mu_app=0.15022188  e_mu=-7.792e-01  b_ext/l=+0.082992  e_b=-1.053e+00  b_ext/b_N-1=-9.336e-01  beta_ext/beta1-1=+2.326e+00  (b_ext-b_N)/R=-5.835e-01
+   kap=1.1, Dm=0.5, b1/l=1.0, b2/l=1.0:  b_lim/l = +1.19364917
+     l/R=  0.001: mu_app=1.22059708  e_mu=-5.253e-07  b_ext/l=+1.193571  e_b=-7.855e-05  b_ext/b_N-1=-4.514e-02  beta_ext/beta1-1=+4.728e-02  (b_ext-b_N)/R=-5.643e-05
+     l/R=   0.01: mu_app=1.00742304  e_mu=-5.687e-05  b_ext/l=+1.192752  e_b=-8.973e-04  b_ext/b_N-1=-4.580e-02  beta_ext/beta1-1=+4.794e-02  (b_ext-b_N)/R=-5.725e-04
+     l/R=   0.05: mu_app=0.56693772  e_mu=+1.551e-03  b_ext/l=+1.197363  e_b=+3.713e-03  b_ext/b_N-1=-4.211e-02  beta_ext/beta1-1=+4.558e-02  (b_ext-b_N)/R=-2.632e-03
+     l/R=    0.1: mu_app=0.36557677  e_mu=+9.692e-03  b_ext/l=+1.215150  e_b=+2.150e-02  b_ext/b_N-1=-2.788e-02  beta_ext/beta1-1=+3.865e-02  (b_ext-b_N)/R=-3.485e-03
+     l/R=   0.25: mu_app=0.17909094  e_mu=-6.701e-02  b_ext/l=+1.092469  e_b=-1.012e-01  b_ext/b_N-1=-1.260e-01  beta_ext/beta1-1=+6.753e-02  (b_ext-b_N)/R=-3.938e-02
+     l/R=    0.5: mu_app=0.10334632  e_mu=-4.636e-01  b_ext/l=+0.543896  e_b=-6.498e-01  b_ext/b_N-1=-5.649e-01  beta_ext/beta1-1=+2.329e-01  (b_ext-b_N)/R=-3.531e-01
+   kap=1.1, Dm=0.5, b1/l=1.0, b2/l=10.0:  b_lim/l = +1.24071891
+     l/R=  0.001: mu_app=1.21946485  e_mu=-8.572e-08  b_ext/l=+1.240706  e_b=-1.282e-05  b_ext/b_N-1=-7.435e-03  beta_ext/beta1-1=+7.491e-03  (b_ext-b_N)/R=-9.294e-06
+     l/R=   0.01: mu_app=0.99969484  e_mu=-9.301e-06  b_ext/l=+1.240572  e_b=-1.471e-04  b_ext/b_N-1=-7.543e-03  beta_ext/beta1-1=+7.591e-03  (b_ext-b_N)/R=-9.428e-05
+     l/R=   0.05: mu_app=0.55517398  e_mu=-2.133e-04  b_ext/l=+1.239795  e_b=-9.236e-04  b_ext/b_N-1=-8.164e-03  beta_ext/beta1-1=+8.016e-03  (b_ext-b_N)/R=-5.102e-04
+     l/R=    0.1: mu_app=0.35692071  e_mu=-9.136e-04  b_ext/l=+1.238233  e_b=-2.486e-03  b_ext/b_N-1=-9.414e-03  beta_ext/beta1-1=+8.581e-03  (b_ext-b_N)/R=-1.177e-03
+     l/R=   0.25: mu_app=0.17263509  e_mu=-1.301e-02  b_ext/l=+1.218226  e_b=-2.249e-02  b_ext/b_N-1=-2.542e-02  beta_ext/beta1-1=+1.273e-02  (b_ext-b_N)/R=-7.943e-03
+     l/R=    0.5: mu_app=0.09346605  e_mu=-9.712e-02  b_ext/l=+1.097513  e_b=-1.432e-01  b_ext/b_N-1=-1.220e-01  beta_ext/beta1-1=+2.832e-02  (b_ext-b_N)/R=-7.624e-02
+   kap=1.1, Dm=0.5, b1/l=10.0, b2/l=0.0:  b_lim/l = +12.37090056
+     l/R=  0.001: mu_app=1.00028639  e_mu=-1.295e-05  b_ext/l=+12.368853  e_b=-2.048e-03  b_ext/b_N-1=-1.049e-02  beta_ext/beta1-1=+1.059e-02  (b_ext-b_N)/R=-1.311e-04
+     l/R=   0.01: mu_app=0.35787859  e_mu=-2.304e-03  b_ext/l=+12.311856  e_b=-5.904e-02  b_ext/b_N-1=-1.505e-02  beta_ext/beta1-1=+1.294e-02  (b_ext-b_N)/R=-1.881e-03
+     l/R=   0.05: mu_app=0.09448275  e_mu=-1.512e-01  b_ext/l=+10.137467  e_b=-2.233e+00  b_ext/b_N-1=-1.890e-01  beta_ext/beta1-1=+4.662e-02  (b_ext-b_N)/R=-1.181e-01
+     l/R=    0.1: mu_app=0.05324386  e_mu=-6.648e-01  b_ext/l=+3.404208  e_b=-8.967e+00  b_ext/b_N-1=-7.277e-01  beta_ext/beta1-1=+2.310e-01  (b_ext-b_N)/R=-9.096e-01
+     l/R=   0.25: mu_app=0.04871801  e_mu=-9.645e-01  b_ext/l=-0.017523  e_b=-1.239e+01  b_ext/b_N-1=-1.001e+00  beta_ext/beta1-1=-2.634e+01  (b_ext-b_N)/R=-3.129e+00
+     l/R=    0.5: mu_app=0.12433013  e_mu=-9.758e-01  b_ext/l=-0.074953  e_b=-1.245e+01  b_ext/b_N-1=-1.006e+00  beta_ext/beta1-1=-5.042e+00  (b_ext-b_N)/R=-6.287e+00
+   kap=1.1, Dm=0.5, b1/l=10.0, b2/l=0.1:  b_lim/l = +12.38566158
+     l/R=  0.001: mu_app=1.00004568  e_mu=-1.147e-05  b_ext/l=+12.383848  e_b=-1.813e-03  b_ext/b_N-1=-9.292e-03  beta_ext/beta1-1=+9.368e-03  (b_ext-b_N)/R=-1.162e-04
+     l/R=   0.01: mu_app=0.35752835  e_mu=-2.041e-03  b_ext/l=+12.333326  e_b=-5.234e-02  b_ext/b_N-1=-1.333e-02  beta_ext/beta1-1=+1.145e-02  (b_ext-b_N)/R=-1.667e-03
+     l/R=   0.05: mu_app=0.09416090  e_mu=-1.352e-01  b_ext/l=+10.386427  e_b=-1.999e+00  b_ext/b_N-1=-1.691e-01  beta_ext/beta1-1=+4.083e-02  (b_ext-b_N)/R=-1.057e-01
+     l/R=    0.1: mu_app=0.05225461  e_mu=-6.196e-01  b_ext/l=+4.013087  e_b=-8.373e+00  b_ext/b_N-1=-6.790e-01  beta_ext/beta1-1=+1.848e-01  (b_ext-b_N)/R=-8.487e-01
+     l/R=   0.25: mu_app=0.03886428  e_mu=-9.577e-01  b_ext/l=+0.071287  e_b=-1.231e+01  b_ext/b_N-1=-9.943e-01  beta_ext/beta1-1=+6.413e+00  (b_ext-b_N)/R=-3.107e+00
+     l/R=    0.5: mu_app=0.06690346  e_mu=-9.781e-01  b_ext/l=-0.058533  e_b=-1.244e+01  b_ext/b_N-1=-1.005e+00  beta_ext/beta1-1=-5.679e+00  (b_ext-b_N)/R=-6.279e+00
+   kap=1.1, Dm=0.5, b1/l=10.0, b2/l=1.0:  b_lim/l = +12.44364917
+     l/R=  0.001: mu_app=0.99910121  e_mu=-5.645e-06  b_ext/l=+12.442756  e_b=-8.931e-04  b_ext/b_N-1=-4.580e-03  beta_ext/beta1-1=+4.595e-03  (b_ext-b_N)/R=-5.724e-05
+     l/R=   0.01: mu_app=0.35615914  e_mu=-1.007e-03  b_ext/l=+12.417774  e_b=-2.587e-02  b_ext/b_N-1=-6.578e-03  beta_ext/beta1-1=+5.608e-03  (b_ext-b_N)/R=-8.223e-04
+     l/R=   0.05: mu_app=0.09294697  e_mu=-6.982e-02  b_ext/l=+11.405797  e_b=-1.038e+00  b_ext/b_N-1=-8.754e-02  beta_ext/beta1-1=+1.941e-02  (b_ext-b_N)/R=-5.471e-02
+     l/R=    0.1: mu_app=0.04947150  e_mu=-3.865e-01  b_ext/l=+7.185384  e_b=-5.258e+00  b_ext/b_N-1=-4.252e-01  beta_ext/beta1-1=+6.728e-02  (b_ext-b_N)/R=-5.315e-01
+     l/R=   0.25: mu_app=0.02435181  e_mu=-9.012e-01  b_ext/l=+0.807207  e_b=-1.164e+01  b_ext/b_N-1=-9.354e-01  beta_ext/beta1-1=+5.303e-01  (b_ext-b_N)/R=-2.923e+00
+     l/R=    0.5: mu_app=0.02021324  e_mu=-9.755e-01  b_ext/l=+0.051028  e_b=-1.239e+01  b_ext/b_N-1=-9.959e-01  beta_ext/beta1-1=+5.001e+00  (b_ext-b_N)/R=-6.224e+00
+   kap=1.1, Dm=0.5, b1/l=10.0, b2/l=10.0:  b_lim/l = +12.49071891
+     l/R=  0.001: mu_app=0.99833588  e_mu=-9.290e-07  b_ext/l=+12.490572  e_b=-1.470e-04  b_ext/b_N-1=-7.542e-04  beta_ext/beta1-1=+7.539e-04  (b_ext-b_N)/R=-9.428e-06
+     l/R=   0.01: mu_app=0.35505551  e_mu=-1.660e-04  b_ext/l=+12.486446  e_b=-4.273e-03  b_ext/b_N-1=-1.084e-03  beta_ext/beta1-1=+9.193e-04  (b_ext-b_N)/R=-1.355e-04
+     l/R=   0.05: mu_app=0.09200311  e_mu=-1.213e-02  b_ext/l=+12.309831  e_b=-1.809e-01  b_ext/b_N-1=-1.521e-02  beta_ext/beta1-1=+3.135e-03  (b_ext-b_N)/R=-9.508e-03
+     l/R=    0.1: mu_app=0.04792617  e_mu=-8.359e-02  b_ext/l=+11.347699  e_b=-1.143e+00  b_ext/b_N-1=-9.218e-02  beta_ext/beta1-1=+9.471e-03  (b_ext-b_N)/R=-1.152e-01
+     l/R=   0.25: mu_app=0.02009591  e_mu=-5.719e-01  b_ext/l=+5.079206  e_b=-7.412e+00  b_ext/b_N-1=-5.937e-01  beta_ext/beta1-1=+5.350e-02  (b_ext-b_N)/R=-1.855e+00
+     l/R=    0.5: mu_app=0.01097779  e_mu=-9.051e-01  b_ext/l=+0.971784  e_b=-1.152e+01  b_ext/b_N-1=-9.223e-01  beta_ext/beta1-1=+2.207e-01  (b_ext-b_N)/R=-5.764e+00
+   kap=1.1, Dm=2.0, b1/l=0.0, b2/l=0.0:  b_lim/l = -0.28867513
+     l/R=  0.001: mu_app=2.01171995  e_mu=+7.715e-08  b_ext/l=-0.288664  e_b=+1.141e-05  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.887e-04
+     l/R=   0.01: mu_app=2.12368818  e_mu=+9.774e-06  b_ext/l=-0.288542  e_b=+1.335e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.885e-03
+     l/R=   0.05: mu_app=2.62754492  e_mu=+4.888e-02  b_ext/l=-0.199807  e_b=+8.887e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-9.990e-03
+     l/R=    0.1: mu_app=2.88245431  e_mu=+2.070e-01  b_ext/l=-0.080518  e_b=+2.082e-01  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-8.052e-03
+     l/R=   0.25: mu_app=3.09286650  e_mu=+3.989e-01  b_ext/l=-0.018910  e_b=+2.698e-01  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-4.728e-03
+     l/R=    0.5: mu_app=3.45364188  e_mu=+4.002e-01  b_ext/l=-0.018746  e_b=+2.699e-01  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-9.373e-03
+   kap=1.1, Dm=2.0, b1/l=0.0, b2/l=0.1:  b_lim/l = -0.25879237
+     l/R=  0.001: mu_app=2.01050040  e_mu=+6.201e-08  b_ext/l=-0.258783  e_b=+9.174e-06  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.588e-04
+     l/R=   0.01: mu_app=2.11018264  e_mu=+7.862e-06  b_ext/l=-0.258685  e_b=+1.076e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.587e-03
+     l/R=   0.05: mu_app=2.55808869  e_mu=+3.978e-02  b_ext/l=-0.185378  e_b=+7.341e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-9.269e-03
+     l/R=    0.1: mu_app=2.81009047  e_mu=+1.738e-01  b_ext/l=-0.081556  e_b=+1.772e-01  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-8.156e-03
+     l/R=   0.25: mu_app=3.01616571  e_mu=+3.684e-01  b_ext/l=-0.018357  e_b=+2.404e-01  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-4.589e-03
+     l/R=    0.5: mu_app=3.20344484  e_mu=+4.248e-01  b_ext/l=-0.010947  e_b=+2.478e-01  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-5.474e-03
+   kap=1.1, Dm=2.0, b1/l=0.0, b2/l=1.0:  b_lim/l = -0.13397460
+     l/R=  0.001: mu_app=2.00542230  e_mu=+1.663e-08  b_ext/l=-0.133972  e_b=+2.462e-06  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.340e-04
+     l/R=   0.01: mu_app=2.05557172  e_mu=+2.115e-06  b_ext/l=-0.133945  e_b=+2.919e-05  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.339e-03
+     l/R=   0.05: mu_app=2.27963709  e_mu=+1.138e-02  b_ext/l=-0.111671  e_b=+2.230e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-5.584e-03
+     l/R=    0.1: mu_app=2.46896881  e_mu=+5.864e-02  b_ext/l=-0.070581  e_b=+6.339e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-7.058e-03
+     l/R=   0.25: mu_app=2.72031603  e_mu=+1.854e-01  b_ext/l=-0.025465  e_b=+1.085e-01  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-6.366e-03
+     l/R=    0.5: mu_app=2.87030072  e_mu=+2.926e-01  b_ext/l=-0.009842  e_b=+1.241e-01  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-4.921e-03
+   kap=1.1, Dm=2.0, b1/l=0.0, b2/l=10.0:  b_lim/l = -0.02300749
+     l/R=  0.001: mu_app=2.00092910  e_mu=+4.906e-10  b_ext/l=-0.023007  e_b=+7.268e-08  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.301e-05
+     l/R=   0.01: mu_app=2.00932975  e_mu=+6.258e-08  b_ext/l=-0.023007  e_b=+8.701e-07  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.301e-04
+     l/R=   0.05: mu_app=2.04669789  e_mu=+3.626e-04  b_ext/l=-0.022259  e_b=+7.480e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.113e-03
+     l/R=    0.1: mu_app=2.09046117  e_mu=+2.365e-03  b_ext/l=-0.020321  e_b=+2.687e-03  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.032e-03
+     l/R=   0.25: mu_app=2.20118232  e_mu=+1.390e-02  b_ext/l=-0.015612  e_b=+7.395e-03  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-3.903e-03
+     l/R=    0.5: mu_app=2.33710484  e_mu=+4.010e-02  b_ext/l=-0.010893  e_b=+1.211e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-5.447e-03
+   kap=1.1, Dm=2.0, b1/l=0.1, b2/l=0.0:  b_lim/l = -0.08867513
+     l/R=  0.001: mu_app=2.00358705  e_mu=-3.439e-07  b_ext/l=-0.088726  e_b=-5.115e-05  b_ext/b_N-1=-1.444e+00  beta_ext/beta1-1=-3.254e+00  (b_ext-b_N)/R=-2.887e-04
+     l/R=   0.01: mu_app=2.03658080  e_mu=-3.165e-05  b_ext/l=-0.089154  e_b=-4.791e-04  b_ext/b_N-1=-1.446e+00  beta_ext/beta1-1=-3.243e+00  (b_ext-b_N)/R=-2.892e-03
+     l/R=   0.05: mu_app=2.08117730  e_mu=+4.782e-02  b_ext/l=+0.006885  e_b=+9.556e-02  b_ext/b_N-1=-9.656e-01  beta_ext/beta1-1=+2.944e+01  (b_ext-b_N)/R=-9.656e-03
+     l/R=    0.1: mu_app=1.83808733  e_mu=+1.992e-01  b_ext/l=+0.151035  e_b=+2.397e-01  b_ext/b_N-1=-2.448e-01  beta_ext/beta1-1=+5.880e-01  (b_ext-b_N)/R=-4.897e-03
+     l/R=   0.25: mu_app=1.30991941  e_mu=+2.346e-01  b_ext/l=+0.175393  e_b=+2.641e-01  b_ext/b_N-1=-1.230e-01  beta_ext/beta1-1=+4.078e-01  (b_ext-b_N)/R=-6.152e-03
+     l/R=    0.5: mu_app=1.20533996  e_mu=-2.828e-01  b_ext/l=+0.018830  e_b=+1.075e-01  b_ext/b_N-1=-9.058e-01  beta_ext/beta1-1=+6.617e+00  (b_ext-b_N)/R=-9.058e-02
+   kap=1.1, Dm=2.0, b1/l=0.1, b2/l=0.1:  b_lim/l = -0.05879237
+     l/R=  0.001: mu_app=2.00237716  e_mu=-3.156e-07  b_ext/l=-0.058839  e_b=-4.694e-05  b_ext/b_N-1=-1.294e+00  beta_ext/beta1-1=-4.399e+00  (b_ext-b_N)/R=-2.588e-04
+     l/R=   0.01: mu_app=2.02413990  e_mu=-2.940e-05  b_ext/l=-0.059237  e_b=-4.444e-04  b_ext/b_N-1=-1.296e+00  beta_ext/beta1-1=-4.376e+00  (b_ext-b_N)/R=-2.592e-03
+     l/R=   0.05: mu_app=2.03695732  e_mu=+3.884e-02  b_ext/l=+0.019808  e_b=+7.860e-02  b_ext/b_N-1=-9.010e-01  beta_ext/beta1-1=+9.489e+00  (b_ext-b_N)/R=-9.010e-03
+     l/R=    0.1: mu_app=1.80619410  e_mu=+1.677e-01  b_ext/l=+0.145157  e_b=+2.039e-01  b_ext/b_N-1=-2.742e-01  beta_ext/beta1-1=+6.088e-01  (b_ext-b_N)/R=-5.484e-03
+     l/R=   0.25: mu_app=1.26440165  e_mu=+2.606e-01  b_ext/l=+0.196994  e_b=+2.558e-01  b_ext/b_N-1=-1.503e-02  beta_ext/beta1-1=+2.798e-01  (b_ext-b_N)/R=-7.514e-04
+     l/R=    0.5: mu_app=0.97440517  e_mu=-9.992e-02  b_ext/l=+0.083980  e_b=+1.428e-01  b_ext/b_N-1=-5.801e-01  beta_ext/beta1-1=+1.144e+00  (b_ext-b_N)/R=-5.801e-02
+   kap=1.1, Dm=2.0, b1/l=0.1, b2/l=1.0:  b_lim/l = +0.06602540
+     l/R=  0.001: mu_app=1.99733924  e_mu=-1.791e-07  b_ext/l=+0.065999  e_b=-2.665e-05  b_ext/b_N-1=-6.700e-01  beta_ext/beta1-1=+2.030e+00  (b_ext-b_N)/R=-1.340e-04
+     l/R=   0.01: mu_app=1.97376898  e_mu=-1.746e-05  b_ext/l=+0.065763  e_b=-2.626e-04  b_ext/b_N-1=-6.712e-01  beta_ext/beta1-1=+2.041e+00  (b_ext-b_N)/R=-1.342e-03
+     l/R=   0.05: mu_app=1.85496823  e_mu=+1.089e-02  b_ext/l=+0.089117  e_b=+2.309e-02  b_ext/b_N-1=-5.544e-01  beta_ext/beta1-1=+1.269e+00  (b_ext-b_N)/R=-5.544e-03
+     l/R=    0.1: mu_app=1.65311044  e_mu=+5.649e-02  b_ext/l=+0.137839  e_b=+7.181e-02  b_ext/b_N-1=-3.108e-01  beta_ext/beta1-1=+5.329e-01  (b_ext-b_N)/R=-6.216e-03
+     l/R=   0.25: mu_app=1.16498501  e_mu=+1.642e-01  b_ext/l=+0.197935  e_b=+1.319e-01  b_ext/b_N-1=-1.032e-02  beta_ext/beta1-1=+1.764e-01  (b_ext-b_N)/R=-5.162e-04
+     l/R=    0.5: mu_app=0.77776183  e_mu=+1.600e-01  b_ext/l=+0.196516  e_b=+1.305e-01  b_ext/b_N-1=-1.742e-02  beta_ext/beta1-1=+1.806e-01  (b_ext-b_N)/R=-1.742e-03
+   kap=1.1, Dm=2.0, b1/l=0.1, b2/l=10.0:  b_lim/l = +0.17699251
+     l/R=  0.001: mu_app=1.99288150  e_mu=-3.317e-08  b_ext/l=+0.176988  e_b=-4.935e-06  b_ext/b_N-1=-1.151e-01  beta_ext/beta1-1=+1.300e-01  (b_ext-b_N)/R=-2.301e-05
+     l/R=   0.01: mu_app=1.93103569  e_mu=-3.342e-06  b_ext/l=+0.176942  e_b=-5.018e-05  b_ext/b_N-1=-1.153e-01  beta_ext/beta1-1=+1.303e-01  (b_ext-b_N)/R=-2.306e-04
+     l/R=   0.05: mu_app=1.69660104  e_mu=+2.739e-04  b_ext/l=+0.177536  e_b=+5.440e-04  b_ext/b_N-1=-1.123e-01  beta_ext/beta1-1=+1.268e-01  (b_ext-b_N)/R=-1.123e-03
+     l/R=    0.1: mu_app=1.47096789  e_mu=+1.998e-03  b_ext/l=+0.179550  e_b=+2.558e-03  b_ext/b_N-1=-1.022e-01  beta_ext/beta1-1=+1.161e-01  (b_ext-b_N)/R=-2.045e-03
+     l/R=   0.25: mu_app=1.04550814  e_mu=+1.134e-02  b_ext/l=+0.185243  e_b=+8.251e-03  b_ext/b_N-1=-7.378e-02  beta_ext/beta1-1=+9.190e-02  (b_ext-b_N)/R=-3.689e-03
+     l/R=    0.5: mu_app=0.70118664  e_mu=+2.713e-02  b_ext/l=+0.191232  e_b=+1.424e-02  b_ext/b_N-1=-4.384e-02  beta_ext/beta1-1=+7.423e-02  (b_ext-b_N)/R=-4.384e-03
+   kap=1.1, Dm=2.0, b1/l=1.0, b2/l=0.0:  b_lim/l = +1.71132487
+     l/R=  0.001: mu_app=1.93324636  e_mu=-4.191e-06  b_ext/l=+1.710696  e_b=-6.286e-04  b_ext/b_N-1=-1.447e-01  beta_ext/beta1-1=+1.691e-01  (b_ext-b_N)/R=-2.893e-04
+     l/R=   0.01: mu_app=1.48756026  e_mu=-4.622e-04  b_ext/l=+1.703820  e_b=-7.505e-03  b_ext/b_N-1=-1.481e-01  beta_ext/beta1-1=+1.733e-01  (b_ext-b_N)/R=-2.962e-03
+     l/R=   0.05: mu_app=0.72782832  e_mu=+2.860e-02  b_ext/l=+1.810038  e_b=+9.871e-02  b_ext/b_N-1=-9.498e-02  beta_ext/beta1-1=+1.366e-01  (b_ext-b_N)/R=-9.498e-03
+     l/R=    0.1: mu_app=0.44457016  e_mu=+2.935e-03  b_ext/l=+1.740145  e_b=+2.882e-02  b_ext/b_N-1=-1.299e-01  beta_ext/beta1-1=+1.527e-01  (b_ext-b_N)/R=-2.599e-02
+     l/R=   0.25: mu_app=0.30271847  e_mu=-7.430e-01  b_ext/l=+0.138391  e_b=-1.573e+00  b_ext/b_N-1=-9.308e-01  beta_ext/beta1-1=+2.715e+00  (b_ext-b_N)/R=-4.654e-01
+     l/R=    0.5: mu_app=0.55377280  e_mu=-8.959e-01  b_ext/l=-0.061825  e_b=-1.773e+00  b_ext/b_N-1=-1.031e+00  beta_ext/beta1-1=-4.369e+00  (b_ext-b_N)/R=-1.031e+00
+   kap=1.1, Dm=2.0, b1/l=1.0, b2/l=0.1:  b_lim/l = +1.74120763
+     l/R=  0.001: mu_app=1.93211843  e_mu=-3.766e-06  b_ext/l=+1.740643  e_b=-5.649e-04  b_ext/b_N-1=-1.297e-01  beta_ext/beta1-1=+1.490e-01  (b_ext-b_N)/R=-2.594e-04
+     l/R=   0.01: mu_app=1.48081973  e_mu=-4.166e-04  b_ext/l=+1.734435  e_b=-6.772e-03  b_ext/b_N-1=-1.328e-01  beta_ext/beta1-1=+1.526e-01  (b_ext-b_N)/R=-2.656e-03
+     l/R=   0.05: mu_app=0.72152159  e_mu=+2.203e-02  b_ext/l=+1.816471  e_b=+7.526e-02  b_ext/b_N-1=-9.176e-02  beta_ext/beta1-1=+1.253e-01  (b_ext-b_N)/R=-9.176e-03
+     l/R=    0.1: mu_app=0.43920811  e_mu=+9.908e-03  b_ext/l=+1.783172  e_b=+4.196e-02  b_ext/b_N-1=-1.084e-01  beta_ext/beta1-1=+1.327e-01  (b_ext-b_N)/R=-2.168e-02
+     l/R=   0.25: mu_app=0.26338548  e_mu=-6.789e-01  b_ext/l=+0.285123  e_b=-1.456e+00  b_ext/b_N-1=-8.574e-01  beta_ext/beta1-1=+1.253e+00  (b_ext-b_N)/R=-4.287e-01
+     l/R=    0.5: mu_app=0.32438622  e_mu=-8.892e-01  b_ext/l=-0.031372  e_b=-1.773e+00  b_ext/b_N-1=-1.016e+00  beta_ext/beta1-1=-8.067e+00  (b_ext-b_N)/R=-1.016e+00
+   kap=1.1, Dm=2.0, b1/l=1.0, b2/l=1.0:  b_lim/l = +1.86602540
+     l/R=  0.001: mu_app=1.92742128  e_mu=-1.968e-06  b_ext/l=+1.865730  e_b=-2.953e-04  b_ext/b_N-1=-6.713e-02  beta_ext/beta1-1=+7.196e-02  (b_ext-b_N)/R=-1.343e-04
+     l/R=   0.01: mu_app=1.45330436  e_mu=-2.205e-04  b_ext/l=+1.862423  e_b=-3.603e-03  b_ext/b_N-1=-6.879e-02  beta_ext/beta1-1=+7.363e-02  (b_ext-b_N)/R=-1.376e-03
+     l/R=   0.05: mu_app=0.69420162  e_mu=+2.765e-03  b_ext/l=+1.871954  e_b=+5.929e-03  b_ext/b_N-1=-6.402e-02  beta_ext/beta1-1=+7.136e-02  (b_ext-b_N)/R=-6.402e-03
+     l/R=    0.1: mu_app=0.41989809  e_mu=+1.047e-03  b_ext/l=+1.867050  e_b=+1.025e-03  b_ext/b_N-1=-6.647e-02  beta_ext/beta1-1=+7.233e-02  (b_ext-b_N)/R=-1.329e-02
+     l/R=   0.25: mu_app=0.20439554  e_mu=-3.671e-01  b_ext/l=+1.029130  e_b=-8.369e-01  b_ext/b_N-1=-4.854e-01  beta_ext/beta1-1=+2.299e-01  (b_ext-b_N)/R=-2.427e-01
+     l/R=    0.5: mu_app=0.13753794  e_mu=-8.011e-01  b_ext/l=+0.187479  e_b=-1.679e+00  b_ext/b_N-1=-9.063e-01  beta_ext/beta1-1=+1.122e+00  (b_ext-b_N)/R=-9.063e-01
+   kap=1.1, Dm=2.0, b1/l=1.0, b2/l=10.0:  b_lim/l = +1.97699251
+     l/R=  0.001: mu_app=1.92326439  e_mu=-3.408e-07  b_ext/l=+1.976941  e_b=-5.116e-05  b_ext/b_N-1=-1.153e-02  beta_ext/beta1-1=+1.166e-02  (b_ext-b_N)/R=-2.306e-05
+     l/R=   0.01: mu_app=1.42967518  e_mu=-3.862e-05  b_ext/l=+1.976359  e_b=-6.338e-04  b_ext/b_N-1=-1.182e-02  beta_ext/beta1-1=+1.192e-02  (b_ext-b_N)/R=-2.364e-04
+     l/R=   0.05: mu_app=0.66826200  e_mu=-1.112e-03  b_ext/l=+1.971586  e_b=-5.407e-03  b_ext/b_N-1=-1.421e-02  beta_ext/beta1-1=+1.328e-02  (b_ext-b_N)/R=-1.421e-03
+     l/R=    0.1: mu_app=0.40164234  e_mu=-6.084e-03  b_ext/l=+1.956839  e_b=-2.015e-02  b_ext/b_N-1=-2.158e-02  beta_ext/beta1-1=+1.584e-02  (b_ext-b_N)/R=-4.316e-03
+     l/R=   0.25: mu_app=0.18431108  e_mu=-7.999e-02  b_ext/l=+1.780468  e_b=-1.965e-01  b_ext/b_N-1=-1.098e-01  beta_ext/beta1-1=+3.345e-02  (b_ext-b_N)/R=-5.488e-02
+     l/R=    0.5: mu_app=0.09979508  e_mu=-3.981e-01  b_ext/l=+1.096331  e_b=-8.807e-01  b_ext/b_N-1=-4.518e-01  beta_ext/beta1-1=+9.805e-02  (b_ext-b_N)/R=-4.518e-01
+   kap=1.1, Dm=2.0, b1/l=10.0, b2/l=0.0:  b_lim/l = +19.71132487
+     l/R=  0.001: mu_app=1.43090408  e_mu=-4.843e-05  b_ext/l=+19.703380  e_b=-7.944e-03  b_ext/b_N-1=-1.483e-02  beta_ext/beta1-1=+1.501e-02  (b_ext-b_N)/R=-2.966e-04
+     l/R=   0.01: mu_app=0.40312072  e_mu=-1.039e-02  b_ext/l=+19.372700  e_b=-3.386e-01  b_ext/b_N-1=-3.137e-02  beta_ext/beta1-1=+2.166e-02  (b_ext-b_N)/R=-6.273e-03
+     l/R=   0.05: mu_app=0.10233459  e_mu=-4.961e-01  b_ext/l=+8.768387  e_b=-1.094e+01  b_ext/b_N-1=-5.616e-01  beta_ext/beta1-1=+1.494e-01  (b_ext-b_N)/R=-5.616e-01
+     l/R=    0.1: mu_app=0.06918854  e_mu=-9.018e-01  b_ext/l=+0.911353  e_b=-1.880e+01  b_ext/b_N-1=-9.544e-01  beta_ext/beta1-1=+1.156e+00  (b_ext-b_N)/R=-1.909e+00
+     l/R=   0.25: mu_app=0.13565639  e_mu=-9.765e-01  b_ext/l=-0.129543  e_b=-1.984e+01  b_ext/b_N-1=-1.006e+00  beta_ext/beta1-1=-4.627e+00  (b_ext-b_N)/R=-5.032e+00
+     l/R=    0.5: mu_app=0.46721339  e_mu=-9.603e-01  b_ext/l=-0.082269  e_b=-1.979e+01  b_ext/b_N-1=-1.004e+00  beta_ext/beta1-1=-1.064e+01  (b_ext-b_N)/R=-1.004e+01
+   kap=1.1, Dm=2.0, b1/l=10.0, b2/l=0.1:  b_lim/l = +19.74120763
+     l/R=  0.001: mu_app=1.43027716  e_mu=-4.344e-05  b_ext/l=+19.734081  e_b=-7.126e-03  b_ext/b_N-1=-1.330e-02  beta_ext/beta1-1=+1.343e-02  (b_ext-b_N)/R=-2.659e-04
+     l/R=   0.01: mu_app=0.40249217  e_mu=-9.339e-03  b_ext/l=+19.436484  e_b=-3.047e-01  b_ext/b_N-1=-2.818e-02  beta_ext/beta1-1=+1.938e-02  (b_ext-b_N)/R=-5.635e-03
+     l/R=   0.05: mu_app=0.10140732  e_mu=-4.659e-01  b_ext/l=+9.447815  e_b=-1.029e+01  b_ext/b_N-1=-5.276e-01  beta_ext/beta1-1=+1.306e-01  (b_ext-b_N)/R=-5.276e-01
+     l/R=    0.1: mu_app=0.06547723  e_mu=-8.876e-01  b_ext/l=+1.205071  e_b=-1.854e+01  b_ext/b_N-1=-9.397e-01  beta_ext/beta1-1=+8.648e-01  (b_ext-b_N)/R=-1.879e+00
+     l/R=   0.25: mu_app=0.09654263  e_mu=-9.764e-01  b_ext/l=-0.101443  e_b=-1.984e+01  b_ext/b_N-1=-1.005e+00  beta_ext/beta1-1=-5.646e+00  (b_ext-b_N)/R=-5.025e+00
+     l/R=    0.5: mu_app=0.23789753  e_mu=-9.697e-01  b_ext/l=-0.073872  e_b=-1.982e+01  b_ext/b_N-1=-1.004e+00  beta_ext/beta1-1=-9.198e+00  (b_ext-b_N)/R=-1.004e+01
+   kap=1.1, Dm=2.0, b1/l=10.0, b2/l=1.0:  b_lim/l = +19.86602540
+     l/R=  0.001: mu_app=1.42766442  e_mu=-2.253e-05  b_ext/l=+19.862327  e_b=-3.699e-03  b_ext/b_N-1=-6.884e-03  beta_ext/beta1-1=+6.909e-03  (b_ext-b_N)/R=-1.377e-04
+     l/R=   0.01: mu_app=0.39988320  e_mu=-4.895e-03  b_ext/l=+19.705753  e_b=-1.603e-01  b_ext/b_N-1=-1.471e-02  beta_ext/beta1-1=+9.964e-03  (b_ext-b_N)/R=-2.942e-03
+     l/R=   0.05: mu_app=0.09784127  e_mu=-3.027e-01  b_ext/l=+13.134319  e_b=-6.732e+00  b_ext/b_N-1=-3.433e-01  beta_ext/beta1-1=+6.180e-02  (b_ext-b_N)/R=-3.433e-01
+     l/R=    0.1: mu_app=0.05501543  e_mu=-7.792e-01  b_ext/l=+3.481661  e_b=-1.638e+01  b_ext/b_N-1=-8.259e-01  beta_ext/beta1-1=+2.683e-01  (b_ext-b_N)/R=-1.652e+00
+     l/R=   0.25: mu_app=0.03877693  e_mu=-9.694e-01  b_ext/l=+0.114355  e_b=-1.975e+01  b_ext/b_N-1=-9.943e-01  beta_ext/beta1-1=+4.347e+00  (b_ext-b_N)/R=-4.971e+00
+     l/R=    0.5: mu_app=0.05128146  e_mu=-9.844e-01  b_ext/l=-0.038855  e_b=-1.990e+01  b_ext/b_N-1=-1.002e+00  beta_ext/beta1-1=-9.024e+00  (b_ext-b_N)/R=-1.002e+01
+   kap=1.1, Dm=2.0, b1/l=10.0, b2/l=10.0:  b_lim/l = +19.97699251
+     l/R=  0.001: mu_app=1.42534951  e_mu=-3.876e-06  b_ext/l=+19.976356  e_b=-6.366e-04  b_ext/b_N-1=-1.182e-03  beta_ext/beta1-1=+1.180e-03  (b_ext-b_N)/R=-2.364e-05
+     l/R=   0.01: mu_app=0.39758570  e_mu=-8.499e-04  b_ext/l=+19.949077  e_b=-2.792e-02  b_ext/b_N-1=-2.546e-03  beta_ext/beta1-1=+1.701e-03  (b_ext-b_N)/R=-5.092e-04
+     l/R=   0.05: mu_app=0.09498589  e_mu=-6.806e-02  b_ext/l=+18.454848  e_b=-1.522e+00  b_ext/b_N-1=-7.726e-02  beta_ext/beta1-1=+9.963e-03  (b_ext-b_N)/R=-7.726e-02
+     l/R=    0.1: mu_app=0.04931384  e_mu=-3.569e-01  b_ext/l=+12.428122  e_b=-7.549e+00  b_ext/b_N-1=-3.786e-01  beta_ext/beta1-1=+3.492e-02  (b_ext-b_N)/R=-7.572e-01
+     l/R=   0.25: mu_app=0.02191336  e_mu=-8.839e-01  b_ext/l=+1.901447  e_b=-1.808e+01  b_ext/b_N-1=-9.049e-01  beta_ext/beta1-1=+2.209e-01  (b_ext-b_N)/R=-4.525e+00
+     l/R=    0.5: mu_app=0.01440578  e_mu=-9.771e-01  b_ext/l=+0.215707  e_b=-1.976e+01  b_ext/b_N-1=-9.892e-01  beta_ext/beta1-1=+1.122e+00  (b_ext-b_N)/R=-9.892e+00
+   kap=2.0, Dm=0.5, b1/l=0.0, b2/l=0.0:  b_lim/l = -0.12909944
+     l/R=  0.001: mu_app=1.25048436  e_mu=-2.078e-08  b_ext/l=-0.129120  e_b=-2.079e-05  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.291e-04
+     l/R=   0.01: mu_app=1.25486521  e_mu=-2.028e-06  b_ext/l=-0.129303  e_b=-2.038e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.293e-03
+     l/R=   0.05: mu_app=1.27480786  e_mu=-4.536e-05  b_ext/l=-0.130030  e_b=-9.309e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-6.502e-03
+     l/R=    0.1: mu_app=1.30083148  e_mu=-1.560e-04  b_ext/l=-0.130753  e_b=-1.654e-03  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.308e-02
+     l/R=   0.25: mu_app=1.38540229  e_mu=+1.167e-04  b_ext/l=-0.130173  e_b=-1.073e-03  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-3.254e-02
+     l/R=    0.5: mu_app=1.52697977  e_mu=+1.428e-02  b_ext/l=-0.113134  e_b=+1.597e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-5.657e-02
+   kap=2.0, Dm=0.5, b1/l=0.0, b2/l=0.1:  b_lim/l = -0.11433842
+     l/R=  0.001: mu_app=1.25042896  e_mu=-1.630e-08  b_ext/l=-0.114355  e_b=-1.631e-05  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.144e-04
+     l/R=   0.01: mu_app=1.25430649  e_mu=-1.591e-06  b_ext/l=-0.114498  e_b=-1.598e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.145e-03
+     l/R=   0.05: mu_app=1.27190908  e_mu=-3.554e-05  b_ext/l=-0.115069  e_b=-7.301e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-5.753e-03
+     l/R=    0.1: mu_app=1.29476358  e_mu=-1.221e-04  b_ext/l=-0.115635  e_b=-1.297e-03  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.156e-02
+     l/R=   0.25: mu_app=1.36830833  e_mu=+9.490e-05  b_ext/l=-0.115169  e_b=-8.303e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.879e-02
+     l/R=    0.5: mu_app=1.49078051  e_mu=+1.155e-02  b_ext/l=-0.101222  e_b=+1.312e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-5.061e-02
+   kap=2.0, Dm=0.5, b1/l=0.0, b2/l=1.0:  b_lim/l = -0.05635083
+     l/R=  0.001: mu_app=1.25021136  e_mu=-3.958e-09  b_ext/l=-0.056355  e_b=-3.960e-06  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-5.635e-05
+     l/R=   0.01: mu_app=1.25211771  e_mu=-3.860e-07  b_ext/l=-0.056390  e_b=-3.882e-05  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-5.639e-04
+     l/R=   0.05: mu_app=1.26067882  e_mu=-8.593e-06  b_ext/l=-0.056528  e_b=-1.772e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.826e-03
+     l/R=    0.1: mu_app=1.27157969  e_mu=-2.939e-05  b_ext/l=-0.056666  e_b=-3.147e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-5.667e-03
+     l/R=   0.25: mu_app=1.30538888  e_mu=+2.621e-05  b_ext/l=-0.056541  e_b=-1.903e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.414e-02
+     l/R=    0.5: mu_app=1.36124139  e_mu=+3.151e-03  b_ext/l=-0.052551  e_b=+3.800e-03  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.628e-02
+   kap=2.0, Dm=0.5, b1/l=0.0, b2/l=10.0:  b_lim/l = -0.00928109
+     l/R=  0.001: mu_app=1.25003481  e_mu=-1.074e-10  b_ext/l=-0.009281  e_b=-1.074e-07  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-9.281e-06
+     l/R=   0.01: mu_app=1.25034816  e_mu=-1.046e-08  b_ext/l=-0.009282  e_b=-1.053e-06  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-9.282e-05
+     l/R=   0.05: mu_app=1.25174324  e_mu=-2.322e-07  b_ext/l=-0.009286  e_b=-4.805e-06  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-4.643e-04
+     l/R=    0.1: mu_app=1.25349235  e_mu=-7.917e-07  b_ext/l=-0.009290  e_b=-8.529e-06  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-9.290e-04
+     l/R=   0.25: mu_app=1.25876766  e_mu=+7.803e-07  b_ext/l=-0.009286  e_b=-4.906e-06  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.321e-03
+     l/R=    0.5: mu_app=1.26753833  e_mu=+9.402e-05  b_ext/l=-0.009163  e_b=+1.186e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-4.581e-03
+   kap=2.0, Dm=0.5, b1/l=0.1, b2/l=0.0:  b_lim/l = -0.00409944
+     l/R=  0.001: mu_app=1.25001563  e_mu=-1.015e-07  b_ext/l=-0.004201  e_b=-1.015e-04  b_ext/b_N-1=-1.034e+00  beta_ext/beta1-1=-3.076e+01  (b_ext-b_N)/R=-1.292e-04
+     l/R=   0.01: mu_app=1.25017907  e_mu=-1.011e-05  b_ext/l=-0.005112  e_b=-1.012e-03  b_ext/b_N-1=-1.041e+00  beta_ext/beta1-1=-2.545e+01  (b_ext-b_N)/R=-1.301e-03
+     l/R=   0.05: mu_app=1.25139654  e_mu=-2.488e-04  b_ext/l=-0.009097  e_b=-4.998e-03  b_ext/b_N-1=-1.073e+00  beta_ext/beta1-1=-1.474e+01  (b_ext-b_N)/R=-6.705e-03
+     l/R=    0.1: mu_app=1.25402212  e_mu=-9.744e-04  b_ext/l=-0.013929  e_b=-9.830e-03  b_ext/b_N-1=-1.111e+00  beta_ext/beta1-1=-9.965e+00  (b_ext-b_N)/R=-1.389e-02
+     l/R=   0.25: mu_app=1.26804354  e_mu=-4.996e-03  b_ext/l=-0.025539  e_b=-2.144e-02  b_ext/b_N-1=-1.204e+00  beta_ext/beta1-1=-5.870e+00  (b_ext-b_N)/R=-3.763e-02
+     l/R=    0.5: mu_app=1.29438100  e_mu=-5.795e-03  b_ext/l=-0.026589  e_b=-2.249e-02  b_ext/b_N-1=-1.213e+00  beta_ext/beta1-1=-5.674e+00  (b_ext-b_N)/R=-7.579e-02
+   kap=2.0, Dm=0.5, b1/l=0.1, b2/l=0.1:  b_lim/l = +0.01066158
+     l/R=  0.001: mu_app=1.24996024  e_mu=-8.777e-08  b_ext/l=+0.010574  e_b=-8.778e-05  b_ext/b_N-1=-9.154e-01  beta_ext/beta1-1=+1.082e+01  (b_ext-b_N)/R=-1.144e-04
+     l/R=   0.01: mu_app=1.24962221  e_mu=-8.751e-06  b_ext/l=+0.009786  e_b=-8.758e-04  b_ext/b_N-1=-9.217e-01  beta_ext/beta1-1=+1.177e+01  (b_ext-b_N)/R=-1.152e-03
+     l/R=   0.05: mu_app=1.24854530  e_mu=-2.158e-04  b_ext/l=+0.006327  e_b=-4.334e-03  b_ext/b_N-1=-9.494e-01  beta_ext/beta1-1=+1.875e+01  (b_ext-b_N)/R=-5.934e-03
+     l/R=    0.1: mu_app=1.24815024  e_mu=-8.475e-04  b_ext/l=+0.002111  e_b=-8.551e-03  b_ext/b_N-1=-9.831e-01  beta_ext/beta1-1=+5.817e+01  (b_ext-b_N)/R=-1.229e-02
+     l/R=   0.25: mu_app=1.25226142  e_mu=-4.452e-03  b_ext/l=-0.008334  e_b=-1.900e-02  b_ext/b_N-1=-1.067e+00  beta_ext/beta1-1=-1.593e+01  (b_ext-b_N)/R=-3.333e-02
+     l/R=    0.5: mu_app=1.26260331  e_mu=-6.330e-03  b_ext/l=-0.010833  e_b=-2.149e-02  b_ext/b_N-1=-1.087e+00  beta_ext/beta1-1=-1.247e+01  (b_ext-b_N)/R=-6.792e-02
+   kap=2.0, Dm=0.5, b1/l=0.1, b2/l=1.0:  b_lim/l = +0.06864917
+     l/R=  0.001: mu_app=1.24974272  e_mu=-3.918e-08  b_ext/l=+0.068610  e_b=-3.919e-05  b_ext/b_N-1=-4.511e-01  beta_ext/beta1-1=+8.219e-01  (b_ext-b_N)/R=-5.639e-05
+     l/R=   0.01: mu_app=1.24744070  e_mu=-3.915e-06  b_ext/l=+0.068257  e_b=-3.919e-04  b_ext/b_N-1=-4.539e-01  beta_ext/beta1-1=+8.313e-01  (b_ext-b_N)/R=-5.674e-04
+     l/R=   0.05: mu_app=1.23749871  e_mu=-9.749e-05  b_ext/l=+0.066691  e_b=-1.959e-03  b_ext/b_N-1=-4.665e-01  beta_ext/beta1-1=+8.741e-01  (b_ext-b_N)/R=-2.915e-03
+     l/R=    0.1: mu_app=1.22571127  e_mu=-3.879e-04  b_ext/l=+0.064735  e_b=-3.915e-03  b_ext/b_N-1=-4.821e-01  beta_ext/beta1-1=+9.302e-01  (b_ext-b_N)/R=-6.027e-03
+     l/R=   0.25: mu_app=1.19411473  e_mu=-2.252e-03  b_ext/l=+0.059257  e_b=-9.392e-03  b_ext/b_N-1=-5.259e-01  beta_ext/beta1-1=+1.105e+00  (b_ext-b_N)/R=-1.644e-02
+     l/R=    0.5: mu_app=1.14933381  e_mu=-5.979e-03  b_ext/l=+0.054056  e_b=-1.459e-02  b_ext/b_N-1=-5.676e-01  beta_ext/beta1-1=+1.299e+00  (b_ext-b_N)/R=-3.547e-02
+   kap=2.0, Dm=0.5, b1/l=0.1, b2/l=10.0:  b_lim/l = +0.11571891
+     l/R=  0.001: mu_app=1.24956622  e_mu=-5.909e-09  b_ext/l=+0.115713  e_b=-5.910e-06  b_ext/b_N-1=-7.430e-02  beta_ext/beta1-1=+8.026e-02  (b_ext-b_N)/R=-9.287e-06
+     l/R=   0.01: mu_app=1.24567702  e_mu=-5.917e-07  b_ext/l=+0.115660  e_b=-5.922e-05  b_ext/b_N-1=-7.472e-02  beta_ext/beta1-1=+8.076e-02  (b_ext-b_N)/R=-9.340e-05
+     l/R=   0.05: mu_app=1.22870875  e_mu=-1.488e-05  b_ext/l=+0.115420  e_b=-2.989e-04  b_ext/b_N-1=-7.664e-02  beta_ext/beta1-1=+8.298e-02  (b_ext-b_N)/R=-4.790e-04
+     l/R=    0.1: mu_app=1.20820070  e_mu=-5.997e-05  b_ext/l=+0.115114  e_b=-6.047e-04  b_ext/b_N-1=-7.909e-02  beta_ext/beta1-1=+8.581e-02  (b_ext-b_N)/R=-9.886e-04
+     l/R=   0.25: mu_app=1.15097509  e_mu=-3.795e-04  b_ext/l=+0.114165  e_b=-1.554e-03  b_ext/b_N-1=-8.668e-02  beta_ext/beta1-1=+9.449e-02  (b_ext-b_N)/R=-2.709e-03
+     l/R=    0.5: mu_app=1.06784397  e_mu=-1.486e-03  b_ext/l=+0.112562  e_b=-3.157e-03  b_ext/b_N-1=-9.950e-02  beta_ext/beta1-1=+1.088e-01  (b_ext-b_N)/R=-6.219e-03
+   kap=2.0, Dm=0.5, b1/l=1.0, b2/l=0.0:  b_lim/l = +1.12090056
+     l/R=  0.001: mu_app=1.24581277  e_mu=-8.293e-07  b_ext/l=+1.120071  e_b=-8.299e-04  b_ext/b_N-1=-1.039e-01  beta_ext/beta1-1=+1.160e-01  (b_ext-b_N)/R=-1.299e-04
+     l/R=   0.01: mu_app=1.20952992  e_mu=-8.436e-05  b_ext/l=+1.112405  e_b=-8.495e-03  b_ext/b_N-1=-1.101e-01  beta_ext/beta1-1=+1.236e-01  (b_ext-b_N)/R=-1.376e-03
+     l/R=   0.05: mu_app=1.07412641  e_mu=-2.258e-03  b_ext/l=+1.074056  e_b=-4.684e-02  b_ext/b_N-1=-1.408e-01  beta_ext/beta1-1=+1.612e-01  (b_ext-b_N)/R=-8.797e-03
+     l/R=    0.1: mu_app=0.94861793  e_mu=-9.672e-03  b_ext/l=+1.016539  e_b=-1.044e-01  b_ext/b_N-1=-1.868e-01  beta_ext/beta1-1=+2.178e-01  (b_ext-b_N)/R=-2.335e-02
+     l/R=   0.25: mu_app=0.73080455  e_mu=-6.612e-02  b_ext/l=+0.796460  e_b=-3.244e-01  b_ext/b_N-1=-3.628e-01  beta_ext/beta1-1=+4.657e-01  (b_ext-b_N)/R=-1.134e-01
+     l/R=    0.5: mu_app=0.59168463  e_mu=-2.356e-01  b_ext/l=+0.409871  e_b=-7.110e-01  b_ext/b_N-1=-6.721e-01  beta_ext/beta1-1=+1.331e+00  (b_ext-b_N)/R=-4.201e-01
+   kap=2.0, Dm=0.5, b1/l=1.0, b2/l=0.1:  b_lim/l = +1.13566158
+     l/R=  0.001: mu_app=1.24575755  e_mu=-7.324e-07  b_ext/l=+1.134929  e_b=-7.329e-04  b_ext/b_N-1=-9.206e-02  beta_ext/beta1-1=+1.014e-01  (b_ext-b_N)/R=-1.151e-04
+     l/R=   0.01: mu_app=1.20898897  e_mu=-7.451e-05  b_ext/l=+1.128157  e_b=-7.504e-03  b_ext/b_N-1=-9.747e-02  beta_ext/beta1-1=+1.079e-01  (b_ext-b_N)/R=-1.218e-03
+     l/R=   0.05: mu_app=1.07161625  e_mu=-1.997e-03  b_ext/l=+1.094222  e_b=-4.144e-02  b_ext/b_N-1=-1.246e-01  beta_ext/beta1-1=+1.401e-01  (b_ext-b_N)/R=-7.789e-03
+     l/R=    0.1: mu_app=0.94391025  e_mu=-8.572e-03  b_ext/l=+1.043089  e_b=-9.257e-02  b_ext/b_N-1=-1.655e-01  beta_ext/beta1-1=+1.881e-01  (b_ext-b_N)/R=-2.069e-02
+     l/R=   0.25: mu_app=0.72009498  e_mu=-5.950e-02  b_ext/l=+0.843461  e_b=-2.922e-01  b_ext/b_N-1=-3.252e-01  beta_ext/beta1-1=+3.938e-01  (b_ext-b_N)/R=-1.016e-01
+     l/R=    0.5: mu_app=0.57056742  e_mu=-2.193e-01  b_ext/l=+0.473518  e_b=-6.621e-01  b_ext/b_N-1=-6.212e-01  beta_ext/beta1-1=+1.061e+00  (b_ext-b_N)/R=-3.882e-01
+   kap=2.0, Dm=0.5, b1/l=1.0, b2/l=1.0:  b_lim/l = +1.19364917
+     l/R=  0.001: mu_app=1.24554067  e_mu=-3.569e-07  b_ext/l=+1.193292  e_b=-3.571e-04  b_ext/b_N-1=-4.537e-02  beta_ext/beta1-1=+4.752e-02  (b_ext-b_N)/R=-5.671e-05
+     l/R=   0.01: mu_app=1.20686974  e_mu=-3.633e-05  b_ext/l=+1.189989  e_b=-3.660e-03  b_ext/b_N-1=-4.801e-02  beta_ext/beta1-1=+5.039e-02  (b_ext-b_N)/R=-6.001e-04
+     l/R=   0.05: mu_app=1.06188782  e_mu=-9.776e-04  b_ext/l=+1.173321  e_b=-2.033e-02  b_ext/b_N-1=-6.134e-02  beta_ext/beta1-1=+6.431e-02  (b_ext-b_N)/R=-3.834e-03
+     l/R=    0.1: mu_app=0.92589644  e_mu=-4.237e-03  b_ext/l=+1.147745  e_b=-4.590e-02  b_ext/b_N-1=-8.180e-02  beta_ext/beta1-1=+8.448e-02  (b_ext-b_N)/R=-1.023e-02
+     l/R=   0.25: mu_app=0.68041823  e_mu=-3.126e-02  b_ext/l=+1.039559  e_b=-1.541e-01  b_ext/b_N-1=-1.684e-01  beta_ext/beta1-1=+1.648e-01  (b_ext-b_N)/R=-5.261e-02
+     l/R=    0.5: mu_app=0.49646475  e_mu=-1.353e-01  b_ext/l=+0.784840  e_b=-4.088e-01  b_ext/b_N-1=-3.721e-01  beta_ext/beta1-1=+3.773e-01  (b_ext-b_N)/R=-2.326e-01
+   kap=2.0, Dm=0.5, b1/l=1.0, b2/l=10.0:  b_lim/l = +1.24071891
+     l/R=  0.001: mu_app=1.24536470  e_mu=-5.823e-08  b_ext/l=+1.240661  e_b=-5.828e-05  b_ext/b_N-1=-7.471e-03  beta_ext/beta1-1=+7.528e-03  (b_ext-b_N)/R=-9.339e-06
+     l/R=   0.01: mu_app=1.20515639  e_mu=-5.931e-06  b_ext/l=+1.240121  e_b=-5.978e-04  b_ext/b_N-1=-7.903e-03  beta_ext/beta1-1=+7.960e-03  (b_ext-b_N)/R=-9.879e-05
+     l/R=   0.05: mu_app=1.05414296  e_mu=-1.601e-04  b_ext/l=+1.237383  e_b=-3.335e-03  b_ext/b_N-1=-1.009e-02  beta_ext/beta1-1=+1.003e-02  (b_ext-b_N)/R=-6.308e-04
+     l/R=    0.1: mu_app=0.91181312  e_mu=-6.994e-04  b_ext/l=+1.233121  e_b=-7.598e-03  b_ext/b_N-1=-1.350e-02  beta_ext/beta1-1=+1.298e-02  (b_ext-b_N)/R=-1.688e-03
+     l/R=   0.25: mu_app=0.65076239  e_mu=-5.435e-03  b_ext/l=+1.213845  e_b=-2.687e-02  b_ext/b_N-1=-2.892e-02  beta_ext/beta1-1=+2.419e-02  (b_ext-b_N)/R=-9.039e-03
+     l/R=    0.5: mu_app=0.44438627  e_mu=-2.797e-02  b_ext/l=+1.156119  e_b=-8.460e-02  b_ext/b_N-1=-7.510e-02  beta_ext/beta1-1=+5.096e-02  (b_ext-b_N)/R=-4.694e-02
+   kap=2.0, Dm=0.5, b1/l=10.0, b2/l=0.0:  b_lim/l = +12.37090056
+     l/R=  0.001: mu_app=1.20528826  e_mu=-8.256e-06  b_ext/l=+12.362580  e_b=-8.321e-03  b_ext/b_N-1=-1.099e-02  beta_ext/beta1-1=+1.111e-02  (b_ext-b_N)/R=-1.374e-04
+     l/R=   0.01: mu_app=0.91288299  e_mu=-9.735e-04  b_ext/l=+12.265177  e_b=-1.057e-01  b_ext/b_N-1=-1.879e-02  beta_ext/beta1-1=+1.815e-02  (b_ext-b_N)/R=-2.348e-03
+     l/R=   0.05: mu_app=0.44827941  e_mu=-3.859e-02  b_ext/l=+11.205619  e_b=-1.165e+00  b_ext/b_N-1=-1.036e-01  beta_ext/beta1-1=+7.247e-02  (b_ext-b_N)/R=-6.472e-02
+     l/R=    0.1: mu_app=0.28738826  e_mu=-1.852e-01  b_ext/l=+8.479305  e_b=-3.892e+00  b_ext/b_N-1=-3.217e-01  beta_ext/beta1-1=+2.011e-01  (b_ext-b_N)/R=-4.021e-01
+     l/R=   0.25: mu_app=0.17720852  e_mu=-6.635e-01  b_ext/l=+1.831497  e_b=-1.054e+01  b_ext/b_N-1=-8.535e-01  beta_ext/beta1-1=+1.297e+00  (b_ext-b_N)/R=-2.667e+00
+     l/R=    0.5: mu_app=0.18164388  e_mu=-8.616e-01  b_ext/l=-0.031781  e_b=-1.240e+01  b_ext/b_N-1=-1.003e+00  beta_ext/beta1-1=-5.543e+01  (b_ext-b_N)/R=-6.266e+00
+   kap=2.0, Dm=0.5, b1/l=10.0, b2/l=0.1:  b_lim/l = +12.38566158
+     l/R=  0.001: mu_app=1.20523462  e_mu=-7.310e-06  b_ext/l=+12.378294  e_b=-7.368e-03  b_ext/b_N-1=-9.736e-03  beta_ext/beta1-1=+9.825e-03  (b_ext-b_N)/R=-1.217e-04
+     l/R=   0.01: mu_app=0.91244760  e_mu=-8.622e-04  b_ext/l=+12.292019  e_b=-9.364e-02  b_ext/b_N-1=-1.664e-02  beta_ext/beta1-1=+1.604e-02  (b_ext-b_N)/R=-2.080e-03
+     l/R=   0.05: mu_app=0.44670809  e_mu=-3.440e-02  b_ext/l=+11.346502  e_b=-1.039e+00  b_ext/b_N-1=-9.228e-02  beta_ext/beta1-1=+6.376e-02  (b_ext-b_N)/R=-5.767e-02
+     l/R=    0.1: mu_app=0.28452883  e_mu=-1.689e-01  b_ext/l=+8.836934  e_b=-3.549e+00  b_ext/b_N-1=-2.930e-01  beta_ext/beta1-1=+1.756e-01  (b_ext-b_N)/R=-3.663e-01
+     l/R=   0.25: mu_app=0.17032693  e_mu=-6.466e-01  b_ext/l=+2.124389  e_b=-1.026e+01  b_ext/b_N-1=-8.300e-01  beta_ext/beta1-1=+1.079e+00  (b_ext-b_N)/R=-2.594e+00
+     l/R=    0.5: mu_app=0.16582554  e_mu=-8.599e-01  b_ext/l=+0.037204  e_b=-1.235e+01  b_ext/b_N-1=-9.970e-01  beta_ext/beta1-1=+4.606e+01  (b_ext-b_N)/R=-6.231e+00
+   kap=2.0, Dm=0.5, b1/l=10.0, b2/l=1.0:  b_lim/l = +12.44364917
+     l/R=  0.001: mu_app=1.20502393  e_mu=-3.598e-06  b_ext/l=+12.440022  e_b=-3.627e-03  b_ext/b_N-1=-4.798e-03  beta_ext/beta1-1=+4.818e-03  (b_ext-b_N)/R=-5.998e-05
+     l/R=   0.01: mu_app=0.91074174  e_mu=-4.249e-04  b_ext/l=+12.397484  e_b=-4.617e-02  b_ext/b_N-1=-8.201e-03  beta_ext/beta1-1=+7.841e-03  (b_ext-b_N)/R=-1.025e-03
+     l/R=   0.05: mu_app=0.44060619  e_mu=-1.742e-02  b_ext/l=+11.917287  e_b=-5.264e-01  b_ext/b_N-1=-4.662e-02  beta_ext/beta1-1=+3.063e-02  (b_ext-b_N)/R=-2.914e-02
+     l/R=    0.1: mu_app=0.27352162  e_mu=-9.419e-02  b_ext/l=+10.465315  e_b=-1.978e+00  b_ext/b_N-1=-1.628e-01  beta_ext/beta1-1=+8.193e-02  (b_ext-b_N)/R=-2.035e-01
+     l/R=   0.25: mu_app=0.14431734  e_mu=-5.230e-01  b_ext/l=+4.175283  e_b=-8.268e+00  b_ext/b_N-1=-6.660e-01  beta_ext/beta1-1=+4.280e-01  (b_ext-b_N)/R=-2.081e+00
+     l/R=    0.5: mu_app=0.11022590  e_mu=-8.328e-01  b_ext/l=+0.597039  e_b=-1.185e+01  b_ext/b_N-1=-9.522e-01  beta_ext/beta1-1=+2.500e+00  (b_ext-b_N)/R=-5.951e+00
+   kap=2.0, Dm=0.5, b1/l=10.0, b2/l=10.0:  b_lim/l = +12.49071891
+     l/R=  0.001: mu_app=1.20485298  e_mu=-5.921e-07  b_ext/l=+12.490122  e_b=-5.969e-04  b_ext/b_N-1=-7.902e-04  beta_ext/beta1-1=+7.903e-04  (b_ext-b_N)/R=-9.878e-06
+     l/R=   0.01: mu_app=0.90936234  e_mu=-6.997e-05  b_ext/l=+12.483113  e_b=-7.605e-03  b_ext/b_N-1=-1.351e-03  beta_ext/beta1-1=+1.283e-03  (b_ext-b_N)/R=-1.689e-04
+     l/R=   0.05: mu_app=0.43573469  e_mu=-2.933e-03  b_ext/l=+12.402034  e_b=-8.868e-02  b_ext/b_N-1=-7.837e-03  beta_ext/beta1-1=+4.943e-03  (b_ext-b_N)/R=-4.898e-03
+     l/R=    0.1: mu_app=0.26484290  e_mu=-1.735e-02  b_ext/l=+12.126291  e_b=-3.644e-01  b_ext/b_N-1=-2.990e-02  beta_ext/beta1-1=+1.293e-02  (b_ext-b_N)/R=-3.737e-02
+     l/R=   0.25: mu_app=0.12431654  e_mu=-1.771e-01  b_ext/l=+9.699506  e_b=-2.791e+00  b_ext/b_N-1=-2.240e-01  beta_ext/beta1-1=+6.054e-02  (b_ext-b_N)/R=-7.001e-01
+     l/R=    0.5: mu_app=0.07069982  e_mu=-5.884e-01  b_ext/l=+4.184778  e_b=-8.306e+00  b_ext/b_N-1=-6.652e-01  beta_ext/beta1-1=+2.294e-01  (b_ext-b_N)/R=-4.158e+00
+   kap=2.0, Dm=2.0, b1/l=0.0, b2/l=0.0:  b_lim/l = -0.28867513
+     l/R=  0.001: mu_app=2.00173334  e_mu=+5.224e-08  b_ext/l=-0.288623  e_b=+5.219e-05  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.886e-04
+     l/R=   0.01: mu_app=2.01745020  e_mu=+5.361e-06  b_ext/l=-0.288144  e_b=+5.312e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.881e-03
+     l/R=   0.05: mu_app=2.08990013  e_mu=+1.483e-04  b_ext/l=-0.285830  e_b=+2.845e-03  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.429e-02
+     l/R=    0.1: mu_app=2.18668973  e_mu=+6.579e-04  b_ext/l=-0.282579  e_b=+6.096e-03  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.826e-02
+     l/R=   0.25: mu_app=2.51595049  e_mu=+7.509e-03  b_ext/l=-0.265470  e_b=+2.321e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-6.637e-02
+     l/R=    0.5: mu_app=3.08242901  e_mu=+6.268e-02  b_ext/l=-0.206995  e_b=+8.168e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.035e-01
+   kap=2.0, Dm=2.0, b1/l=0.0, b2/l=0.1:  b_lim/l = -0.25879237
+     l/R=  0.001: mu_app=2.00155379  e_mu=+4.198e-08  b_ext/l=-0.258750  e_b=+4.195e-05  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.588e-04
+     l/R=   0.01: mu_app=2.01563169  e_mu=+4.310e-06  b_ext/l=-0.258365  e_b=+4.271e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.584e-03
+     l/R=   0.05: mu_app=2.08027742  e_mu=+1.194e-04  b_ext/l=-0.256500  e_b=+2.292e-03  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.283e-02
+     l/R=    0.1: mu_app=2.16602525  e_mu=+5.301e-04  b_ext/l=-0.253868  e_b=+4.925e-03  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.539e-02
+     l/R=   0.25: mu_app=2.45354689  e_mu=+6.070e-03  b_ext/l=-0.239874  e_b=+1.892e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-5.997e-02
+     l/R=    0.5: mu_app=2.94443524  e_mu=+5.147e-02  b_ext/l=-0.190526  e_b=+6.827e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-9.526e-02
+   kap=2.0, Dm=2.0, b1/l=0.0, b2/l=1.0:  b_lim/l = -0.13397460
+     l/R=  0.001: mu_app=2.00080413  e_mu=+1.125e-08  b_ext/l=-0.133963  e_b=+1.124e-05  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.340e-04
+     l/R=   0.01: mu_app=2.00806630  e_mu=+1.156e-06  b_ext/l=-0.133860  e_b=+1.147e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.339e-03
+     l/R=   0.05: mu_app=2.04088831  e_mu=+3.216e-05  b_ext/l=-0.133354  e_b=+6.209e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-6.668e-03
+     l/R=    0.1: mu_app=2.08317173  e_mu=+1.436e-04  b_ext/l=-0.132625  e_b=+1.349e-03  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.326e-02
+     l/R=   0.25: mu_app=2.21716136  e_mu=+1.670e-03  b_ext/l=-0.128586  e_b=+5.389e-03  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-3.215e-02
+     l/R=    0.5: mu_app=2.44143440  e_mu=+1.531e-02  b_ext/l=-0.112177  e_b=+2.180e-02  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-5.609e-02
+   kap=2.0, Dm=2.0, b1/l=0.0, b2/l=10.0:  b_lim/l = -0.02300749
+     l/R=  0.001: mu_app=2.00013805  e_mu=+3.319e-10  b_ext/l=-0.023007  e_b=+3.317e-07  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.301e-05
+     l/R=   0.01: mu_app=2.00138127  e_mu=+3.413e-08  b_ext/l=-0.023004  e_b=+3.389e-06  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.300e-04
+     l/R=   0.05: mu_app=2.00692248  e_mu=+9.531e-07  b_ext/l=-0.022989  e_b=+1.849e-05  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.149e-03
+     l/R=    0.1: mu_app=2.01388437  e_mu=+4.278e-06  b_ext/l=-0.022967  e_b=+4.058e-05  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-2.297e-03
+     l/R=   0.25: mu_app=2.03495905  e_mu=+5.055e-05  b_ext/l=-0.022839  e_b=+1.681e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-5.710e-03
+     l/R=    0.5: mu_app=2.07007392  e_mu=+5.078e-04  b_ext/l=-0.022240  e_b=+7.673e-04  b_ext/b_N-1=+nan  beta_ext/beta1-1=+nan  (b_ext-b_N)/R=-1.112e-02
+   kap=2.0, Dm=2.0, b1/l=0.1, b2/l=0.0:  b_lim/l = -0.08867513
+     l/R=  0.001: mu_app=2.00053314  e_mu=-2.363e-07  b_ext/l=-0.088911  e_b=-2.364e-04  b_ext/b_N-1=-1.445e+00  beta_ext/beta1-1=-3.249e+00  (b_ext-b_N)/R=-2.889e-04
+     l/R=   0.01: mu_app=2.00542913  e_mu=-2.339e-05  b_ext/l=-0.091018  e_b=-2.343e-03  b_ext/b_N-1=-1.455e+00  beta_ext/beta1-1=-3.197e+00  (b_ext-b_N)/R=-2.910e-03
+     l/R=   0.05: mu_app=2.02930270  e_mu=-5.578e-04  b_ext/l=-0.099930  e_b=-1.126e-02  b_ext/b_N-1=-1.500e+00  beta_ext/beta1-1=-3.000e+00  (b_ext-b_N)/R=-1.500e-02
+     l/R=    0.1: mu_app=2.06393551  e_mu=-2.094e-03  b_ext/l=-0.110020  e_b=-2.135e-02  b_ext/b_N-1=-1.550e+00  beta_ext/beta1-1=-2.814e+00  (b_ext-b_N)/R=-3.100e-02
+     l/R=   0.25: mu_app=2.19301706  e_mu=-8.072e-03  b_ext/l=-0.127167  e_b=-3.849e-02  b_ext/b_N-1=-1.636e+00  beta_ext/beta1-1=-2.560e+00  (b_ext-b_N)/R=-8.179e-02
+     l/R=    0.5: mu_app=2.40627627  e_mu=+7.241e-03  b_ext/l=-0.108548  e_b=-1.987e-02  b_ext/b_N-1=-1.543e+00  beta_ext/beta1-1=-2.856e+00  (b_ext-b_N)/R=-1.543e-01
+   kap=2.0, Dm=2.0, b1/l=0.1, b2/l=0.1:  b_lim/l = -0.05879237
+     l/R=  0.001: mu_app=2.00035368  e_mu=-2.167e-07  b_ext/l=-0.059009  e_b=-2.168e-04  b_ext/b_N-1=-1.295e+00  beta_ext/beta1-1=-4.389e+00  (b_ext-b_N)/R=-2.590e-04
+     l/R=   0.01: mu_app=2.00362031  e_mu=-2.149e-05  b_ext/l=-0.060944  e_b=-2.152e-03  b_ext/b_N-1=-1.305e+00  beta_ext/beta1-1=-4.282e+00  (b_ext-b_N)/R=-2.609e-03
+     l/R=   0.05: mu_app=2.01993482  e_mu=-5.162e-04  b_ext/l=-0.069201  e_b=-1.041e-02  b_ext/b_N-1=-1.346e+00  beta_ext/beta1-1=-3.889e+00  (b_ext-b_N)/R=-1.346e-02
+     l/R=    0.1: mu_app=2.04436019  e_mu=-1.957e-03  b_ext/l=-0.078711  e_b=-1.992e-02  b_ext/b_N-1=-1.394e+00  beta_ext/beta1-1=-3.536e+00  (b_ext-b_N)/R=-2.787e-02
+     l/R=   0.25: mu_app=2.13863038  e_mu=-8.205e-03  b_ext/l=-0.096660  e_b=-3.787e-02  b_ext/b_N-1=-1.483e+00  beta_ext/beta1-1=-3.052e+00  (b_ext-b_N)/R=-7.416e-02
+     l/R=    0.5: mu_app=2.29644550  e_mu=+5.555e-04  b_ext/l=-0.085737  e_b=-2.694e-02  b_ext/b_N-1=-1.429e+00  beta_ext/beta1-1=-3.334e+00  (b_ext-b_N)/R=-1.429e-01
+   kap=2.0, Dm=2.0, b1/l=0.1, b2/l=1.0:  b_lim/l = +0.06602540
+     l/R=  0.001: mu_app=1.99960442  e_mu=-1.227e-07  b_ext/l=+0.065903  e_b=-1.227e-04  b_ext/b_N-1=-6.705e-01  beta_ext/beta1-1=+2.035e+00  (b_ext-b_N)/R=-1.341e-04
+     l/R=   0.01: mu_app=1.99609512  e_mu=-1.224e-05  b_ext/l=+0.064800  e_b=-1.226e-03  b_ext/b_N-1=-6.760e-01  beta_ext/beta1-1=+2.086e+00  (b_ext-b_N)/R=-1.352e-03
+     l/R=   0.05: mu_app=1.98157927  e_mu=-3.023e-04  b_ext/l=+0.059939  e_b=-6.086e-03  b_ext/b_N-1=-7.003e-01  beta_ext/beta1-1=+2.336e+00  (b_ext-b_N)/R=-7.003e-03
+     l/R=    0.1: mu_app=1.96579263  e_mu=-1.189e-03  b_ext/l=+0.053971  e_b=-1.205e-02  b_ext/b_N-1=-7.301e-01  beta_ext/beta1-1=+2.701e+00  (b_ext-b_N)/R=-1.460e-02
+     l/R=   0.25: mu_app=1.93134499  e_mu=-6.454e-03  b_ext/l=+0.038485  e_b=-2.754e-02  b_ext/b_N-1=-8.076e-01  beta_ext/beta1-1=+4.163e+00  (b_ext-b_N)/R=-4.038e-02
+     l/R=    0.5: mu_app=1.89438162  e_mu=-1.511e-02  b_ext/l=+0.026534  e_b=-3.949e-02  b_ext/b_N-1=-8.673e-01  beta_ext/beta1-1=+6.424e+00  (b_ext-b_N)/R=-8.673e-02
+   kap=2.0, Dm=2.0, b1/l=0.1, b2/l=10.0:  b_lim/l = +0.17699251
+     l/R=  0.001: mu_app=1.99893870  e_mu=-2.268e-08  b_ext/l=+0.176970  e_b=-2.268e-05  b_ext/b_N-1=-1.152e-01  beta_ext/beta1-1=+1.301e-01  (b_ext-b_N)/R=-2.303e-05
+     l/R=   0.01: mu_app=1.98944553  e_mu=-2.273e-06  b_ext/l=+0.176765  e_b=-2.276e-04  b_ext/b_N-1=-1.162e-01  beta_ext/beta1-1=+1.314e-01  (b_ext-b_N)/R=-2.324e-04
+     l/R=   0.05: mu_app=1.94849233  e_mu=-5.734e-05  b_ext/l=+0.175839  e_b=-1.154e-03  b_ext/b_N-1=-1.208e-01  beta_ext/beta1-1=+1.373e-01  (b_ext-b_N)/R=-1.208e-03
+     l/R=    0.1: mu_app=1.89998958  e_mu=-2.319e-04  b_ext/l=+0.174644  e_b=-2.348e-03  b_ext/b_N-1=-1.268e-01  beta_ext/beta1-1=+1.449e-01  (b_ext-b_N)/R=-2.536e-03
+     l/R=   0.25: mu_app=1.77019003  e_mu=-1.476e-03  b_ext/l=+0.170873  e_b=-6.120e-03  b_ext/b_N-1=-1.456e-01  beta_ext/beta1-1=+1.687e-01  (b_ext-b_N)/R=-7.282e-03
+     l/R=    0.5: mu_app=1.59521204  e_mu=-5.858e-03  b_ext/l=+0.164272  e_b=-1.272e-02  b_ext/b_N-1=-1.786e-01  beta_ext/beta1-1=+2.104e-01  (b_ext-b_N)/R=-1.786e-02
+   kap=2.0, Dm=2.0, b1/l=1.0, b2/l=0.0:  b_lim/l = +1.71132487
+     l/R=  0.001: mu_app=1.98979574  e_mu=-2.842e-06  b_ext/l=+1.708480  e_b=-2.845e-03  b_ext/b_N-1=-1.458e-01  beta_ext/beta1-1=+1.706e-01  (b_ext-b_N)/R=-2.915e-04
+     l/R=   0.01: mu_app=1.90337836  e_mu=-2.905e-04  b_ext/l=+1.681931  e_b=-2.939e-02  b_ext/b_N-1=-1.590e-01  beta_ext/beta1-1=+1.888e-01  (b_ext-b_N)/R=-3.181e-03
+     l/R=   0.05: mu_app=1.61106263  e_mu=-7.842e-03  b_ext/l=+1.544541  e_b=-1.668e-01  b_ext/b_N-1=-2.277e-01  beta_ext/beta1-1=+2.847e-01  (b_ext-b_N)/R=-2.277e-02
+     l/R=    0.1: mu_app=1.38047427  e_mu=-3.293e-02  b_ext/l=+1.336877  e_b=-3.744e-01  b_ext/b_N-1=-3.316e-01  beta_ext/beta1-1=+4.468e-01  (b_ext-b_N)/R=-6.631e-02
+     l/R=   0.25: mu_app=1.07993112  e_mu=-1.839e-01  b_ext/l=+0.681912  e_b=-1.029e+00  b_ext/b_N-1=-6.590e-01  beta_ext/beta1-1=+1.394e+00  (b_ext-b_N)/R=-3.295e-01
+     l/R=    0.5: mu_app=1.02831216  e_mu=-4.315e-01  b_ext/l=+0.070468  e_b=-1.641e+00  b_ext/b_N-1=-9.648e-01  beta_ext/beta1-1=+1.514e+01  (b_ext-b_N)/R=-9.648e-01
+   kap=2.0, Dm=2.0, b1/l=1.0, b2/l=0.1:  b_lim/l = +1.74120763
+     l/R=  0.001: mu_app=1.98961714  e_mu=-2.553e-06  b_ext/l=+1.738652  e_b=-2.556e-03  b_ext/b_N-1=-1.307e-01  beta_ext/beta1-1=+1.503e-01  (b_ext-b_N)/R=-2.613e-04
+     l/R=   0.01: mu_app=1.90165019  e_mu=-2.612e-04  b_ext/l=+1.714782  e_b=-2.643e-02  b_ext/b_N-1=-1.426e-01  beta_ext/beta1-1=+1.660e-01  (b_ext-b_N)/R=-2.852e-03
+     l/R=   0.05: mu_app=1.60331789  e_mu=-7.081e-03  b_ext/l=+1.590532  e_b=-1.507e-01  b_ext/b_N-1=-2.047e-01  beta_ext/beta1-1=+2.485e-01  (b_ext-b_N)/R=-2.047e-02
+     l/R=    0.1: mu_app=1.36620373  e_mu=-2.999e-02  b_ext/l=+1.400032  e_b=-3.412e-01  b_ext/b_N-1=-3.000e-01  beta_ext/beta1-1=+3.857e-01  (b_ext-b_N)/R=-6.000e-02
+     l/R=   0.25: mu_app=1.04768236  e_mu=-1.735e-01  b_ext/l=+0.770292  e_b=-9.709e-01  b_ext/b_N-1=-6.149e-01  beta_ext/beta1-1=+1.146e+00  (b_ext-b_N)/R=-3.074e-01
+     l/R=    0.5: mu_app=0.96162907  e_mu=-4.247e-01  b_ext/l=+0.131043  e_b=-1.610e+00  b_ext/b_N-1=-9.345e-01  beta_ext/beta1-1=+7.781e+00  (b_ext-b_N)/R=-9.345e-01
+   kap=2.0, Dm=2.0, b1/l=1.0, b2/l=1.0:  b_lim/l = +1.86602540
+     l/R=  0.001: mu_app=1.98887144  e_mu=-1.332e-06  b_ext/l=+1.864691  e_b=-1.334e-03  b_ext/b_N-1=-6.765e-02  beta_ext/beta1-1=+7.256e-02  (b_ext-b_N)/R=-1.353e-04
+     l/R=   0.01: mu_app=1.89445994  e_mu=-1.367e-04  b_ext/l=+1.852183  e_b=-1.384e-02  b_ext/b_N-1=-7.391e-02  beta_ext/beta1-1=+7.966e-02  (b_ext-b_N)/R=-1.478e-03
+     l/R=   0.05: mu_app=1.57155034  e_mu=-3.778e-03  b_ext/l=+1.785469  e_b=-8.056e-02  b_ext/b_N-1=-1.073e-01  beta_ext/beta1-1=+1.159e-01  (b_ext-b_N)/R=-1.073e-02
+     l/R=    0.1: mu_app=1.30856041  e_mu=-1.658e-02  b_ext/l=+1.676851  e_b=-1.892e-01  b_ext/b_N-1=-1.616e-01  beta_ext/beta1-1=+1.729e-01  (b_ext-b_N)/R=-3.231e-02
+     l/R=   0.25: mu_app=0.92160273  e_mu=-1.134e-01  b_ext/l=+1.232035  e_b=-6.340e-01  b_ext/b_N-1=-3.840e-01  beta_ext/beta1-1=+4.392e-01  (b_ext-b_N)/R=-1.920e-01
+     l/R=    0.5: mu_app=0.71755439  e_mu=-3.561e-01  b_ext/l=+0.529817  e_b=-1.336e+00  b_ext/b_N-1=-7.351e-01  beta_ext/beta1-1=+1.431e+00  (b_ext-b_N)/R=-7.351e-01
+   kap=2.0, Dm=2.0, b1/l=1.0, b2/l=10.0:  b_lim/l = +1.97699251
+     l/R=  0.001: mu_app=1.98820889  e_mu=-2.305e-07  b_ext/l=+1.976762  e_b=-2.308e-04  b_ext/b_N-1=-1.162e-02  beta_ext/beta1-1=+1.176e-02  (b_ext-b_N)/R=-2.324e-05
+     l/R=   0.01: mu_app=1.88810552  e_mu=-2.372e-05  b_ext/l=+1.974590  e_b=-2.402e-03  b_ext/b_N-1=-1.270e-02  beta_ext/beta1-1=+1.284e-02  (b_ext-b_N)/R=-2.541e-04
+     l/R=   0.05: mu_app=1.54407161  e_mu=-6.664e-04  b_ext/l=+1.962757  e_b=-1.424e-02  b_ext/b_N-1=-1.862e-02  beta_ext/beta1-1=+1.830e-02  (b_ext-b_N)/R=-1.862e-03
+     l/R=    0.1: mu_app=1.25982488  e_mu=-3.022e-03  b_ext/l=+1.942416  e_b=-3.458e-02  b_ext/b_N-1=-2.879e-02  beta_ext/beta1-1=+2.653e-02  (b_ext-b_N)/R=-5.758e-03
+     l/R=   0.25: mu_app=0.81996646  e_mu=-2.481e-02  b_ext/l=+1.838133  e_b=-1.389e-01  b_ext/b_N-1=-8.093e-02  beta_ext/beta1-1=+6.106e-02  (b_ext-b_N)/R=-4.047e-02
+     l/R=    0.5: mu_app=0.53493239  e_mu=-1.224e-01  b_ext/l=+1.520800  e_b=-4.562e-01  b_ext/b_N-1=-2.396e-01  beta_ext/beta1-1=+1.541e-01  (b_ext-b_N)/R=-2.396e-01
+   kap=2.0, Dm=2.0, b1/l=10.0, b2/l=0.0:  b_lim/l = +19.71132487
+     l/R=  0.001: mu_app=1.88844020  e_mu=-2.974e-05  b_ext/l=+19.681200  e_b=-3.012e-02  b_ext/b_N-1=-1.594e-02  beta_ext/beta1-1=+1.617e-02  (b_ext-b_N)/R=-3.188e-04
+     l/R=   0.01: mu_app=1.26234509  e_mu=-3.783e-03  b_ext/l=+19.278663  e_b=-4.327e-01  b_ext/b_N-1=-3.607e-02  beta_ext/beta1-1=+3.349e-02  (b_ext-b_N)/R=-7.213e-03
+     l/R=   0.05: mu_app=0.54422903  e_mu=-1.472e-01  b_ext/l=+14.225390  e_b=-5.486e+00  b_ext/b_N-1=-2.887e-01  beta_ext/beta1-1=+1.989e-01  (b_ext-b_N)/R=-2.887e-01
+     l/R=    0.1: mu_app=0.36705775  e_mu=-4.740e-01  b_ext/l=+6.220253  e_b=-1.349e+01  b_ext/b_N-1=-6.890e-01  beta_ext/beta1-1=+6.913e-01  (b_ext-b_N)/R=-1.378e+00
+     l/R=   0.25: mu_app=0.31530100  e_mu=-8.213e-01  b_ext/l=+0.177845  e_b=-1.953e+01  b_ext/b_N-1=-9.911e-01  beta_ext/beta1-1=+1.909e+01  (b_ext-b_N)/R=-4.956e+00
+     l/R=    0.5: mu_app=0.47443402  e_mu=-8.819e-01  b_ext/l=-0.334893  e_b=-2.005e+01  b_ext/b_N-1=-1.017e+00  beta_ext/beta1-1=-8.050e+00  (b_ext-b_N)/R=-1.017e+01
+   kap=2.0, Dm=2.0, b1/l=10.0, b2/l=0.1:  b_lim/l = +19.74120763
+     l/R=  0.001: mu_app=1.88826952  e_mu=-2.667e-05  b_ext/l=+19.714194  e_b=-2.701e-02  b_ext/b_N-1=-1.429e-02  beta_ext/beta1-1=+1.447e-02  (b_ext-b_N)/R=-2.858e-04
+     l/R=   0.01: mu_app=1.26106003  e_mu=-3.396e-03  b_ext/l=+19.352700  e_b=-3.885e-01  b_ext/b_N-1=-3.236e-02  beta_ext/beta1-1=+2.994e-02  (b_ext-b_N)/R=-6.473e-03
+     l/R=   0.05: mu_app=0.53956283  e_mu=-1.353e-01  b_ext/l=+14.702295  e_b=-5.039e+00  b_ext/b_N-1=-2.649e-01  beta_ext/beta1-1=+1.763e-01  (b_ext-b_N)/R=-2.649e-01
+     l/R=    0.1: mu_app=0.35840737  e_mu=-4.545e-01  b_ext/l=+6.813484  e_b=-1.293e+01  b_ext/b_N-1=-6.593e-01  beta_ext/beta1-1=+6.012e-01  (b_ext-b_N)/R=-1.319e+00
+     l/R=   0.25: mu_app=0.29485404  e_mu=-8.197e-01  b_ext/l=+0.296889  e_b=-1.944e+01  b_ext/b_N-1=-9.852e-01  beta_ext/beta1-1=+1.114e+01  (b_ext-b_N)/R=-4.926e+00
+     l/R=    0.5: mu_app=0.42278064  e_mu=-8.868e-01  b_ext/l=-0.309727  e_b=-2.005e+01  b_ext/b_N-1=-1.015e+00  beta_ext/beta1-1=-8.308e+00  (b_ext-b_N)/R=-1.015e+01
+   kap=2.0, Dm=2.0, b1/l=10.0, b2/l=1.0:  b_lim/l = +19.86602540
+     l/R=  0.001: mu_app=1.88755688  e_mu=-1.382e-05  b_ext/l=+19.852025  e_b=-1.400e-02  b_ext/b_N-1=-7.399e-03  beta_ext/beta1-1=+7.440e-03  (b_ext-b_N)/R=-1.480e-04
+     l/R=   0.01: mu_app=1.25571032  e_mu=-1.770e-03  b_ext/l=+19.663520  e_b=-2.025e-01  b_ext/b_N-1=-1.682e-02  beta_ext/beta1-1=+1.531e-02  (b_ext-b_N)/R=-3.365e-03
+     l/R=   0.05: mu_app=0.52029375  e_mu=-7.801e-02  b_ext/l=+16.960858  e_b=-2.905e+00  b_ext/b_N-1=-1.520e-01  beta_ext/beta1-1=+8.720e-02  (b_ext-b_N)/R=-1.520e-01
+     l/R=    0.1: mu_app=0.32285914  e_mu=-3.303e-01  b_ext/l=+10.494204  e_b=-9.372e+00  b_ext/b_N-1=-4.753e-01  beta_ext/beta1-1=+2.762e-01  (b_ext-b_N)/R=-9.506e-01
+     l/R=   0.25: mu_app=0.21160327  e_mu=-7.914e-01  b_ext/l=+1.295491  e_b=-1.857e+01  b_ext/b_N-1=-9.352e-01  beta_ext/beta1-1=+2.220e+00  (b_ext-b_N)/R=-4.676e+00
+     l/R=    0.5: mu_app=0.23493951  e_mu=-9.038e-01  b_ext/l=-0.120472  e_b=-1.999e+01  b_ext/b_N-1=-1.006e+00  beta_ext/beta1-1=-1.698e+01  (b_ext-b_N)/R=-1.006e+01
+   kap=2.0, Dm=2.0, b1/l=10.0, b2/l=10.0:  b_lim/l = +19.97699251
+     l/R=  0.001: mu_app=1.88692369  e_mu=-2.376e-06  b_ext/l=+19.974586  e_b=-2.407e-03  b_ext/b_N-1=-1.271e-03  beta_ext/beta1-1=+1.270e-03  (b_ext-b_N)/R=-2.541e-05
+     l/R=   0.01: mu_app=1.25097830  e_mu=-3.056e-04  b_ext/l=+19.942004  e_b=-3.499e-02  b_ext/b_N-1=-2.900e-03  beta_ext/beta1-1=+2.602e-03  (b_ext-b_N)/R=-5.800e-04
+     l/R=   0.05: mu_app=0.50345690  e_mu=-1.489e-02  b_ext/l=+19.422518  e_b=-5.545e-01  b_ext/b_N-1=-2.887e-02  beta_ext/beta1-1=+1.440e-02  (b_ext-b_N)/R=-2.887e-02
+     l/R=    0.1: mu_app=0.29202087  e_mu=-8.779e-02  b_ext/l=+17.491794  e_b=-2.485e+00  b_ext/b_N-1=-1.254e-01  beta_ext/beta1-1=+4.301e-02  (b_ext-b_N)/R=-2.508e-01
+     l/R=   0.25: mu_app=0.13975186  e_mu=-5.346e-01  b_ext/l=+7.546695  e_b=-1.243e+01  b_ext/b_N-1=-6.227e-01  beta_ext/beta1-1=+2.333e-01  (b_ext-b_N)/R=-3.113e+00
+     l/R=    0.5: mu_app=0.09307811  e_mu=-8.598e-01  b_ext/l=+1.341073  e_b=-1.864e+01  b_ext/b_N-1=-9.329e-01  beta_ext/beta1-1=+1.090e+00  (b_ext-b_N)/R=-9.329e+00
+
+   Log-log slopes (l/R = 1e-3 -> 1e-2): s_mu = d log|e_mu| / d log(l/R), s_b = d log|e_b| / d log(l/R)
+   s_mu: min 1.922, max 2.341, mean 2.054  (64 sets)
+   s_b : min 0.943, max 1.642, mean 1.095
+   l/R = 1e-3: max|e_mu| = 4.84e-05 , max|b_ext - b_lim|/l = 3.01e-02 (all 128 sets)
+   Error of the slip correction |b_ext - b_N|/R (b_N = (1+Dm/2) b1): l/R = 1e-2 -> max 7.21e-03 ; l/R = 1e-3 -> max 3.19e-04
+   slope d log|b_ext-b_N|/R / d log(l/R): min 0.999, max 1.358, mean 1.073
+   max|e_mu| (64 sets) versus l/R: 0.001: 4.84e-05, 0.01: 1.04e-02, 0.05: 4.96e-01, 0.1: 9.02e-01, 0.25: 9.77e-01, 0.5: 9.84e-01
+   max|b_ext-b_N|/R (64 sets) versus l/R: 0.001: 3.19e-04, 0.01: 7.21e-03, 0.05: 5.62e-01, 0.1: 1.91e+00, 0.25: 5.03e+00, 0.5: 1.02e+01
+
+   mu_app/mu_v, kap = 2, Dm = 0.5 (mu_eff/mu_v = 1.25), versus R/l:
+     b1/l=   0, b2/l=  0: R/l=1: 1.80468  R/l=2: 1.52698  R/l=5: 1.35640  R/l=10: 1.30083  R/l=30: 1.26640  R/l=100: 1.25487  R/l=1000: 1.25048
+     b1/l=   0, b2/l= 10: R/l=1: 1.28453  R/l=2: 1.26754  R/l=5: 1.25701  R/l=10: 1.25349  R/l=30: 1.25116  R/l=100: 1.25035  R/l=1000: 1.25003
+     b1/l= 0.1, b2/l=  0: R/l=1: 1.38080  R/l=2: 1.29438  R/l=5: 1.26262  R/l=10: 1.25402  R/l=30: 1.25079  R/l=100: 1.25018  R/l=1000: 1.25002
+     b1/l=   1, b2/l=  0: R/l=1: 0.62253  R/l=2: 0.59168  R/l=5: 0.78532  R/l=10: 0.94862  R/l=30: 1.12595  R/l=100: 1.20953  R/l=1000: 1.24581
+
+   Microstructure offset -Dm delta/(2(1+Dm)(1+b2/delta)) / l and the b1/l at which b_ext = 0 (apparent slip zero):
+     Dm=0.5, b2/l=  0.0: offset/l = -0.129099 ; b1/l (masked) = 0.103280
+     Dm=0.5, b2/l=  0.1: offset/l = -0.114338 ; b1/l (masked) = 0.091471
+     Dm=0.5, b2/l=  1.0: offset/l = -0.056351 ; b1/l (masked) = 0.045081
+     Dm=0.5, b2/l= 10.0: offset/l = -0.009281 ; b1/l (masked) = 0.007425
+     Dm=2.0, b2/l=  0.0: offset/l = -0.288675 ; b1/l (masked) = 0.144338
+     Dm=2.0, b2/l=  0.1: offset/l = -0.258792 ; b1/l (masked) = 0.129396
+     Dm=2.0, b2/l=  1.0: offset/l = -0.133975 ; b1/l (masked) = 0.066987
+     Dm=2.0, b2/l= 10.0: offset/l = -0.023007 ; b1/l (masked) = 0.011504
+
+(iii-a) Micropolar, fixed gap h, R and 2R (kap_i = 1 + h/R_i): ill-conditioned (see Newtonian (iii-a)); recorded only
+   Dm=0.5, h/l=   1, b1/l=0.0, b2/l=0.0, R/l=    10: (x1-x2)/x1=6.6e-03  mu_app1=1.470888  e_mu=-1.815e-01  b_ext/l=-0.150842  b_lim/l=-0.129099
+   Dm=0.5, h/l=   1, b1/l=0.0, b2/l=0.0, R/l=   100: (x1-x2)/x1=7.4e-05  mu_app1=1.465170  e_mu=-1.823e-01  b_ext/l=-0.151191  b_lim/l=-0.129099
+   Dm=0.5, h/l=   1, b1/l=0.0, b2/l=0.0, R/l=  1000: (x1-x2)/x1=7.5e-07  mu_app1=1.465107  e_mu=-1.823e-01  b_ext/l=-0.151195  b_lim/l=-0.129099
+   Dm=0.5, h/l=   1, b1/l=0.0, b2/l=1.0, R/l=    10: (x1-x2)/x1=6.6e-03  mu_app1=1.367297  e_mu=-3.721e-02  b_ext/l=-0.059363  b_lim/l=-0.056351
+   Dm=0.5, h/l=   1, b1/l=0.0, b2/l=1.0, R/l=   100: (x1-x2)/x1=7.4e-05  mu_app1=1.365640  e_mu=-3.734e-02  b_ext/l=-0.059421  b_lim/l=-0.056351
+   Dm=0.5, h/l=   1, b1/l=0.0, b2/l=1.0, R/l=  1000: (x1-x2)/x1=7.5e-07  mu_app1=1.365622  e_mu=-3.734e-02  b_ext/l=-0.059421  b_lim/l=-0.056351
+   Dm=0.5, h/l=   1, b1/l=1.0, b2/l=0.0, R/l=    10: (x1-x2)/x1=6.6e-03  mu_app1=0.376283  e_mu=-8.526e-01  b_ext/l=-0.252876  b_lim/l=+1.120901
+   Dm=0.5, h/l=   1, b1/l=1.0, b2/l=0.0, R/l=   100: (x1-x2)/x1=7.4e-05  mu_app1=0.372818  e_mu=-8.528e-01  b_ext/l=-0.253225  b_lim/l=+1.120901
+   Dm=0.5, h/l=   1, b1/l=1.0, b2/l=0.0, R/l=  1000: (x1-x2)/x1=7.5e-07  mu_app1=0.372781  e_mu=-8.528e-01  b_ext/l=-0.253229  b_lim/l=+1.120901
+   Dm=0.5, h/l=   1, b1/l=1.0, b2/l=1.0, R/l=    10: (x1-x2)/x1=6.6e-03  mu_app1=0.365577  e_mu=-6.654e-01  b_ext/l=+0.071455  b_lim/l=+1.193649
+   Dm=0.5, h/l=   1, b1/l=1.0, b2/l=1.0, R/l=   100: (x1-x2)/x1=7.4e-05  mu_app1=0.365992  e_mu=-6.631e-01  b_ext/l=+0.075343  b_lim/l=+1.193649
+   Dm=0.5, h/l=   1, b1/l=1.0, b2/l=1.0, R/l=  1000: (x1-x2)/x1=7.5e-07  mu_app1=0.365996  e_mu=-6.631e-01  b_ext/l=+0.075386  b_lim/l=+1.193649
+   Dm=0.5, h/l=  10, b1/l=0.0, b2/l=0.0, R/l=    10: (x1-x2)/x1=2.2e-01  mu_app1=1.300831  e_mu=-7.307e-04  b_ext/l=-0.132594  b_lim/l=-0.129099
+   Dm=0.5, h/l=  10, b1/l=0.0, b2/l=0.0, R/l=   100: (x1-x2)/x1=6.6e-03  mu_app1=1.283447  e_mu=-6.147e-04  b_ext/l=-0.132093  b_lim/l=-0.129099
+   Dm=0.5, h/l=  10, b1/l=0.0, b2/l=0.0, R/l=  1000: (x1-x2)/x1=7.4e-05  mu_app1=1.283134  e_mu=-6.127e-04  b_ext/l=-0.132083  b_lim/l=-0.129099
+   Dm=0.5, h/l=  10, b1/l=0.0, b2/l=1.0, R/l=    10: (x1-x2)/x1=2.2e-01  mu_app1=1.271580  e_mu=-1.382e-04  b_ext/l=-0.057022  b_lim/l=-0.056351
+   Dm=0.5, h/l=  10, b1/l=0.0, b2/l=1.0, R/l=   100: (x1-x2)/x1=6.6e-03  mu_app1=1.264381  e_mu=-1.167e-04  b_ext/l=-0.056928  b_lim/l=-0.056351
+   Dm=0.5, h/l=  10, b1/l=0.0, b2/l=1.0, R/l=  1000: (x1-x2)/x1=7.4e-05  mu_app1=1.264250  e_mu=-1.163e-04  b_ext/l=-0.056926  b_lim/l=-0.056351
+   Dm=0.5, h/l=  10, b1/l=1.0, b2/l=0.0, R/l=    10: (x1-x2)/x1=2.2e-01  mu_app1=0.948618  e_mu=-4.004e-02  b_ext/l=+0.883148  b_lim/l=+1.120901
+   Dm=0.5, h/l=  10, b1/l=1.0, b2/l=0.0, R/l=   100: (x1-x2)/x1=6.6e-03  mu_app1=1.019608  e_mu=-2.747e-02  b_ext/l=+0.952741  b_lim/l=+1.120901
+   Dm=0.5, h/l=  10, b1/l=1.0, b2/l=0.0, R/l=  1000: (x1-x2)/x1=7.4e-05  mu_app1=1.021075  e_mu=-2.728e-02  b_ext/l=+0.953901  b_lim/l=+1.120901
+   Dm=0.5, h/l=  10, b1/l=1.0, b2/l=1.0, R/l=    10: (x1-x2)/x1=2.2e-01  mu_app1=0.925896  e_mu=-1.781e-02  b_ext/l=+1.086655  b_lim/l=+1.193649
+   Dm=0.5, h/l=  10, b1/l=1.0, b2/l=1.0, R/l=   100: (x1-x2)/x1=6.6e-03  mu_app1=1.007423  e_mu=-1.203e-02  b_ext/l=+1.119121  b_lim/l=+1.193649
+   Dm=0.5, h/l=  10, b1/l=1.0, b2/l=1.0, R/l=  1000: (x1-x2)/x1=7.4e-05  mu_app1=1.009080  e_mu=-1.195e-02  b_ext/l=+1.119651  b_lim/l=+1.193649
+   Dm=2.0, h/l=   1, b1/l=0.0, b2/l=0.0, R/l=    10: (x1-x2)/x1=6.6e-03  mu_app1=2.882454  e_mu=-2.327e-01  b_ext/l=-0.231686  b_lim/l=-0.288675
+   Dm=2.0, h/l=   1, b1/l=0.0, b2/l=0.0, R/l=   100: (x1-x2)/x1=7.4e-05  mu_app1=2.860035  e_mu=-2.356e-01  b_ext/l=-0.232709  b_lim/l=-0.288675
+   Dm=2.0, h/l=   1, b1/l=0.0, b2/l=0.0, R/l=  1000: (x1-x2)/x1=7.5e-07  mu_app1=2.859791  e_mu=-2.356e-01  b_ext/l=-0.232720  b_lim/l=-0.288675
+   Dm=2.0, h/l=   1, b1/l=0.0, b2/l=1.0, R/l=    10: (x1-x2)/x1=6.6e-03  mu_app1=2.468969  e_mu=-5.057e-02  b_ext/l=-0.114416  b_lim/l=-0.133975
+   Dm=2.0, h/l=   1, b1/l=0.0, b2/l=1.0, R/l=   100: (x1-x2)/x1=7.4e-05  mu_app1=2.462377  e_mu=-5.121e-02  b_ext/l=-0.114676  b_lim/l=-0.133975
+   Dm=2.0, h/l=   1, b1/l=0.0, b2/l=1.0, R/l=  1000: (x1-x2)/x1=7.5e-07  mu_app1=2.462305  e_mu=-5.122e-02  b_ext/l=-0.114678  b_lim/l=-0.133975
+   Dm=2.0, h/l=   1, b1/l=1.0, b2/l=0.0, R/l=    10: (x1-x2)/x1=6.6e-03  mu_app1=0.444570  e_mu=-9.623e-01  b_ext/l=-0.411474  b_lim/l=+1.711325
+   Dm=2.0, h/l=   1, b1/l=1.0, b2/l=0.0, R/l=   100: (x1-x2)/x1=7.4e-05  mu_app1=0.425797  e_mu=-9.639e-01  b_ext/l=-0.415068  b_lim/l=+1.711325
+   Dm=2.0, h/l=   1, b1/l=1.0, b2/l=0.0, R/l=  1000: (x1-x2)/x1=7.5e-07  mu_app1=0.425593  e_mu=-9.639e-01  b_ext/l=-0.415107  b_lim/l=+1.711325
+   Dm=2.0, h/l=   1, b1/l=1.0, b2/l=1.0, R/l=    10: (x1-x2)/x1=6.6e-03  mu_app1=0.419898  e_mu=-9.021e-01  b_ext/l=-0.264514  b_lim/l=+1.866025
+   Dm=2.0, h/l=   1, b1/l=1.0, b2/l=1.0, R/l=   100: (x1-x2)/x1=7.4e-05  mu_app1=0.415653  e_mu=-9.024e-01  b_ext/l=-0.265072  b_lim/l=+1.866025
+   Dm=2.0, h/l=   1, b1/l=1.0, b2/l=1.0, R/l=  1000: (x1-x2)/x1=7.5e-07  mu_app1=0.415607  e_mu=-9.024e-01  b_ext/l=-0.265078  b_lim/l=+1.866025
+   Dm=2.0, h/l=  10, b1/l=0.0, b2/l=0.0, R/l=    10: (x1-x2)/x1=2.2e-01  mu_app1=2.186690  e_mu=+2.779e-03  b_ext/l=-0.276112  b_lim/l=-0.288675
+   Dm=2.0, h/l=  10, b1/l=0.0, b2/l=0.0, R/l=   100: (x1-x2)/x1=6.6e-03  mu_app1=2.123688  e_mu=+1.833e-03  b_ext/l=-0.280033  b_lim/l=-0.288675
+   Dm=2.0, h/l=  10, b1/l=0.0, b2/l=0.0, R/l=  1000: (x1-x2)/x1=7.4e-05  mu_app1=2.122555  e_mu=+1.819e-03  b_ext/l=-0.280099  b_lim/l=-0.288675
+   Dm=2.0, h/l=  10, b1/l=0.0, b2/l=1.0, R/l=    10: (x1-x2)/x1=2.2e-01  mu_app1=2.083172  e_mu=+6.045e-04  b_ext/l=-0.131151  b_lim/l=-0.133975
+   Dm=2.0, h/l=  10, b1/l=0.0, b2/l=1.0, R/l=   100: (x1-x2)/x1=6.6e-03  mu_app1=2.055572  e_mu=+3.957e-04  b_ext/l=-0.132048  b_lim/l=-0.133975
+   Dm=2.0, h/l=  10, b1/l=0.0, b2/l=1.0, R/l=  1000: (x1-x2)/x1=7.4e-05  mu_app1=2.055070  e_mu=+3.927e-04  b_ext/l=-0.132063  b_lim/l=-0.133975
+   Dm=2.0, h/l=  10, b1/l=1.0, b2/l=0.0, R/l=    10: (x1-x2)/x1=2.2e-01  mu_app1=1.380474  e_mu=-1.266e-01  b_ext/l=+0.884457  b_lim/l=+1.711325
+   Dm=2.0, h/l=  10, b1/l=1.0, b2/l=0.0, R/l=   100: (x1-x2)/x1=6.6e-03  mu_app1=1.487560  e_mu=-8.968e-02  b_ext/l=+1.109446  b_lim/l=+1.711325
+   Dm=2.0, h/l=  10, b1/l=1.0, b2/l=0.0, R/l=  1000: (x1-x2)/x1=7.4e-05  mu_app1=1.489991  e_mu=-8.909e-02  b_ext/l=+1.113406  b_lim/l=+1.711325
+   Dm=2.0, h/l=  10, b1/l=1.0, b2/l=1.0, R/l=    10: (x1-x2)/x1=2.2e-01  mu_app1=1.308560  e_mu=-6.643e-02  b_ext/l=+1.422894  b_lim/l=+1.866025
+   Dm=2.0, h/l=  10, b1/l=1.0, b2/l=1.0, R/l=   100: (x1-x2)/x1=6.6e-03  mu_app1=1.453304  e_mu=-4.462e-02  b_ext/l=+1.559679  b_lim/l=+1.866025
+   Dm=2.0, h/l=  10, b1/l=1.0, b2/l=1.0, R/l=  1000: (x1-x2)/x1=7.4e-05  mu_app1=1.456412  e_mu=-4.429e-02  b_ext/l=+1.561948  b_lim/l=+1.866025
+
+(iii-b) Micropolar, fixed R, gaps h and 2h (kap_i = 1 + h_i/R), x_i = c(kap_i)/R  [Yoshimura-Prud'homme type 'different gaps']
+   e_mu = mu_ext/mu_eff - 1 ; e_b = (b_ext - b_lim)/l ; l/R = 1e-3 and 1e-2 ; h/l = 2..1000
+   l/R=0.001, Dm=0.5, b1/l=0.0, b2/l=0.0 (b_lim/l=-0.12910): h/l=2: e_mu=+1.70e-02 e_b=+3.32e-02 | h/l=10: e_mu=+1.93e-07 e_b=+1.27e-06 | h/l=100: e_mu=+5.19e-08 e_b=-4.28e-07 | h/l=1000: e_mu=+2.08e-08 e_b=-6.93e-06
+   l/R=0.001, Dm=0.5, b1/l=0.0, b2/l=1.0 (b_lim/l=-0.05635): h/l=2: e_mu=+3.49e-03 e_b=+7.06e-03 | h/l=10: e_mu=+3.67e-08 e_b=+2.45e-07 | h/l=100: e_mu=+9.89e-09 e_b=-8.05e-08 | h/l=1000: e_mu=+3.97e-09 e_b=-1.32e-06
+   l/R=0.001, Dm=0.5, b1/l=0.0, b2/l=10.0 (b_lim/l=-0.00928): h/l=2: e_mu=+1.00e-04 e_b=+2.07e-04 | h/l=10: e_mu=+9.95e-10 e_b=+6.71e-09 | h/l=100: e_mu=+2.68e-10 e_b=-2.17e-09 | h/l=1000: e_mu=+1.08e-10 e_b=-3.58e-08
+   l/R=0.001, Dm=0.5, b1/l=0.1, b2/l=0.0 (b_lim/l=-0.00410): h/l=2: e_mu=+1.70e-02 e_b=+3.54e-02 | h/l=10: e_mu=+4.43e-07 e_b=+1.26e-06 | h/l=100: e_mu=+2.53e-07 e_b=-2.16e-06 | h/l=1000: e_mu=+1.02e-07 e_b=-3.38e-05
+   l/R=0.001, Dm=0.5, b1/l=0.1, b2/l=1.0 (b_lim/l=+0.06865): h/l=2: e_mu=+3.49e-03 e_b=+7.50e-03 | h/l=10: e_mu=+1.46e-07 e_b=+2.43e-07 | h/l=100: e_mu=+9.76e-08 e_b=-8.32e-07 | h/l=1000: e_mu=+3.92e-08 e_b=-1.31e-05
+   l/R=0.001, Dm=0.5, b1/l=0.1, b2/l=10.0 (b_lim/l=+0.11572): h/l=2: e_mu=+1.00e-04 e_b=+2.20e-04 | h/l=10: e_mu=+1.90e-08 e_b=+6.56e-09 | h/l=100: e_mu=+1.47e-08 e_b=-1.25e-07 | h/l=1000: e_mu=+5.91e-09 e_b=-1.97e-06
+   l/R=0.001, Dm=0.5, b1/l=1.0, b2/l=0.0 (b_lim/l=+1.12090): h/l=2: e_mu=+1.70e-02 e_b=+5.45e-02 | h/l=10: e_mu=+2.70e-06 e_b=+3.27e-06 | h/l=100: e_mu=+2.06e-06 e_b=-1.62e-05 | h/l=1000: e_mu=+8.28e-07 e_b=-2.76e-04
+   l/R=0.001, Dm=0.5, b1/l=1.0, b2/l=1.0 (b_lim/l=+1.19365): h/l=2: e_mu=+3.49e-03 e_b=+1.14e-02 | h/l=10: e_mu=+1.13e-06 e_b=+1.14e-06 | h/l=100: e_mu=+8.86e-07 e_b=-6.91e-06 | h/l=1000: e_mu=+3.56e-07 e_b=-1.19e-04
+   l/R=0.001, Dm=0.5, b1/l=1.0, b2/l=10.0 (b_lim/l=+1.24072): h/l=2: e_mu=+1.00e-04 e_b=+3.33e-04 | h/l=10: e_mu=+1.81e-07 e_b=+1.56e-07 | h/l=100: e_mu=+1.45e-07 e_b=-1.12e-06 | h/l=1000: e_mu=+5.81e-08 e_b=-1.93e-05
+   l/R=0.001, Dm=2.0, b1/l=0.0, b2/l=0.0 (b_lim/l=-0.28868): h/l=2: e_mu=+4.88e-02 e_b=+8.94e-02 | h/l=10: e_mu=+9.55e-07 e_b=+1.10e-05 | h/l=100: e_mu=-1.30e-07 e_b=+1.23e-06 | h/l=1000: e_mu=-5.21e-08 e_b=+1.74e-05
+   l/R=0.001, Dm=2.0, b1/l=0.0, b2/l=1.0 (b_lim/l=-0.13397): h/l=2: e_mu=+1.13e-02 e_b=+2.24e-02 | h/l=10: e_mu=+2.06e-07 e_b=+2.40e-06 | h/l=100: e_mu=-2.79e-08 e_b=+2.61e-07 | h/l=1000: e_mu=-1.12e-08 e_b=+3.75e-06
+   l/R=0.001, Dm=2.0, b1/l=0.0, b2/l=10.0 (b_lim/l=-0.02301): h/l=2: e_mu=+3.61e-04 e_b=+7.50e-04 | h/l=10: e_mu=+6.07e-09 e_b=+7.14e-08 | h/l=100: e_mu=-8.23e-10 e_b=+7.61e-09 | h/l=1000: e_mu=-3.31e-10 e_b=+1.11e-07
+   l/R=0.001, Dm=2.0, b1/l=0.1, b2/l=0.0 (b_lim/l=-0.08868): h/l=2: e_mu=+4.88e-02 e_b=+9.92e-02 | h/l=10: e_mu=+1.85e-06 e_b=+1.11e-05 | h/l=100: e_mu=+5.89e-07 e_b=-5.00e-06 | h/l=1000: e_mu=+2.37e-07 e_b=-7.88e-05
+   l/R=0.001, Dm=2.0, b1/l=0.1, b2/l=1.0 (b_lim/l=+0.06603): h/l=2: e_mu=+1.13e-02 e_b=+2.47e-02 | h/l=10: e_mu=+6.22e-07 e_b=+2.42e-06 | h/l=100: e_mu=+3.06e-07 e_b=-2.60e-06 | h/l=1000: e_mu=+1.23e-07 e_b=-4.09e-05
+   l/R=0.001, Dm=2.0, b1/l=0.1, b2/l=10.0 (b_lim/l=+0.17699): h/l=2: e_mu=+3.61e-04 e_b=+8.23e-04 | h/l=10: e_mu=+7.76e-08 e_b=+7.52e-08 | h/l=100: e_mu=+5.65e-08 e_b=-4.79e-07 | h/l=1000: e_mu=+2.27e-08 e_b=-7.56e-06
+   l/R=0.001, Dm=2.0, b1/l=1.0, b2/l=0.0 (b_lim/l=+1.71132): h/l=2: e_mu=+4.88e-02 e_b=+1.87e-01 | h/l=10: e_mu=+9.92e-06 e_b=+2.37e-05 | h/l=100: e_mu=+7.05e-06 e_b=-5.21e-05 | h/l=1000: e_mu=+2.84e-06 e_b=-9.43e-04
+   l/R=0.001, Dm=2.0, b1/l=1.0, b2/l=1.0 (b_lim/l=+1.86603): h/l=2: e_mu=+1.13e-02 e_b=+4.51e-02 | h/l=10: e_mu=+4.37e-06 e_b=+8.23e-06 | h/l=100: e_mu=+3.31e-06 e_b=-2.42e-05 | h/l=1000: e_mu=+1.33e-06 e_b=-4.42e-04
+   l/R=0.001, Dm=2.0, b1/l=1.0, b2/l=10.0 (b_lim/l=+1.97699): h/l=2: e_mu=+3.62e-04 e_b=+1.47e-03 | h/l=10: e_mu=+7.20e-07 e_b=+1.06e-06 | h/l=100: e_mu=+5.72e-07 e_b=-4.15e-06 | h/l=1000: e_mu=+2.30e-07 e_b=-7.64e-05
+   l/R=0.01, Dm=0.5, b1/l=0.0, b2/l=0.0 (b_lim/l=-0.12910): h/l=2: e_mu=+1.70e-02 e_b=+3.33e-02 | h/l=10: e_mu=+5.34e-06 e_b=-1.27e-06 | h/l=100: e_mu=+2.07e-06 e_b=-6.77e-05
+   l/R=0.01, Dm=0.5, b1/l=0.0, b2/l=1.0 (b_lim/l=-0.05635): h/l=2: e_mu=+3.50e-03 e_b=+7.06e-03 | h/l=10: e_mu=+1.02e-06 e_b=-1.45e-07 | h/l=100: e_mu=+3.94e-07 e_b=-1.29e-05
+   l/R=0.01, Dm=0.5, b1/l=0.0, b2/l=10.0 (b_lim/l=-0.00928): h/l=2: e_mu=+1.01e-04 e_b=+2.07e-04 | h/l=10: e_mu=+2.76e-08 e_b=-2.25e-09 | h/l=100: e_mu=+1.07e-08 e_b=-3.48e-07
+   l/R=0.01, Dm=0.5, b1/l=0.1, b2/l=0.0 (b_lim/l=-0.00410): h/l=2: e_mu=+1.70e-02 e_b=+3.54e-02 | h/l=10: e_mu=+2.54e-05 e_b=-1.88e-05 | h/l=100: e_mu=+1.01e-05 e_b=-3.37e-04
+   l/R=0.01, Dm=0.5, b1/l=0.1, b2/l=1.0 (b_lim/l=+0.06865): h/l=2: e_mu=+3.51e-03 e_b=+7.50e-03 | h/l=10: e_mu=+9.78e-06 e_b=-7.31e-06 | h/l=100: e_mu=+3.92e-06 e_b=-1.30e-04
+   l/R=0.01, Dm=0.5, b1/l=0.1, b2/l=10.0 (b_lim/l=+0.11572): h/l=2: e_mu=+1.02e-04 e_b=+2.20e-04 | h/l=10: e_mu=+1.47e-06 e_b=-1.13e-06 | h/l=100: e_mu=+5.91e-07 e_b=-1.97e-05
+   l/R=0.01, Dm=0.5, b1/l=1.0, b2/l=0.0 (b_lim/l=+1.12090): h/l=2: e_mu=+1.73e-02 e_b=+5.47e-02 | h/l=10: e_mu=+2.06e-04 e_b=-2.10e-05 | h/l=100: e_mu=+8.32e-05 e_b=-2.72e-03
+   l/R=0.01, Dm=0.5, b1/l=1.0, b2/l=1.0 (b_lim/l=+1.19365): h/l=2: e_mu=+3.60e-03 e_b=+1.15e-02 | h/l=10: e_mu=+8.84e-05 e_b=-4.06e-06 | h/l=100: e_mu=+3.58e-05 e_b=-1.17e-03
+   l/R=0.01, Dm=0.5, b1/l=1.0, b2/l=10.0 (b_lim/l=+1.24072): h/l=2: e_mu=+1.18e-04 e_b=+3.48e-04 | h/l=10: e_mu=+1.44e-05 e_b=-1.45e-07 | h/l=100: e_mu=+5.84e-06 e_b=-1.91e-04
+   l/R=0.01, Dm=2.0, b1/l=0.0, b2/l=0.0 (b_lim/l=-0.28868): h/l=2: e_mu=+4.89e-02 e_b=+8.95e-02 | h/l=10: e_mu=-1.17e-05 e_b=+3.31e-05 | h/l=100: e_mu=-5.25e-06 e_b=+1.81e-04
+   l/R=0.01, Dm=2.0, b1/l=0.0, b2/l=1.0 (b_lim/l=-0.13397): h/l=2: e_mu=+1.14e-02 e_b=+2.24e-02 | h/l=10: e_mu=-2.53e-06 e_b=+6.81e-06 | h/l=100: e_mu=-1.13e-06 e_b=+3.88e-05
+   l/R=0.01, Dm=2.0, b1/l=0.0, b2/l=10.0 (b_lim/l=-0.02301): h/l=2: e_mu=+3.62e-04 e_b=+7.51e-04 | h/l=10: e_mu=-7.45e-08 e_b=+1.94e-07 | h/l=100: e_mu=-3.34e-08 e_b=+1.14e-06
+   l/R=0.01, Dm=2.0, b1/l=0.1, b2/l=0.0 (b_lim/l=-0.08868): h/l=2: e_mu=+4.90e-02 e_b=+9.92e-02 | h/l=10: e_mu=+6.02e-05 e_b=-3.23e-05 | h/l=100: e_mu=+2.36e-05 e_b=-7.81e-04
+   l/R=0.01, Dm=2.0, b1/l=0.1, b2/l=1.0 (b_lim/l=+0.06603): h/l=2: e_mu=+1.14e-02 e_b=+2.47e-02 | h/l=10: e_mu=+3.08e-05 e_b=-2.02e-05 | h/l=100: e_mu=+1.23e-05 e_b=-4.07e-04
+   l/R=0.01, Dm=2.0, b1/l=0.1, b2/l=10.0 (b_lim/l=+0.17699): h/l=2: e_mu=+3.69e-04 e_b=+8.24e-04 | h/l=10: e_mu=+5.65e-06 e_b=-4.04e-06 | h/l=100: e_mu=+2.27e-06 e_b=-7.54e-05
+   l/R=0.01, Dm=2.0, b1/l=1.0, b2/l=0.0 (b_lim/l=+1.71132): h/l=2: e_mu=+4.97e-02 e_b=+1.88e-01 | h/l=10: e_mu=+7.04e-04 e_b=+2.67e-04 | h/l=100: e_mu=+2.85e-04 e_b=-9.22e-03
+   l/R=0.01, Dm=2.0, b1/l=1.0, b2/l=1.0 (b_lim/l=+1.86603): h/l=2: e_mu=+1.18e-02 e_b=+4.57e-02 | h/l=10: e_mu=+3.30e-04 e_b=+1.48e-04 | h/l=100: e_mu=+1.34e-04 e_b=-4.32e-03
+   l/R=0.01, Dm=2.0, b1/l=1.0, b2/l=10.0 (b_lim/l=+1.97699): h/l=2: e_mu=+4.31e-04 e_b=+1.57e-03 | h/l=10: e_mu=+5.69e-05 e_b=+2.85e-05 | h/l=100: e_mu=+2.32e-05 e_b=-7.47e-04
+   Summary (max over 18 sets): the interaction of the wall layers decays exponentially between h/l = 2 and 10; the remaining error comes from curvature (h/R, l/R)
+     l/R=0.001, h/l=     2 (h/R=0.002): max|e_mu|=4.88e-02  max|e_b|=1.87e-01
+     l/R=0.001, h/l=    10 (h/R=0.01): max|e_mu|=9.92e-06  max|e_b|=2.37e-05
+     l/R=0.001, h/l=   100 (h/R=0.1): max|e_mu|=7.05e-06  max|e_b|=5.21e-05
+     l/R=0.001, h/l=  1000 (h/R=1): max|e_mu|=2.84e-06  max|e_b|=9.43e-04
+     l/R=0.01, h/l=     2 (h/R=0.02): max|e_mu|=4.97e-02  max|e_b|=1.88e-01
+     l/R=0.01, h/l=    10 (h/R=0.1): max|e_mu|=7.04e-04  max|e_b|=2.67e-04
+     l/R=0.01, h/l=   100 (h/R=1): max|e_mu|=2.85e-04  max|e_b|=9.22e-03
+
+CSV: data/fig5_two_radius_table.csv (558 rows)
+Figure: width 174 mm, 75 text elements, smallest 8.0 pt, largest 9.0 pt
+Figure: figures/fig5_two_radius_slip.pdf + .png (600 dpi)

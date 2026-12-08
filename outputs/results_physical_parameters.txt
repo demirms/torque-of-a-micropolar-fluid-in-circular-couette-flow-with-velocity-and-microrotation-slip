@@ -1,0 +1,15 @@
+==============================================================================
+Literature parameters -> l, Delta_m, lambda_m
+==============================================================================
+Weng et al. (2009) control case (pp. 353-354): eta_v=0.3333, eta_s=0.3333 -> Delta_m=1.0000, l=70.71 um, dbar/l=lambda_m(kappa-1)=1.4142
+Weng et al. (2009) reference case (Table 2, p. 356): eta_v=0.4000, eta_s=0.4000 -> Delta_m=1.3333, l=70.71 um, dbar/l=lambda_m(kappa-1)=1.4142
+  dimensional check (pp. 353-354): kappa_v=1.4333e-03 Pa s, mu_v=1.4333e-03 Pa s, Delta_m=1.0000, l=sqrt(gamma/kappa_v)=70.68 um
+Hansen et al. (2011) Table I (first row): kappa_v=3.3560e-04, mu_v=1.5220e-04 -> Delta_m=2.2050, l=sqrt(zeta/(2 eta_r))=1.735 nm; l_c=sqrt(zeta/eta_r)=2.453 nm
+
+Device scales -> lambda_m = R/l and lambda_m(kappa-1) = gap/l
+device                                                                       R [mm]   kappa | lambda_m, lambda_m(kappa-1) [l=70.7 um ] | lambda_m, lambda_m(kappa-1) [l=1.73 nm ]
+Weng et al. (2009) computation geometry zeta=0.9 (R1 = zeta*dbar/(1-zeta))    0.900  1.1111 |       12.7,      1.41 |   5.19e+05,  5.76e+04
+Medina-Banuelos et al. (2017) Couette cell (R_i=14 mm, R_o=15 mm)            14.000  1.0714 |        198,      14.1 |   8.07e+06,  5.76e+05
+Measured slip length b1 of Newtonian liquids: 'a few nanometres to a few micrometres' (Neto et al. 2005, p. 2871) -> lambda_s1 = b1/R:
+  R=0.9 mm: b1=1 nm -> lambda_s1=1.11e-06;  b1=3 um -> lambda_s1=3.33e-03
+  R=14.0 mm: b1=1 nm -> lambda_s1=7.14e-08;  b1=3 um -> lambda_s1=2.14e-04

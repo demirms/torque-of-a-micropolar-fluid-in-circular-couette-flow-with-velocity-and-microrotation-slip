@@ -1,0 +1,14 @@
+1) General scan (41 x 41 x 3 kap x 4 Dm x 4 lm)
+  number of cases: 80688
+  min P_motor = min(-G) = 6.606e-03  (must be > 0)
+  min bulk dissipation = 1.310e-06;  min Phi (at nodes) = 6.865e-08;  min wall term = 7.151e-05
+  max |P - bulk - D_in - D_out| / P = 2.2e-12  (worst case: kap, Dm, lm, ls1, ls2 = (1.25, 10.0, 0.5, 56.23413251903491, 0.005623413251903491))
+
+2) Parameter sets of the torque map (101 x 101)
+  D05_l2: min P = 9.8751e-03, min bulk/P = 2.510e-03, max relative closure = 7.8e-15, D_in, D_out >= 0: True
+  D2_l2: min P = 1.2834e-02, min bulk/P = 1.810e-03, max relative closure = 3.7e-14, D_in, D_out >= 0: True
+  D5_l2: min P = 1.8495e-02, min bulk/P = 1.835e-03, max relative closure = 4.1e-14, D_in, D_out >= 0: True
+  D05_l05: min P = 2.3892e-02, min bulk/P = 4.471e-03, max relative closure = 3.2e-14, D_in, D_out >= 0: True
+  D05_l10: min P = 8.9060e-03, min bulk/P = 2.628e-03, max relative closure = 1.9e-15, D_in, D_out >= 0: True
+
+Elapsed time 3.9 s

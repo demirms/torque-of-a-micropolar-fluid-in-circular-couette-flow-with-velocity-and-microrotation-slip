@@ -1,0 +1,32 @@
+--- Continuity and inertia ---
+div v = 0 (Eq. (3))                           identical (0)
+D w/Dt = 0 (x)                                identical (0)
+D w/Dt = 0 (y)                                identical (0)
+--- Constitutive components (theta=0: r->x, theta->y) ---
+t_rtheta (Eq. (7))                            identical (0)
+t_thetar (Eq. (7))                            identical (0)
+t_rr                                          identical (0)
+t_thth                                        identical (0)
+t_zz                                          identical (0)
+t_rz = 0                                      identical (0)
+m_rz (Eq. (7))                                identical (0)
+m_zr                                          identical (0)
+m_thetaz = m_ztheta = 0                       identical (0)
+couple traction on a cylinder (n = e_r): m_rr = m_rtheta = 0 (only m_rz acts, Eq. (10)) identical (0)
+--- Balance equations ---
+linear momentum theta (Eq. (4))               identical (0)
+linear momentum r (pressure)                  identical (0)
+linear momentum z                             identical (0)
+angular momentum z (Eq. (5))                  identical (0)
+angular momentum x (r-component)              identical (0)
+angular momentum y (theta-component)          identical (0)
+--- Divergence form and torque invariant (Eq. (9)) ---
+theta-momentum balance (div form) = Eq. (4)   identical (0)
+z angular-momentum balance (div form) = Eq. (5) identical (0)
+d/dr(r^2 t_rth + r m_rz) = r^2 div1 + r div2  identical (0)
+--- Energy: power-flux divergence = dissipation (when the balances hold) ---
+d(flux)/dr - r Phi - r v div1 - r psi div2    identical (0)
+Phi = (mu+kv/2) gdot^2 + 2kv(om/2-psi)^2 + ga psi'^2 (Sect. 2, Eq. (27)) identical (0)
+split of t_rtheta (Eq. (8))                   identical (0)
+
+Total checks: 25, differences found: 0

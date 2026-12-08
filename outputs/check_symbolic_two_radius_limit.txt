@@ -1,0 +1,8 @@
+intercept mu_v/mu_ext = 2/(Delta_m + 2)
+intercept = 2/(2+Dm)  (mu_ext = mu_v + kappa_v/2)                        identical (0)
+b_ext(l/R -> 0) - b_lim of Eq. (32)                                      identical (0)
+mu_v/mu_app = 2/(2+Dm) + (c_M/R)[b1 - Dm delta/((2+Dm)(1+Dm)(1+b2/delta))] + O(R^-2) identical (0)
+Dm = 0.5: b_lim(b1=0, b2=0)/l = -0.1291;  masked b1 < 0.1033 l
+Dm = 2: b_lim(b1=0, b2=0)/l = -0.2887;  masked b1 < 0.1443 l
+Newton: dG/dls1,i - T(1)^2                                               identical (0)
+Newton: dG/dls1,o - kappa T(kappa)^2                                     identical (0)

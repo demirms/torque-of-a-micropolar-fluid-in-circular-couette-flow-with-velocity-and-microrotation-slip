@@ -1,0 +1,81 @@
+1) Consistency: grid solver versus WallConditionSolution at 6 points per set
+  D05_l2   kap=2.0 Dm=0.5 lm=2.0: max difference 0.0e+00;  G0 = G(0,0) = -4.0719460618
+  D2_l2    kap=2.0 Dm=2.0 lm=2.0: max difference 0.0e+00;  G0 = G(0,0) = -8.2198106921
+  D5_l2    kap=2.0 Dm=5.0 lm=2.0: max difference 0.0e+00;  G0 = G(0,0) = -16.4623529403
+  D05_l05  kap=2.0 Dm=0.5 lm=0.5: max difference 0.0e+00;  G0 = G(0,0) = -7.0606241088
+  D05_l10  kap=2.0 Dm=0.5 lm=10.0: max difference 0.0e+00;  G0 = G(0,0) = -3.4688839505
+
+2) Plateau values and edges of the map (G/G0)
+  D05_l2: G0=-4.071946; G(1e2,1e-3)/G0=0.0687 (ls1 large, ls2 small); G(1e-3,1e2)/G0=0.8162 (ls1 small, ls2 large); G(1e2,1e2)/G0=0.0024
+  D2_l2: G0=-8.219811; G(1e2,1e-3)/G0=0.1232 (ls1 large, ls2 small); G(1e-3,1e2)/G0=0.6462 (ls1 small, ls2 large); G(1e2,1e2)/G0=0.0016
+  D5_l2: G0=-16.462353; G(1e2,1e-3)/G0=0.1475 (ls1 large, ls2 small); G(1e-3,1e2)/G0=0.5626 (ls1 small, ls2 large); G(1e2,1e2)/G0=0.0011
+  D05_l05: G0=-7.060624; G(1e2,1e-3)/G0=0.4232 (ls1 large, ls2 small); G(1e-3,1e2)/G0=0.4758 (ls1 small, ls2 large); G(1e2,1e2)/G0=0.0034
+  D05_l10: G0=-3.468884; G(1e2,1e-3)/G0=0.0160 (ls1 large, ls2 small); G(1e-3,1e2)/G0=0.9574 (ls1 small, ls2 large); G(1e2,1e2)/G0=0.0026
+
+2b) Couple-stress share of the torque at the inner wall g psi'(1)/G (the rest is the force stress r^2 T(1))
+  D05_l2: (0,0): +0.1270; (0.1,0.05): +0.1384; (0.1,0.5): +0.0690; (1,0.05): +0.3186; (10,0.05): +0.7835; (100,0.05): +0.9732; (100,5): +0.7026
+  D2_l2: (0,0): +0.2439; (0.1,0.05): +0.2916; (0.1,0.5): +0.1658; (1,0.05): +0.6112; (10,0.05): +0.9324; (100,0.05): +0.9928; (100,5): +0.9040
+  D5_l2: (0,0): +0.2995; (0.1,0.05): +0.4069; (0.1,0.5): +0.2524; (1,0.05): +0.7795; (10,0.05): +0.9711; (100,0.05): +0.9970; (100,5): +0.9592
+  D05_l05: (0,0): +0.4789; (0.1,0.05): +0.5353; (0.1,0.5): +0.3922; (1,0.05): +0.8036; (10,0.05): +0.9745; (100,0.05): +0.9976; (100,5): +0.9733
+  D05_l10: (0,0): +0.0261; (0.1,0.05): +0.0197; (0.1,0.5): +0.0043; (1,0.05): +0.0532; (10,0.05): +0.2944; (100,0.05): +0.8011; (100,5): +0.0900
+
+3) Regimes: largest power share (bulk Db, velocity slip Dv, microrotation slip Dc), fraction of the grid
+  D05_l2: bulk  64.3 %, velocity slip  32.2 %, microrotation slip   3.5 %;  max Dc/P = 0.6733 (ls1=100, ls2=1.78); min Db/P = 2.51e-03
+      ls1=0.001: Dc/P max over ls2 = 0.0497 at ls2=0.355;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.9958 -> 0.8162
+      ls1=0.1: Dc/P max over ls2 = 0.0536 at ls2=0.355;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.7381 -> 0.5958
+      ls1=1: Dc/P max over ls2 = 0.1054 at ls2=0.398;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.2633 -> 0.1726
+      ls1=100: Dc/P max over ls2 = 0.6733 at ls2=1.78;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.0687 -> 0.0024
+  D2_l2: bulk  69.8 %, velocity slip  22.7 %, microrotation slip   7.5 %;  max Dc/P = 0.8051 (ls1=100, ls2=3.16); min Db/P = 1.81e-03
+      ls1=0.001: Dc/P max over ls2 = 0.1073 at ls2=0.447;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.9931 -> 0.6462
+      ls1=0.1: Dc/P max over ls2 = 0.1170 at ls2=0.447;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.6498 -> 0.4064
+      ls1=1: Dc/P max over ls2 = 0.2378 at ls2=0.562;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.2465 -> 0.0932
+      ls1=100: Dc/P max over ls2 = 0.8051 at ls2=3.16;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.1232 -> 0.0016
+  D5_l2: bulk  68.3 %, velocity slip  20.6 %, microrotation slip  11.0 %;  max Dc/P = 0.8671 (ls1=100, ls2=5.01); min Db/P = 1.84e-03
+      ls1=0.001: Dc/P max over ls2 = 0.1405 at ls2=0.447;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.9883 -> 0.5626
+      ls1=0.1: Dc/P max over ls2 = 0.1620 at ls2=0.501;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.5332 -> 0.2775
+      ls1=1: Dc/P max over ls2 = 0.3515 at ls2=0.794;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.2200 -> 0.0500
+      ls1=100: Dc/P max over ls2 = 0.8671 at ls2=5.01;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.1475 -> 0.0011
+  D05_l05: bulk  76.6 %, velocity slip  11.5 %, microrotation slip  12.0 %;  max Dc/P = 0.8796 (ls1=100, ls2=7.08); min Db/P = 4.47e-03
+      ls1=0.001: Dc/P max over ls2 = 0.1609 at ls2=0.794;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.9967 -> 0.4758
+      ls1=0.1: Dc/P max over ls2 = 0.1966 at ls2=0.794;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.8349 -> 0.3477
+      ls1=1: Dc/P max over ls2 = 0.3823 at ls2=1.12;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.5431 -> 0.1021
+      ls1=100: Dc/P max over ls2 = 0.8796 at ls2=7.08;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.4232 -> 0.0034
+  D05_l10: bulk  52.9 %, velocity slip  47.0 %, microrotation slip   0.1 %;  max Dc/P = 0.4220 (ls1=100, ls2=0.2); min Db/P = 2.63e-03
+      ls1=0.001: Dc/P max over ls2 = 0.0100 at ls2=0.0794;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.9958 -> 0.9574
+      ls1=0.1: Dc/P max over ls2 = 0.0106 at ls2=0.0794;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.7288 -> 0.6989
+      ls1=1: Dc/P max over ls2 = 0.0220 at ls2=0.0794;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.2207 -> 0.2023
+      ls1=100: Dc/P max over ls2 = 0.4220 at ls2=0.2;  |G| decrease with ls2: 1e-3 -> 1e2 : 0.0160 -> 0.0026
+
+4) Curve lambda_s2 = Dm lambda_s1 (checked against WallConditionSolution):
+  D05_l2: ls1= 0.01, ls2= 0.005: G/G0=0.9623, Db=0.962, Dv=0.035, Dc=0.003
+  D05_l2: ls1= 0.10, ls2= 0.050: G/G0=0.7196, Db=0.721, Dv=0.256, Dc=0.023
+  D05_l2: ls1= 1.00, ls2= 0.500: G/G0=0.2081, Db=0.217, Dv=0.679, Dc=0.104
+  D05_l2: ls1=10.00, ls2= 5.000: G/G0=0.0260, Db=0.029, Dv=0.802, Dc=0.169
+  D2_l2: ls1= 0.01, ls2= 0.020: G/G0=0.9265, Db=0.927, Dv=0.055, Dc=0.019
+  D2_l2: ls1= 0.10, ls2= 0.200: G/G0=0.5610, Db=0.566, Dv=0.333, Dc=0.101
+  D2_l2: ls1= 1.00, ls2= 2.000: G/G0=0.1160, Db=0.123, Dv=0.707, Dc=0.170
+  D2_l2: ls1=10.00, ls2=20.000: G/G0=0.0131, Db=0.014, Dv=0.805, Dc=0.181
+  D5_l2: ls1= 0.01, ls2= 0.050: G/G0=0.8571, Db=0.858, Dv=0.092, Dc=0.050
+  D5_l2: ls1= 0.10, ls2= 0.500: G/G0=0.3848, Db=0.401, Dv=0.437, Dc=0.162
+  D5_l2: ls1= 1.00, ls2= 5.000: G/G0=0.0615, Db=0.071, Dv=0.747, Dc=0.182
+  D5_l2: ls1=10.00, ls2=50.000: G/G0=0.0066, Db=0.008, Dv=0.810, Dc=0.182
+  D05_l05: ls1= 0.01, ls2= 0.005: G/G0=0.9728, Db=0.973, Dv=0.022, Dc=0.005
+  D05_l05: ls1= 0.10, ls2= 0.050: G/G0=0.7914, Db=0.803, Dv=0.147, Dc=0.051
+  D05_l05: ls1= 1.00, ls2= 0.500: G/G0=0.3163, Db=0.379, Dv=0.279, Dc=0.342
+  D05_l05: ls1=10.00, ls2= 5.000: G/G0=0.0499, Db=0.072, Dv=0.270, Dc=0.658
+  D05_l10: ls1= 0.01, ls2= 0.005: G/G0=0.9616, Db=0.962, Dv=0.036, Dc=0.002
+  D05_l10: ls1= 0.10, ls2= 0.050: G/G0=0.7170, Db=0.719, Dv=0.271, Dc=0.010
+  D05_l10: ls1= 1.00, ls2= 0.500: G/G0=0.2047, Db=0.208, Dv=0.782, Dc=0.010
+  D05_l10: ls1=10.00, ls2= 5.000: G/G0=0.0252, Db=0.026, Dv=0.965, Dc=0.009
+Fig. 3 D05_l2: G0 = -4.0719; grid 101x101
+Fig. 3 D2_l2: G0 = -8.2198; grid 101x101
+Fig. 3 D5_l2: G0 = -16.4624; grid 101x101
+  audit fig3_torque_map_regimes: 174.0 x 128.0 mm | 59 text items, base size 8.0-9.0 pt | thinnest line 1.30 pt | overflowing 0 | overlapping pairs 0
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+written: figures/fig3_torque_map_regimes.pdf + .png
+  pdf check fig3_torque_map_regimes.pdf: 174.0 x 128.0 mm | 114 spans, smallest 5.95 pt, spans below 7.9 pt (sub/superscripts included): 55

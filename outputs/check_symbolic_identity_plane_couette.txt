@@ -1,0 +1,23 @@
+(0) Plane-flow field equations (paper Eqs. (2), (4), (5), inertialess):
+    x-momentum  : -mu*Derivative(w(y), y) + (kappa_v + mu)*(Derivative(u(y), (y, 2)) + Derivative(w(y), y))
+    z-angular momentum: gamma_v*Derivative(w(y), (y, 2)) - 2*kappa_v*w(y) - kappa_v*Derivative(u(y), y)
+    t_yx = -mu*w(y) + (kappa_v + mu)*(w(y) + Derivative(u(y), y))  ; m_yz = gamma_v*Derivative(w(y), y)
+    identical to the expected form: True
+
+(1) Closed-form residuals: t - [(1+D)u' + D w] = 0  ; angular = 0
+    exact algebra (E = e^k symbol, sp.cancel): four differences = [0, 0, 0, 0]  (26.8 s)
+    40 random sets (50 digits, E = e^k): max |dP/dl - right-hand side| / P^2 = 3.34e-50
+
+(2) solve_bvp (tol 1e-10), 20 random sets, four unequal slip lengths; central difference (relative step 1e-4)
+   set 1: Delta=5.642, gb=2.35e-02, l=(0.076, 0.046, 0.143, 0.096): P=2.63211581; relative differences 4.1e-10, 1.5e-10, 5.0e-09, 3.8e-09; F/P-1=-1.1e-08
+   set 2: Delta=0.689, gb=1.88e-02, l=(2.148, 0.023, 0.630, 0.063): P=0.34508947; relative differences 5.5e-09, 5.4e-11, 6.8e-09, 9.2e-10; F/P-1=5.3e-10
+   set 3: Delta=1.192, gb=4.55e-02, l=(1.216, 0.331, 2.331, 0.050): P=0.46499763; relative differences 3.2e-09, 2.4e-10, 9.2e-09, 6.0e-10; F/P-1=1.8e-09
+   set 4: Delta=0.103, gb=2.66e-03, l=(0.024, 0.246, 0.026, 0.060): P=0.82411822; relative differences 4.3e-12, 4.1e-10, 3.4e-11, 9.3e-10; F/P-1=2.4e-09
+   set 5: Delta=0.289, gb=1.86e-01, l=(1.168, 0.311, 0.056, 0.019): P=0.43946700; relative differences 2.6e-09, 1.9e-10, 1.7e-10, 5.5e-10; F/P-1=9.0e-10
+   20 sets: max relative difference (central difference vs identity) = 2.91e-08 ; solve_bvp vs closed-form P: 4.22e-15 ; F = P (quadrature, 4001 points): 1.30e-08
+
+CRITERION 1 (field equations reduce correctly to plane flow): yes
+CRITERION 2 (symbolic: < 1e-40 at 50 digits and exact algebra 0): yes
+CRITERION 3 (numerical: relative difference <= 1e-6, 20 sets): yes
+CRITERION 4 (F = P, <= 1e-6): yes
+Time: 40 s

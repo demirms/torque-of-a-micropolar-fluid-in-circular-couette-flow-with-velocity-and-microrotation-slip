@@ -1,0 +1,42 @@
+S1 Equal-value special case and no-slip limit
+  [identical (0)] M_sep(equal) - M_equal (sum of |difference| over 16 elements)
+  [identical (0)] C_1(separate, equal values) - C_1(equal-value system)
+  [identical (0)] C_2(separate, equal values) - C_2(equal-value system)
+  [identical (0)] C_3(separate, equal values) - C_3(equal-value system)
+  [identical (0)] C_4(separate, equal values) - C_4(equal-value system)
+  [identical (0)] no slip: M(0,0,0,0) = [V(1); V(kap); P(1); P(kap)]
+  (0.3 s)
+
+S2 Adjoint identity, four independent slip lengths (with the Wronskian)
+  (set up, 2.7 s)
+  [identical (0)] [M^T S adj(M) b - (2+Dm) det(M) e4]_1 = 0
+  [identical (0)] [M^T S adj(M) b - (2+Dm) det(M) e4]_2 = 0
+  [identical (0)] [M^T S adj(M) b - (2+Dm) det(M) e4]_3 = 0
+  [identical (0)] [M^T S adj(M) b - (2+Dm) det(M) e4]_4 = 0
+  => w = S C solves M^T w = (2+Dm) e4; dC/dl = -M^-1 (dM/dl) C; dG/dl = w^T (dM/dl) C:
+     dM/dls1i: row 1 = -T(1)  -> dG/dls1i = (-T(1))(-T(1)) = T(1)^2
+     dM/dls1o: row 2 = +T(kap) -> dG/dls1o = (kap T(kap))(T(kap)) = kap T(kap)^2
+     dM/dls2i: row 3 = -P'(1) -> dG/dls2i = g psi'(1)^2 ;  dM/dls2o: row 4 = +P'(kap) -> g kap psi'(kap)^2
+  direct Cramer derivative (exact rational point test, 3 points x 4 ls, differentiated ls symbolic): 12/12 points with difference = 0
+  (96.1 s)
+
+S3 Closed-form limits, separate slip lengths
+  [identical (0)] (N) Newton: 1/|G| = (kap^2-1)/(2 kap^2) + ls1i + ls1o/kap^3
+  [identical (0)] (N) Newton, equal values: same as G_ii(Dm=0) of check_symbolic_perfect_slip_limits
+  [identical (0)] (ii) C2 = 0
+  [identical (0)] (ii) C3 = 0
+  [identical (0)] (ii) 1/|G_ii| = (kap^2-1)/((2+Dm) kap^2) + ls1i + ls1o/kap^3
+  [identical (0)] (ii) Newton limiti: G_ii(Dm=0) = G_N
+  [identical (0)] (ii) psi = omega/2
+  [identical (0)] (i) G_i = -g kap / (kap ls2i + ls2o + L_q)
+  [identical (0)] (i) torque carried by the couple stress: G_i = g psi'(1)
+  [identical (0)] (i) torque carried by the couple stress: G_i = g kap psi'(kap)
+  [identical (0)] (i) equal values: same as G_i of check_symbolic_perfect_slip_limits
+  (100.9 s)
+  [identical (0)] (iii) det[eps^0] = 0
+  [identical (0)] (iii) C4 numerator [eps^0] = 0
+  [identical (0)] (iii) C4 numerator [eps^1] = 0
+  [identical (0)] (iii) G1 = -Y1 Y2/(Y1+Y2), Y1 = 1/ai + g/ri, Y2 = kap^3/ao + g kap/ro
+  [identical (0)] (iii) c0 C1 -> c = Y1/(Y1+Y2)
+
+Total 26 sympy checks; all identical: True.  Time 109.6 s

@@ -1,0 +1,9 @@
+Verification table (kappa=2, Dm=0.5, lm=2): closed form vs solve_bvp (tol 1e-10) vs Chebyshev N=32, 2001 points
+  ls1= 0.00 ls2= 0.00: bvp max|dv|=3.5e-15 max|dpsi|=6.3e-14; cheb 2.3e-12 / 1.8e-11; G=-(2+Dm)C4=-4.07194606, G_bvp(1)=-4.07194606, G_bvp(1.5)=-4.07194606
+  ls1= 0.10 ls2= 0.05: bvp max|dv|=1.9e-15 max|dpsi|=5.0e-14; cheb 1.3e-12 / 9.1e-12; G=-(2+Dm)C4=-2.93035222, G_bvp(1)=-2.93035222, G_bvp(1.5)=-2.93035222
+  ls1= 0.10 ls2= 0.50: bvp max|dv|=5.6e-15 max|dpsi|=2.3e-14; cheb 9.0e-14 / 2.7e-14; G=-(2+Dm)C4=-2.65667644, G_bvp(1)=-2.65667644, G_bvp(1.5)=-2.65667644
+  ls1= 0.50 ls2= 0.05: bvp max|dv|=3.2e-15 max|dpsi|=4.2e-14; cheb 4.7e-12 / 5.7e-12; G=-(2+Dm)C4=-1.52151313, G_bvp(1)=-1.52151313, G_bvp(1.5)=-1.52151313
+  ls1= 1.00 ls2= 1.00: bvp max|dv|=2.2e-15 max|dpsi|=2.5e-14; cheb 1.4e-13 / 5.9e-14; G=-(2+Dm)C4=-0.79252179, G_bvp(1)=-0.79252179, G_bvp(1.5)=-0.79252179
+  ls1=10.00 ls2= 0.05: bvp max|dv|=4.4e-15 max|dpsi|=3.2e-14; cheb 1.2e-12 / 3.3e-13; G=-(2+Dm)C4=-0.34706463, G_bvp(1)=-0.34706463, G_bvp(1.5)=-0.34706463
+written: data/check_numerical_collocation_vs_closed_form.csv
+largest difference of the numerical methods: bvp 6.3e-14, Chebyshev 1.8e-11

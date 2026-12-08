@@ -1,0 +1,21 @@
+(a) dL/dv' - 2 r T = 0 ;  dL/dpsi' - 2 g r psi' = 0
+(a) natural boundary conditions - Eq. (15) differences: [0, 0, 0, 0]
+
+(b) Euler-Lagrange residuals on solution (17), arbitrary C:
+    max |EL| / max|v, v', v'', psi, psi', psi''| = 4.26e-16
+
+(c)-(e) random parameter sets (four different slip lengths):
+  set 0: k=3.852 Dm=2.469 lm=2.342 lam=(6.89, 0.546, 1.54, 4.39)  G=-0.383781545603  F-(-G)=-1.15e-41  2nd var=7396.47
+  set 1: k=3.148 Dm=3.526 lm=9.525 lam=(3.39, 0.324, 0.0392, 0.0282)  G=-0.581544516444  F-(-G)=4.59e-41  2nd var=4068.55
+  set 2: k=1.855 Dm=1.257 lm=0.613 lam=(0.107, 0.0632, 0.186, 0.135)  G=-7.81987821448  F-(-G)=1.84e-40  2nd var=42.8854
+  set 3: k=3.931 Dm=1.049 lm=7.782 lam=(0.0795, 0.011, 1.96, 0.106)  G=-2.59834131499  F-(-G)=-4.59e-41  2nd var=64278.6
+  set 4: k=2.868 Dm=1.479 lm=1.404 lam=(0.018, 0.0209, 0.365, 0.12)  G=-4.90303989921  F-(-G)=-9.18e-41  2nd var=9189.91
+  set 5: k=1.636 Dm=1.962 lm=5.950 lam=(1.7, 0.113, 7.85, 0.0102)  G=-0.538131966411  F-(-G)=0.00e+00  2nd var=158.771
+  set 6: k=3.974 Dm=2.921 lm=2.189 lam=(8.12, 0.211, 0.0178, 0.655)  G=-1.84153697517  F-(-G)=-2.30e-41  2nd var=5181.2
+  set 7: k=1.598 Dm=2.225 lm=7.392 lam=(1.4, 0.259, 0.152, 0.121)  G=-0.782622826472  F-(-G)=0.00e+00  2nd var=61.0229
+(c) max |F_min + G|/|G|                      = 7.9e-41
+(d) max |dF/dlam|_solution + identity (30)| relative = 2.45e-39
+(d) max |dG/dlam (central difference) - (30)| relative = 9.67e-25
+(e) max |first variation|                    = 9.18e-35
+(e) min second variation (must be > 0)       = 42.8854
+

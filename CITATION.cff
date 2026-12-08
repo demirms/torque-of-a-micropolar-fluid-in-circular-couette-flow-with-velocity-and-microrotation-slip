@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article and this archived release."
+title: "Code and data for: Torque of a micropolar fluid in circular Couette flow with velocity and microrotation slip"
+type: software
+authors:
+  - family-names: "Demir"
+    given-names: "Mehmet Şirin"
+    affiliation: "Istanbul University-Cerrahpaşa, Faculty of Engineering, Department of Mechanical Engineering"
+    orcid: "https://orcid.org/0000-0002-3965-4760"
+license: MIT
+version: "1.0.0"
+keywords:
+  - micropolar fluid
+  - Couette flow
+  - wall slip
+  - microrotation slip
+  - viscometry
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Demir"
+      given-names: "Mehmet Şirin"
+  title: "Torque of a micropolar fluid in circular Couette flow with velocity and microrotation slip"
+  journal: "Journal of the Brazilian Society of Mechanical Sciences and Engineering"
+  year: 2026
+  notes: "Under review (revised version). DOI to be added."

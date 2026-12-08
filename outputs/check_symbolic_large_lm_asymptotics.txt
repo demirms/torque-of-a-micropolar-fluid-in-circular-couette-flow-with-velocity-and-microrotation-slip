@@ -1,0 +1,66 @@
+Large-lambda_m asymptotics (layer analysis)
+========================================================================
+T(1) (in terms of the layer amplitudes) = (-C4*Delta_m**2 - 3*C4*Delta_m - 2*C4 + Delta_m**2*beta*epsilon*rho1 + 2*Delta_m*beta*epsilon*rho1)/(Delta_m + 1)
+T(kap)                      = (-C4*Delta_m**2 - 3*C4*Delta_m - 2*C4 - Delta_m**2*alpha*epsilon*kappa*rho2 - 2*Delta_m*alpha*epsilon*kappa*rho2)/(kappa**2*(Delta_m + 1))
+rho1 = K1(q)/K0(q)       ~ epsilon**3/8 - epsilon**2/8 + epsilon/2 + 1
+rho2 = I1(qk)/I0(qk)     ~ -epsilon**3/(8*kappa**3) - epsilon**2/(8*kappa**2) - epsilon/(2*kappa) + 1
+
+Condition W: 1/|G| = A0 + eps F1 + eps^2 F2 + O(eps^3)
+  A0 = (Delta_m*kappa**3*lambda_s1i + Delta_m*lambda_s1o + 2*kappa**3*lambda_s1i + kappa**3 - kappa + 2*lambda_s1o)/(kappa**3*(Delta_m + 2))
+  A0 - [(k^2-1)/((2+D)k^2) + l1i + l1o/k^3] = 0
+  F1 = -Delta_m*(Delta_m**2*kappa**5*lambda_s1i**2*sigma_o + Delta_m**2*kappa**5*lambda_s1i**2 + Delta_m**2*lambda_s1o**2*sigma_i + Delta_m**2*lambda_s1o**2 + 4*Delta_m*kappa**5*lambda_s1i**2*sigma_o + 4*Delta_m*kappa**5*lambda_s1i**2 + 2*Delta_m*kappa**5*lambda_s1i*sigma_o + 2*Delta_m*kappa**5*lambda_s1i - 2*Delta_m*kappa*lambda_s1o*sigma_i - 2*Delta_m*kappa*lambda_s1o + 4*Delta_m*lambda_s1o**2*sigma_i + 4*Delta_m*lambda_s1o**2 + 4*kappa**5*lambda_s1i**2*sigma_o + 4*kappa**5*lambda_s1i**2 + 4*kappa**5*lambda_s1i*sigma_o + 4*kappa**5*lambda_s1i + kappa**5*sigma_o + kappa**5 + kappa**2*sigma_i + kappa**2 - 4*kappa*lambda_s1o*sigma_i - 4*kappa*lambda_s1o + 4*lambda_s1o**2*sigma_i + 4*lambda_s1o**2)/(kappa**5*(Delta_m + 1)*(Delta_m + 2)*(sigma_i + 1)*(sigma_o + 1))
+  F2 = Delta_m*(2*Delta_m**4*kappa**7*lambda_s1i**3*sigma_o**2 + 4*Delta_m**4*kappa**7*lambda_s1i**3*sigma_o + 2*Delta_m**4*kappa**7*lambda_s1i**3 + 2*Delta_m**4*lambda_s1o**3*sigma_i**2 + 4*Delta_m**4*lambda_s1o**3*sigma_i + 2*Delta_m**4*lambda_s1o**3 + 12*Delta_m**3*kappa**7*lambda_s1i**3*sigma_o**2 + 24*Delta_m**3*kappa**7*lambda_s1i**3*sigma_o + 12*Delta_m**3*kappa**7*lambda_s1i**3 + 5*Delta_m**3*kappa**7*lambda_s1i**2*sigma_o**2 + 10*Delta_m**3*kappa**7*lambda_s1i**2*sigma_o + 5*Delta_m**3*kappa**7*lambda_s1i**2 - 5*Delta_m**3*kappa*lambda_s1o**2*sigma_i**2 - 10*Delta_m**3*kappa*lambda_s1o**2*sigma_i - 5*Delta_m**3*kappa*lambda_s1o**2 + 12*Delta_m**3*lambda_s1o**3*sigma_i**2 + 24*Delta_m**3*lambda_s1o**3*sigma_i + 12*Delta_m**3*lambda_s1o**3 + 24*Delta_m**2*kappa**7*lambda_s1i**3*sigma_o**2 + 48*Delta_m**2*kappa**7*lambda_s1i**3*sigma_o + 24*Delta_m**2*kappa**7*lambda_s1i**3 + 19*Delta_m**2*kappa**7*lambda_s1i**2*sigma_o**2 + 38*Delta_m**2*kappa**7*lambda_s1i**2*sigma_o + 19*Delta_m**2*kappa**7*lambda_s1i**2 + 4*Delta_m**2*kappa**7*lambda_s1i*sigma_o**2 + 8*Delta_m**2*kappa**7*lambda_s1i*sigma_o + 4*Delta_m**2*kappa**7*lambda_s1i + 4*Delta_m**2*kappa**2*lambda_s1o*sigma_i**2 + 8*Delta_m**2*kappa**2*lambda_s1o*sigma_i + 4*Delta_m**2*kappa**2*lambda_s1o - 19*Delta_m**2*kappa*lambda_s1o**2*sigma_i**2 - 38*Delta_m**2*kappa*lambda_s1o**2*sigma_i - 19*Delta_m**2*kappa*lambda_s1o**2 + 24*Delta_m**2*lambda_s1o**3*sigma_i**2 + 48*Delta_m**2*lambda_s1o**3*sigma_i + 24*Delta_m**2*lambda_s1o**3 + 16*Delta_m*kappa**7*lambda_s1i**3*sigma_o**2 + 32*Delta_m*kappa**7*lambda_s1i**3*sigma_o + 16*Delta_m*kappa**7*lambda_s1i**3 + 16*Delta_m*kappa**7*lambda_s1i**2*sigma_o**2 + 32*Delta_m*kappa**7*lambda_s1i**2*sigma_o + 16*Delta_m*kappa**7*lambda_s1i**2 + 6*Delta_m*kappa**7*lambda_s1i*sigma_o**2 + 12*Delta_m*kappa**7*lambda_s1i*sigma_o + 6*Delta_m*kappa**7*lambda_s1i + Delta_m*kappa**7*sigma_o**2 + 2*Delta_m*kappa**7*sigma_o + Delta_m*kappa**7 - Delta_m*kappa**3*sigma_i**2 - 2*Delta_m*kappa**3*sigma_i - Delta_m*kappa**3 + 6*Delta_m*kappa**2*lambda_s1o*sigma_i**2 + 12*Delta_m*kappa**2*lambda_s1o*sigma_i + 6*Delta_m*kappa**2*lambda_s1o - 16*Delta_m*kappa*lambda_s1o**2*sigma_i**2 - 32*Delta_m*kappa*lambda_s1o**2*sigma_i - 16*Delta_m*kappa*lambda_s1o**2 + 16*Delta_m*lambda_s1o**3*sigma_i**2 + 32*Delta_m*lambda_s1o**3*sigma_i + 16*Delta_m*lambda_s1o**3 - 4*kappa**7*lambda_s1i**2*sigma_o**2 - 8*kappa**7*lambda_s1i**2*sigma_o - 4*kappa**7*lambda_s1i**2 - 4*kappa**7*lambda_s1i*sigma_o**2 - 8*kappa**7*lambda_s1i*sigma_o - 4*kappa**7*lambda_s1i - kappa**7*sigma_o**2 - 2*kappa**7*sigma_o - kappa**7 + kappa**3*sigma_i**2 + 2*kappa**3*sigma_i + kappa**3 - 4*kappa**2*lambda_s1o*sigma_i**2 - 8*kappa**2*lambda_s1o*sigma_i - 4*kappa**2*lambda_s1o + 4*kappa*lambda_s1o**2*sigma_i**2 + 8*kappa*lambda_s1o**2*sigma_i + 4*kappa*lambda_s1o**2)/(2*kappa**7*(Delta_m + 1)**2*(Delta_m + 2)*(sigma_i + 1)**2*(sigma_o + 1)**2)
+
+Condition Z: 1/|G| = A0 + eps F1 + eps^2 F2 + O(eps^3)
+  A0 = (Delta_m*kappa**3*lambda_s1i + Delta_m*lambda_s1o + 2*kappa**3*lambda_s1i + kappa**3 - kappa + 2*lambda_s1o)/(kappa**3*(Delta_m + 2))
+  A0 - [(k^2-1)/((2+D)k^2) + l1i + l1o/k^3] = 0
+  F1 = Delta_m*(Delta_m*lambda_s1o - kappa + 2*lambda_s1o)*(Delta_m*kappa**2*lambda_s1i*sigma_o + Delta_m*kappa**2*lambda_s1i - Delta_m*lambda_s1o*sigma_i - Delta_m*lambda_s1o + 2*kappa**2*lambda_s1i*sigma_o + 2*kappa**2*lambda_s1i + kappa**2*sigma_o + kappa**2 + kappa*sigma_i + kappa - 2*lambda_s1o*sigma_i - 2*lambda_s1o)/(kappa**5*(Delta_m + 1)*(Delta_m + 2)*(sigma_i + 1)*(sigma_o + 1))
+  F2 = -Delta_m*(Delta_m*lambda_s1o - kappa + 2*lambda_s1o)*(2*Delta_m**3*kappa**2*lambda_s1i*lambda_s1o*sigma_i*sigma_o + 2*Delta_m**3*kappa**2*lambda_s1i*lambda_s1o*sigma_i + 2*Delta_m**3*kappa**2*lambda_s1i*lambda_s1o*sigma_o + 2*Delta_m**3*kappa**2*lambda_s1i*lambda_s1o - 2*Delta_m**3*lambda_s1o**2*sigma_i**2 - 4*Delta_m**3*lambda_s1o**2*sigma_i - 2*Delta_m**3*lambda_s1o**2 - Delta_m**2*kappa**4*lambda_s1i*sigma_o**2 - 2*Delta_m**2*kappa**4*lambda_s1i*sigma_o - Delta_m**2*kappa**4*lambda_s1i - 2*Delta_m**2*kappa**3*lambda_s1i*sigma_i*sigma_o - 2*Delta_m**2*kappa**3*lambda_s1i*sigma_i - 2*Delta_m**2*kappa**3*lambda_s1i*sigma_o - 2*Delta_m**2*kappa**3*lambda_s1i + 8*Delta_m**2*kappa**2*lambda_s1i*lambda_s1o*sigma_i*sigma_o + 8*Delta_m**2*kappa**2*lambda_s1i*lambda_s1o*sigma_i + 8*Delta_m**2*kappa**2*lambda_s1i*lambda_s1o*sigma_o + 8*Delta_m**2*kappa**2*lambda_s1i*lambda_s1o + 2*Delta_m**2*kappa**2*lambda_s1o*sigma_i*sigma_o + 2*Delta_m**2*kappa**2*lambda_s1o*sigma_i + 2*Delta_m**2*kappa**2*lambda_s1o*sigma_o + 2*Delta_m**2*kappa**2*lambda_s1o + 3*Delta_m**2*kappa*lambda_s1o*sigma_i**2 + 6*Delta_m**2*kappa*lambda_s1o*sigma_i + 3*Delta_m**2*kappa*lambda_s1o - 8*Delta_m**2*lambda_s1o**2*sigma_i**2 - 16*Delta_m**2*lambda_s1o**2*sigma_i - 8*Delta_m**2*lambda_s1o**2 - 3*Delta_m*kappa**4*lambda_s1i*sigma_o**2 - 6*Delta_m*kappa**4*lambda_s1i*sigma_o - 3*Delta_m*kappa**4*lambda_s1i - Delta_m*kappa**4*sigma_o**2 - 2*Delta_m*kappa**4*sigma_o - Delta_m*kappa**4 - 4*Delta_m*kappa**3*lambda_s1i*sigma_i*sigma_o - 4*Delta_m*kappa**3*lambda_s1i*sigma_i - 4*Delta_m*kappa**3*lambda_s1i*sigma_o - 4*Delta_m*kappa**3*lambda_s1i - 2*Delta_m*kappa**3*sigma_i*sigma_o - 2*Delta_m*kappa**3*sigma_i - 2*Delta_m*kappa**3*sigma_o - 2*Delta_m*kappa**3 + 8*Delta_m*kappa**2*lambda_s1i*lambda_s1o*sigma_i*sigma_o + 8*Delta_m*kappa**2*lambda_s1i*lambda_s1o*sigma_i + 8*Delta_m*kappa**2*lambda_s1i*lambda_s1o*sigma_o + 8*Delta_m*kappa**2*lambda_s1i*lambda_s1o + 4*Delta_m*kappa**2*lambda_s1o*sigma_i*sigma_o + 4*Delta_m*kappa**2*lambda_s1o*sigma_i + 4*Delta_m*kappa**2*lambda_s1o*sigma_o + 4*Delta_m*kappa**2*lambda_s1o - Delta_m*kappa**2*sigma_i**2 - 2*Delta_m*kappa**2*sigma_i - Delta_m*kappa**2 + 5*Delta_m*kappa*lambda_s1o*sigma_i**2 + 10*Delta_m*kappa*lambda_s1o*sigma_i + 5*Delta_m*kappa*lambda_s1o - 8*Delta_m*lambda_s1o**2*sigma_i**2 - 16*Delta_m*lambda_s1o**2*sigma_i - 8*Delta_m*lambda_s1o**2 - 2*kappa**4*lambda_s1i*sigma_o**2 - 4*kappa**4*lambda_s1i*sigma_o - 2*kappa**4*lambda_s1i - kappa**4*sigma_o**2 - 2*kappa**4*sigma_o - kappa**4 + kappa**2*sigma_i**2 + 2*kappa**2*sigma_i + kappa**2 - 2*kappa*lambda_s1o*sigma_i**2 - 4*kappa*lambda_s1o*sigma_i - 2*kappa*lambda_s1o)/(2*kappa**7*(Delta_m + 1)**2*(Delta_m + 2)*(sigma_i + 1)**2*(sigma_o + 1)**2)
+
+Structure of F1:
+  F1_W(sigma_i, sigma_o) = -Delta_m*(Delta_m**2*kappa**5*lambda_s1i**2*sigma_o + Delta_m**2*kappa**5*lambda_s1i**2 + Delta_m**2*lambda_s1o**2*sigma_i + Delta_m**2*lambda_s1o**2 + 4*Delta_m*kappa**5*lambda_s1i**2*sigma_o + 4*Delta_m*kappa**5*lambda_s1i**2 + 2*Delta_m*kappa**5*lambda_s1i*sigma_o + 2*Delta_m*kappa**5*lambda_s1i - 2*Delta_m*kappa*lambda_s1o*sigma_i - 2*Delta_m*kappa*lambda_s1o + 4*Delta_m*lambda_s1o**2*sigma_i + 4*Delta_m*lambda_s1o**2 + 4*kappa**5*lambda_s1i**2*sigma_o + 4*kappa**5*lambda_s1i**2 + 4*kappa**5*lambda_s1i*sigma_o + 4*kappa**5*lambda_s1i + kappa**5*sigma_o + kappa**5 + kappa**2*sigma_i + kappa**2 - 4*kappa*lambda_s1o*sigma_i - 4*kappa*lambda_s1o + 4*lambda_s1o**2*sigma_i + 4*lambda_s1o**2)/(kappa**5*(Delta_m + 1)*(Delta_m + 2)*(sigma_i + 1)*(sigma_o + 1))
+  F1_Z(sigma_i, sigma_o) = Delta_m*(Delta_m*lambda_s1o - kappa + 2*lambda_s1o)*(Delta_m*kappa**2*lambda_s1i*sigma_o + Delta_m*kappa**2*lambda_s1i - Delta_m*lambda_s1o*sigma_i - Delta_m*lambda_s1o + 2*kappa**2*lambda_s1i*sigma_o + 2*kappa**2*lambda_s1i + kappa**2*sigma_o + kappa**2 + kappa*sigma_i + kappa - 2*lambda_s1o*sigma_i - 2*lambda_s1o)/(kappa**5*(Delta_m + 1)*(Delta_m + 2)*(sigma_i + 1)*(sigma_o + 1))
+  F1_W - F1_Z            = -Delta_m*(Delta_m*lambda_s1i + 2*lambda_s1i + 1)*(Delta_m*kappa**3*lambda_s1i + Delta_m*lambda_s1o + 2*kappa**3*lambda_s1i + kappa**3 - kappa + 2*lambda_s1o)/(kappa**3*(Delta_m + 1)*(Delta_m + 2)*(sigma_i + 1))
+  F1_W(sigma=0, l1=0)    = -Delta_m*(kappa + 1)*(kappa**2 - kappa + 1)/(kappa**3*(Delta_m + 1)*(Delta_m + 2))
+  F1_Z(sigma=0, l1=0)    = -Delta_m*(kappa + 1)/(kappa**3*(Delta_m + 1)*(Delta_m + 2))
+  lim sigma->oo F1_W     = 0
+  lim sigma->oo F1_Z     = 0
+
+Compact-form checks (residual = 0 expected):
+  F1_W - [-c (X_i^2/(1+s_i) + X_o^2/(k^5 (1+s_o)))]          = 0
+  F1_Z - [-c X_o/k^5 (k^2 X_i/(1+s_i) + X_o/(1+s_o))]        = 0
+  (F1_Z - F1_W) - c h X_i A0/(1+s_i)                         = 0
+  A0 - [kap^3 X_i - X_o]/(h kap^3)                           = 0
+  -F1_W/A0 (no slip, sigma=0)                               = Delta_m*(kappa**2 - kappa + 1)/(kappa*(Delta_m + 1)*(kappa - 1))
+  -F1_Z/A0 (no slip, sigma=0)                               = Delta_m/(kappa*(Delta_m + 1)*(kappa - 1))
+
+S1/2 (chi=0, n=1/2): exact 1/|G| = (k^2-1)/((2+D)k^2) + l1i + l1o/k^3 = A0 -> the W-S1/2 and Z-S1/2 differences are O(eps)
+
+Plateau (Eq. (22)): L_q = -g k/G - k ls2i - ls2o, from the layer solution:
+  L_q ~ kappa + 1 * eps  + (1 - kappa**2)/(2*kappa) * eps^2
+
+Numerical check: asymptotic (A0 + eps F1 [+ eps^2 F2]) vs exact (FourSlipSolution / WallConditionSolution)
+  cond.   kap   Dm     lm   l1i   l1o   l2i   l2o |    1/|G| exact         2-term  relative   3-term rel.
+  W      2.00  0.5     30  0.00  0.00  0.00  0.00 |   0.2961139351   0.2961270167  4.42e-05      2.73e-06
+  W      2.00  0.5    100  0.10  0.10  0.05  0.05 |   0.4122702595   0.4122702762  4.04e-08      1.59e-09
+  W      2.00  0.5   1000  0.00  0.00  0.00  0.00 |   0.2998837980   0.2998838105  4.16e-08      7.40e-11
+  W      1.10  2.0    300  0.01  0.00  0.50  0.05 |   0.0533657114   0.0533657119  8.59e-09      5.31e-11
+  W      1.25  0.1    100  0.00  0.10  0.00  0.50 |   0.2223127525   0.2223136767  4.16e-06      1.53e-08
+  Z      2.00  0.5     30  0.00  0.00  0.00  0.00 |   0.2986951725   0.2987090056  4.63e-05      1.87e-07
+  Z      2.00  0.5    100  0.10  0.10  0.05  0.05 |   0.4124488362   0.4124488601  5.79e-08      2.69e-10
+  Z      2.00  0.5   1000  0.00  0.00  0.00  0.00 |   0.2999612577   0.2999612702  4.17e-08      5.11e-12
+  Z      1.10  2.0    300  0.01  0.00  0.50  0.05 |   0.0533663245   0.0533663252  1.34e-08      5.27e-11
+  Z      1.25  0.1    100  0.00  0.10  0.00  0.50 |   0.2224595519   0.2224601555  2.71e-06      4.86e-09
+  L_q asymptotic vs exact (exact: scaled Bessel functions, rows T(1) = T(kap) = 0, ls2 = 0 => L_q = -g kap/G):
+    kap=2, Dm=0.5, lm=30: L_q exact 7.6973889295e-02 (Lq_np, unscaled: 7.6973889295e-02), asymptotic 7.6959666924e-02, relative 1.85e-04
+    kap=2, Dm=0.5, lm=300: L_q exact 7.7409811850e-03 (Lq_np, unscaled: nan), asymptotic 7.7409666924e-03, relative 1.87e-06
+    kap=1.1, Dm=0.5, lm=300: L_q exact 5.4215527505e-03 (Lq_np, unscaled: nan), asymptotic 5.4215403211e-03, relative 2.29e-06
+    kap=2, Dm=2, lm=100: L_q exact 2.5925056239e-02 (Lq_np, unscaled: 2.5925056239e-02), asymptotic 2.5924512114e-02, relative 2.10e-05
+    kap=2, Dm=0.5, lm=2: L_q exact 9.4069319188e-01 (Lq_np, unscaled: 9.4069319188e-01), asymptotic 1.0493950039e+00, relative 1.16e-01
+    note: Lq_np uses unscaled iv/kv and overflows (nan) for q kap > ~700; the exact column uses the scaled rows.
+
+LaTeX (compact forms; h = 1 + Delta_m/2):
+  1/|\bar G| = \frac{\kappa^2-1}{(2+\Delta_m)\kappa^2}+\lambda_{s1,i}+\frac{\lambda_{s1,o}}{\kappa^3}+\frac{F}{q}+O(q^{-2})
+  F_W = -\frac{4\Delta_m}{(2+\Delta_m)(1+\Delta_m)}\left[\frac{X_i^2}{1+q\lambda_{s2,i}}+\frac{X_o^2}{\kappa^5(1+q\lambda_{s2,o})}\right],\quad X_i=\tfrac12+h\lambda_{s1,i},\ X_o=\tfrac{\kappa}{2}-h\lambda_{s1,o}
+  F_Z = -\frac{4\Delta_m}{(2+\Delta_m)(1+\Delta_m)}\,\frac{X_o}{\kappa^5}\left[\frac{\kappa^2X_i}{1+q\lambda_{s2,i}}+\frac{X_o}{1+q\lambda_{s2,o}}\right]
+  L_q = \frac{1+\kappa}{q}+\frac{1-\kappa^2}{2\kappa q^2}+O(q^{-3})

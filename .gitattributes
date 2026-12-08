@@ -1,0 +1,3 @@
+# Keep script bytes unchanged so that SHA256SUMS.txt verifies after checkout
+*.py -text
+SHA256SUMS.txt -text

@@ -1,0 +1,164 @@
+====================================================================================================
+(a) Wall dissipation, Eq. (28), and the general wall condition psi_w = chi Omega_w + n omega
+====================================================================================================
+  [a] D_w = b1 dv^2 + b2 (psi-psi_w)^2 + m (psi_w - Omega_w)                         identical (0)
+  [a] chi = 1-2n:  m (psi_w - Omega_w) = n m (omega - 2 Omega_w)                     identical (0)
+  [a] general (chi,n): m (psi_w - Omega_w) = m[(chi-1) Omega_w + n omega]            identical (0)
+  [a] n = 0, chi = 1 (wall rotation): D_w = b1 dv^2 + b2 (psi - Omega_w)^2           identical (0)
+  [a] chi=1-2n: D_w = b1 dv^2 + m^2/b2 + n m (omega - 2 Omega_w)                     identical (0)
+  [a] d2/dm2 [m^2/b2 + n m X] = 2/b2 > 0                                             identical (0)
+   min_m [m^2/b2 + n m X] = -X**2*beta_2*n**2/4  at m = -X*beta_2*n/2   (< 0 for every X != 0, n != 0 -> sign indefinite)
+  [a] min_m [m^2/b2 + n m X] = -b2 n^2 X^2/4                                         identical (0)
+  [a] dimensionless inner: g dpsi1 (chi + n om1 - 1) = g n dpsi1 (om1 - 2)  [chi=1-2n] identical (0)
+  [a] dimensionless outer: -g dpsik (chi mu + n omk - mu) = -g n dpsik (omk - 2 mu)  identical (0)
+   Numerical example (WallConditionSolution, equal wall slip lengths; grid kap x Dm x lm x ls1 x ls2 = 3x4x3x5x5):
+   (chi=1/2, n=1/4), mu=0, 900 sets: smallest D_out/P_motor = -6.592995e-01 (kap=1.25, Dm=10.0, lm=0.5, ls1=0.0, ls2=0.0; D_out=-1.078477e+02, P=1.635792e+02)  -> negative: True
+
+====================================================================================================
+(b) n = 1/2, chi = 0: exact solution, m_rz = 0, torque, uniqueness
+====================================================================================================
+  [b] Eq. (13a) residual, psi = om/2, v = a1 r + a2/r                                identical (0)
+  [b] Eq. (13b) residual                                                             identical (0)
+  [b] psi' = 0  (m_rz = g psi' = 0)                                                  identical (0)
+  [b] inner wall residual of the microrotation condition, every ls2_i                identical (0)
+  [b] outer wall residual of the microrotation condition, every ls2_o and every mu   identical (0)
+  [b] T = (1 + Dm/2)(v' - v/r)   [viscosity mu_v + kappa_v/2]                        identical (0)
+  [b] G = -(2 + Dm) a2 (every r)                                                     identical (0)
+  [b] G = -(1-mu)/[(kap^2-1)/((2+Dm)kap^2) + ls1i + ls1o/kap^3]  (Eq. (24) for mu = 0) identical (0)
+   a1 = (Delta_m*kappa**3*lambda_s1i*mu + Delta_m*lambda_s1o + 2*kappa**3*lambda_s1i*mu + kappa**3*mu - kappa + 2*lambda_s1o)/(Delta_m*kappa**3*lambda_s1i + Delta_m*lambda_s1o + 2*kappa**3*lambda_s1i + kappa**3 - kappa + 2*lambda_s1o)
+   a2 = -kappa**3*(mu - 1)/(Delta_m*kappa**3*lambda_s1i + Delta_m*lambda_s1o + 2*kappa**3*lambda_s1i + kappa**3 - kappa + 2*lambda_s1o)
+  [b] (1 - a/2) * Eq.(13b) = phi'' + phi'/r - q^2 phi                                identical (0)
+  [b] phi' = (1 - a/2) psi'                                                          identical (0)
+  [b] q^2 = lm^2 (2 - a) = lm^2 (2+Dm)/(1+Dm)                                        identical (0)
+  [b] d/dr(r phi phi') = r(phi'^2 + q^2 phi^2) + r phi (phi'' + phi'/r - q^2 phi)    identical (0)
+  [b] [r phi phi']_1^kap = -(kap lt_o phi'(kap)^2 + lt_i phi'(1)^2) <= 0             identical (0)
+   => int (phi'^2 + q^2 phi^2) r dr = boundary term <= 0  =>  phi = 0  =>  psi = om/2 everywhere;
+      om = C1 + a psi  =>  psi (1 - a/2) = C1/2  =>  psi constant, psi' = 0, m_rz = 0 (every velocity condition, every mu).
+   Numerical confirmation (20 random sets; solver: WallConditionSolution row structure, four separate slip lengths):
+     #    kap       Dm      lm      ls1i      ls1o      ls2i      ls2o    mu  max|dpsi| |G-Gform|/|G|      cond
+     1  1.504   0.0203   1.211 0.000e+00 3.905e+01 2.364e+00 5.711e-01   0.0   8.20e-19      2.93e-15  7.43e+01
+     2  2.811   9.3150   1.428 6.905e-01 3.044e+00 2.521e+01 3.545e+00   0.5   0.00e+00      4.02e-15  5.03e+01
+     3  2.633   1.1746   4.868 1.645e-02 2.305e-02 4.309e+01 8.700e-03   0.9   0.00e+00      1.59e-16  1.75e+03
+     4  3.627   0.0263   1.026 1.869e+01 7.723e+00 4.159e-03 6.083e+01  -1.0   5.76e-21      1.07e-15  4.02e+01
+     5  2.697   1.6918   8.972 1.845e-02 3.455e-03 4.600e-02 3.934e+00   0.0   0.00e+00      0.00e+00  6.83e+00
+     6  1.348   6.9048   1.923 4.728e-03 0.000e+00 5.428e-01 1.430e-03   0.5   0.00e+00      0.00e+00  1.42e+01
+     7  3.804   0.6400   3.479 1.662e+00 1.605e-02 1.840e-02 2.560e-01   0.9   2.94e-19      1.12e-15  2.93e+01
+     8  2.759   9.9077   7.984 4.204e+00 1.833e-02 1.940e+01 1.123e+01  -1.0   0.00e+00      3.68e-15  2.92e+01
+     9  1.194   0.0144   0.723 2.913e-02 1.530e-01 4.646e+00 9.515e-03   0.0   3.61e-17      1.19e-16  3.92e+01
+    10  3.015   3.1928   5.549 3.526e-02 6.162e+01 3.243e-02 2.547e-02   0.5   4.22e-22      4.09e-16  4.88e+02
+    11  1.376   0.2026   0.567 5.289e-02 7.736e+01 0.000e+00 3.926e-03   0.9   3.26e-18      4.15e-14  7.05e+02
+    12  1.695   0.0971   3.139 1.372e+00 1.026e-01 2.638e+00 9.507e-03  -1.0   6.28e-17      1.89e-16  5.37e+01
+    13  2.323   0.0236   4.807 5.380e+01 2.540e-02 5.181e+00 1.741e-01   0.0   0.00e+00      0.00e+00  5.09e+02
+    14  3.823   0.9943   6.820 2.266e+00 4.897e-03 1.384e+01 6.918e+01   0.5   0.00e+00      4.29e-16  2.10e+01
+    15  2.131   1.9130   1.348 3.154e-02 1.171e+01 3.975e+00 1.145e-02   0.9   5.33e-18      3.26e-14  6.56e+01
+    16  1.198   3.5505  27.957 8.173e-02 3.953e-02 1.057e-02 0.000e+00  -1.0   0.00e+00      0.00e+00  5.00e+01
+    17  1.541   0.0563   2.977 3.218e-01 1.124e-02 6.835e-01 6.999e-02   0.0   0.00e+00      0.00e+00  1.24e+01
+    18  1.452   0.0362   3.216 4.943e-01 2.761e-02 4.410e-01 5.795e+01   0.5   0.00e+00      1.69e-16  8.25e+01
+    19  1.826   0.0680  29.544 1.598e+00 1.110e-01 5.440e-01 1.402e+01   0.9   0.00e+00      2.71e-16  3.04e+01
+    20  2.656   3.9247   1.588 3.230e+00 7.977e+01 2.025e+00 3.294e-03  -1.0   2.53e-17      1.06e-15  1.78e+03
+  [b] n=1/2: max |psi'| (20 sets, 201 points)                                        6.282e-17 (threshold 1e-12) PASSED
+  [b] n=1/2: max |psi - om/2|                                                        2.220e-16 (threshold 1e-12) PASSED
+  [b] n=1/2: max |G - G_formula|/|G|                                                 4.147e-14 (threshold 1e-12) PASSED
+
+====================================================================================================
+(c) Rigid co-rotation (v = Omega r, psi = Omega) and torque
+====================================================================================================
+  [c] C = e1/c0: v = r                                                               identical (0)
+  [c] C = e1/c0: psi = 1                                                             identical (0)
+  [c] C = e1/c0: T = 0                                                               identical (0)
+  [c] C = e1/c0: psi' = 0                                                            identical (0)
+  [c] row 1 (r=1): M1.C - 1 = 0                                                      identical (0)
+  [c] row 2 (r=kap): M2.C - kap = 0                                                  identical (0)
+  [c] row 3 (r=1): M3.C - chi = 1 - 2n - chi                                         identical (0)
+  [c] row 4 (r=kap): M4.C - chi = 1 - 2n - chi                                       identical (0)
+  [c] rigid solution has C4 = 0 => G = -(2+Dm) C4 = 0                                identical (0)
+   => for chi = 1-2n rigid rotation solves the problem for every slip length; uniqueness (g, b) => G = 0.
+   Numerical (WallConditionSolution, om2 = 1, kap=2, Dm=0.5, lm=2, ls1=0.1, ls2=0.05):
+   (Z: zero wall microrotation; S1/4, S1/2: spin conditions; F1/4: chi=1-2n with n=1/4; W: wall rotation)
+     Z  (0,0)         G_co-rotation = +4.740137e-01
+     S1/4 (0,1/4)     G_co-rotation = +2.462691e-01
+     S1/2 (0,1/2)     G_co-rotation = -0.000000e+00
+  [c] co-rotation torque |G|, S1/2 (0,1/2)                                           0.000e+00 (threshold 1e-12) PASSED
+     F1/4 (1/2,1/4)   G_co-rotation = -0.000000e+00
+  [c] co-rotation torque |G|, F1/4 (1/2,1/4)                                         0.000e+00 (threshold 1e-12) PASSED
+     W  (1,0)         G_co-rotation = -0.000000e+00
+  [c] co-rotation torque |G|, W  (1,0)                                               0.000e+00 (threshold 1e-12) PASSED
+
+====================================================================================================
+(d) Admissibility: full 3D dissipation function (Eqs. (1)-(2), compressible form of Eringen)
+====================================================================================================
+  [d] v.(div t) + w.(div m + eps:t) = div(flux) - [t:a + m_kl b_lk]                  identical (0)
+  [d] D = (1/2) x^T H x (pure quadratic form)                                        identical (0)
+  [d] Q orthonormal: Q^T Q = I                                                       identical (0)
+   Blocks of H in the orthonormal basis (a: sym-dev 5, skew 3, trace 1; W = grad w likewise):
+     a.sym01   : H = 2*(kappa_v + 2*mu_v)
+     a.sym02   : H = 2*(kappa_v + 2*mu_v)
+     a.sym12   : H = 2*(kappa_v + 2*mu_v)
+     a.dev1    : H = 2*(kappa_v + 2*mu_v)
+     a.dev2    : H = 2*(kappa_v + 2*mu_v)
+     a.skw01   : H = 2*kappa_v
+     a.skw02   : H = 2*kappa_v
+     a.skw12   : H = 2*kappa_v
+     a.trace   : H = 2*(kappa_v + 3*lambda_v + 2*mu_v)
+     W.sym01   : H = 2*(beta_v + gamma_v)
+     W.sym02   : H = 2*(beta_v + gamma_v)
+     W.sym12   : H = 2*(beta_v + gamma_v)
+     W.dev1    : H = 2*(beta_v + gamma_v)
+     W.dev2    : H = 2*(beta_v + gamma_v)
+     W.skw01   : H = -2*(beta_v - gamma_v)
+     W.skw02   : H = -2*(beta_v - gamma_v)
+     W.skw12   : H = -2*(beta_v - gamma_v)
+     W.trace   : H = 2*(3*alpha_v + beta_v + gamma_v)
+   Necessary and sufficient for positive semi-definiteness (every block, all leading minors >= 0):
+     -beta_v + gamma_v >= 0
+     3*alpha_v + beta_v + gamma_v >= 0
+     beta_v + gamma_v >= 0
+     kappa_v >= 0
+     kappa_v + 2*mu_v >= 0
+     kappa_v + 3*lambda_v + 2*mu_v >= 0
+     expected 2mu+kappa (sym-dev a)                         in the list: True
+     expected kappa (skew a)                                in the list: True
+     expected 3lambda+2mu+kappa (trace a; compressible)     in the list: True
+     expected beta+gamma (sym-dev W)                        in the list: True
+     expected gamma-beta (skew W)                           in the list: True
+     expected 3alpha+beta+gamma (trace W)                   in the list: True
+  [d] in the flow D = (mu+kappa/2) gdot^2 + 2 kappa (om/2 - psi)^2 + gamma psi'^2  (Sect. 2, Eq. (27)) identical (0)
+   => Active conditions in this flow: 2mu_v+kappa_v >= 0, kappa_v >= 0, gamma_v >= 0 (only W_zr: (beta+gamma)/2+(gamma-beta)/2 = gamma).
+      Inactive: lambda_v (tr a = 0), alpha_v (tr b = div w = 0), beta_v (alone).
+   Units (base: N, m, s):
+     alpha_v, beta_v, gamma_v: N*s   (N s)
+  [d] lambda_m^2 = kappa_v R^2/gamma_v dimensionless                                 identical (0)
+  [d] lambda_s2 = gamma_v/(beta_2 R) dimensionless, beta_2 = N s m^-1                identical (0)
+  [d] lambda_s1 = mu_v/(beta_1 R) dimensionless, beta_1 = Pa s m^-1                  identical (0)
+  [d] g = gamma_v/(mu_v R^2) dimensionless                                           identical (0)
+
+====================================================================================================
+(e) Uniqueness (wall-rotation condition, chi = 1, n = 0) and null space
+====================================================================================================
+  [e] homogeneous: P_motor - int(Phi r) - D_in - D_out = 0 (identity, G1 = Gk)       identical (0)
+  [e] wall rotation, b = 0: D_in = ls1i T1^2 + g ls2i dpsi1^2                        identical (0)
+  [e] wall rotation, b = 0: D_out = kap (ls1o Tk^2 + g ls2o dpsik^2)                 identical (0)
+   => 0 = int Phi r dr + (sum of squares), Phi >= 0 (Eq. (27))  =>  Phi = 0  =>  gdot = 0, psi = om/2, psi' = 0
+     gdot = 0 => Eq(Vg(rbar), C1*rbar)
+  [e] gdot = 0 => v = c r                                                            identical (0)
+  [e] psi = om/2 = c                                                                 identical (0)
+  [e] T = 0 in rigid rotation                                                        identical (0)
+     Velocity row at r=1: v(1) - ls1i T(1) = c = 0 (b = 0)  => c = 0 if ls1i is finite; likewise for finite ls1o, ls2i or ls2o.
+   => If at least one slip length is finite the only solution of the homogeneous problem is zero; M is non-singular; system (19) has a unique solution.
+  [e] M_inf e1 = 0  (rigid rotation in the null space)                               identical (0)
+  [e] det M_inf = 0                                                                  identical (0)
+   M_inf, columns 2-4, 3x3 minors (kap=2, Dm=0.5, lm=2): [-31.3313951464, 7.83284878659, -1.95821219665]
+  [e] rank M_inf = 3: 1/max|3x3 minor|                                               3.192e-02 (threshold 1e+03) PASSED
+   => With all four slip lengths infinite the null space is the rigid rotation (vbar = c rbar, psibar = c); c and G are
+      determined by the ratio of the slip conductances (unique for large finite slip, undetermined in the limit).
+   Numerical: 2000 random finite sets (wall rotation), min sigma_min/sigma_max(M) = 7.527e-05 (> 0: non-singular)
+
+====================================================================================================
+Total symbolic checks: 47, differences found: 0
+   (a) 9 checks, differences: 0
+   (b) 13 checks, differences: 0
+   (c) 9 checks, differences: 0
+   (d) 8 checks, differences: 0
+   (e) 8 checks, differences: 0
+Total numerical checks: 7, above threshold: 0
+Time: 4.0 s

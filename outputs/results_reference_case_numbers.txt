@@ -1,0 +1,51 @@
+1) Limit (ii), lambda_s1 = 0: G_ii/G0 and torque reduction
+  Dm=0.5: G0=-4.071946  G_ii=-3.333333  G_ii/G0=0.8186  reduction=18.1 %
+  Dm=2.0: G0=-8.219811  G_ii=-5.333333  G_ii/G0=0.6488  reduction=35.1 %
+  Dm=5.0: G0=-16.462353  G_ii=-9.333333  G_ii/G0=0.5670  reduction=43.3 %
+
+2) Limit (i) plateaus (reference case)
+  L_q = 0.9407
+  ls2=0.0: G_i=-0.2658  G_i/G0=0.0653 (6.5 %)
+  ls2=0.05: G_i=-0.2292  G_i/G0=0.0563 (5.6 %)
+  lm=0.5: G_i(0)/G0 = 0.4220
+  lm=10.0: G_i(0)/G0 = 0.0126
+  L_q/(1+kap) = 0.314
+
+3) Apparent viscosity mu_app/mu_v = G/G_N0 (kap=2, G_N0 = -8/3)
+  no slip                           : G=-4.0719  mu_app/mu_v=1.5270
+  reference slip                    : G=-2.9304  mu_app/mu_v=1.0989
+  couple-stress-free wall           : G=-3.3333  mu_app/mu_v=1.2500
+  perfect velocity slip, ls2=0.05   : G=-0.2292  mu_app/mu_v=0.0860
+  1 + Dm/2 = 1.2500
+
+4) Small-slip coefficients (from the no-slip solution)
+  S1=14.862  S2=2.226  S1/S2=6.68
+  inner/outer: velocity 5.68, microrotation 24.6
+  G ~ -4.0719 + 14.86 ls1 + 2.23 ls2
+
+5) Wall conditions (ls2 = Dm ls1)
+  ls1=0.0: G_c/G_a-1 = 14.5 %, G_c/G_b12-1 = 22.2 %, range of v(1) = 0.00 %
+  ls1=0.1: G_c/G_a-1 = 16.1 %, G_c/G_b12-1 = 20.9 %, range of v(1) = 1.35 %
+
+6) Asymmetric slip (ls2 = 0.05 at both walls)
+  inner only: G/G0=0.7486  reduction (relative to G0) 25.1 %, (relative to Gref) 23.3 %
+  outer only: G/G0=0.9273  reduction (relative to G0) 7.3 %, (relative to Gref) 5.0 %
+  both walls: G/G0=0.7196  reduction (relative to G0) 28.0 %, (relative to Gref) 26.3 %
+  microrotation slip of the outer wall 0 -> oo (ls1=0.1, inner ls2=0): G -3.007390 -> -2.999787, change 0.25 %
+  perfect velocity slip at one wall (inner): G/G0 = 0.084
+  perfect velocity slip at one wall (outer): G/G0 = 0.112
+
+7) Curve ls2 = Dm ls1 (Dm = 0.5, 2, 5; lm = 2): largest share of microrotation-slip dissipation D_c/P, ls1 in [1e-3, 1e2]
+  Dm=0.5: max D_c/P = 0.181
+  Dm=2.0: max D_c/P = 0.182
+  Dm=5.0: max D_c/P = 0.182
+
+8) Comparison with Weng et al. (2009): read from outputs/check_numerical_weng_no_slip.txt (maximum over mu)
+  case zeta  kappa   lm      max|dv|   max|dpsi|  G(mu=0)
+  A1   0.90  1.1111  12.728  1.0e-14   3.8e-14   -22.9800
+  A1   0.80  1.2500  5.657  4.9e-15   8.0e-15   -12.3397
+  A1   0.70  1.4286  3.300  4.4e-15   6.8e-15   -9.0162
+  A2   0.90  1.1111  12.728  8.9e-15   4.6e-14   -22.3420
+  A2   0.80  1.2500  5.657  2.9e-15   1.2e-14   -11.5232
+  A2   0.70  1.4286  3.300  2.9e-15   5.1e-15   -7.9504
+  largest difference (closed form): 4.56e-14

@@ -1,0 +1,19 @@
+1) Fig. 4 example (asymmetric slip curves)
+  Fig. 4: 1212 cases; min P = 2.292e-01; min bulk = 1.977e-01; min Phi = 7.109e-03; min wall term = 3.721e-09; max |P - bulk - D_in - D_out|/P = 1.5e-09
+2) Random separate slip lengths
+  random: 20000 cases; min P = 6.752e-03; min bulk = 3.391e-06; min Phi = 1.836e-07; min wall term = 3.402e-09; max |P - bulk - D_in - D_out|/P = 3.6e-13
+3) Extreme asymmetric corners
+  corners: 768 cases; min P = 6.904e-09; min bulk = 2.317e-18; min Phi = 4.176e-19; min wall term = 0.000e+00; max |P - bulk - D_in - D_out|/P = 9.2e-09
+
+4) Dissipation shares D_in/P, D_out/P, bulk/P for the Fig. 4 example
+  ls = (0.1, 0, 0.05, 0.05): P = 3.048085, bulk/P = 0.7497, D_in/P = 0.2497, D_out/P = 0.0006
+  ls = (0, 0.1, 0.05, 0.05): P = 3.775870, bulk/P = 0.9303, D_in/P = 0.0193, D_out/P = 0.0504
+  ls = (0.1, 0.1, 0.05, 0.05): P = 2.930352, bulk/P = 0.7213, D_in/P = 0.2400, D_out/P = 0.0387
+  ls = (10, 0, 0.05, 0.05): P = 0.444064, bulk/P = 0.6673, D_in/P = 0.3321, D_out/P = 0.0006
+  ls = (0, 10, 0.05, 0.05): P = 0.958050, bulk/P = 0.5132, D_in/P = 0.0088, D_out/P = 0.4780
+  ls = (100000000.0, 0, 0.05, 0.05): P = 0.340975, bulk/P = 0.8626, D_in/P = 0.1364, D_out/P = 0.0010
+  ls = (0, 100000000.0, 0.05, 0.05): P = 0.456051, bulk/P = 0.9009, D_in/P = 0.0079, D_out/P = 0.0912
+  ls = (0.1, 0.1, 1, 0): P = 2.585046, bulk/P = 0.6891, D_in/P = 0.2757, D_out/P = 0.0353
+  ls = (0.1, 0.1, 0, 1): P = 3.001977, bulk/P = 0.7484, D_in/P = 0.2130, D_out/P = 0.0385
+
+Elapsed time 111.3 s

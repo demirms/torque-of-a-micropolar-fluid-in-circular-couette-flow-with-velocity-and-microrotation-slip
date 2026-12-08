@@ -1,0 +1,77 @@
+S1 Structural identities (row level, general r)
+  [identical (0)] T row = -(2+Dm) Z/r^2, component 1
+  [identical (0)] T row = -(2+Dm) Z/r^2, component 2
+  [identical (0)] T row = -(2+Dm) Z/r^2, component 3
+  [identical (0)] T row = -(2+Dm) Z/r^2, component 4
+  [identical (0)] V row = c0 r e1 + (a/q)B + e4/r, component 1
+  [identical (0)] V row = c0 r e1 + (a/q)B + e4/r, component 2
+  [identical (0)] V row = c0 r e1 + (a/q)B + e4/r, component 3
+  [identical (0)] V row = c0 r e1 + (a/q)B + e4/r, component 4
+  [identical (0)] psi' row = q B
+  [identical (0)] g q^2 = a (2+Dm)
+  [identical (0)] r^2 T + g r psi' = -(2+Dm) e4, component 1
+  [identical (0)] r^2 T + g r psi' = -(2+Dm) e4, component 2
+  [identical (0)] r^2 T + g r psi' = -(2+Dm) e4, component 3
+  [identical (0)] r^2 T + g r psi' = -(2+Dm) e4, component 4
+  (0.4 s)
+
+S2 Limit (i): ls1 -> oo, ls2 fixed. The first two rows of system (19) are divided by ls1 -> T(1) = T(kap) = 0
+  [identical (0)] limit system: G = -(2+Dm)C4 = G_i formula
+  [identical (0)] torque carried entirely by the couple stress (inner wall): G_i = g psi'(1)
+  [identical (0)] torque carried entirely by the couple stress (outer wall): G_i = g kap psi'(kap)
+  [identical (0)] series form: G_i = -g kap / [(1+kap) ls2 + L_q]
+  L_q = -E/(q Dl),  E = (I0a - I0b)*(-K1a + K1b*kappa) + (-I1a + I1b*kappa)*(K0a - K0b) ,  Dl = I1a*K1b - I1b*K1a
+  (4.5 s)
+
+S3 Limit (ii): ls2 -> oo, ls1 fixed. The last two rows are divided by ls2 -> psi'(1) = psi'(kap) = 0
+  [identical (0)] limit system: C2 = 0
+  [identical (0)] limit system: C3 = 0
+  [identical (0)] limit system: G = G_ii formula
+  [identical (0)] G_ii = (1+Dm/2) G_Newton(ls1 (1+Dm/2))
+  [identical (0)] psi = c0 C1 = omega/2 (antisymmetric stress vanishes)
+  [identical (0)] series form: 1/|G_ii| = (kap^2-1)/((2+Dm) kap^2) + ls1 (kap^3+1)/kap^3
+  v(1) (limit ii) = (Delta_m*lambda_s1 + kappa**3 - kappa + 2*lambda_s1)/((kappa + 1)*(Delta_m*kappa**2*lambda_s1 - Delta_m*kappa*lambda_s1 + Delta_m*lambda_s1 + 2*kappa**2*lambda_s1 + kappa**2 - 2*kappa*lambda_s1 - kappa + 2*lambda_s1))
+  psi (limit ii, constant) = (Delta_m*lambda_s1 - kappa + 2*lambda_s1)/((kappa + 1)*(Delta_m*kappa**2*lambda_s1 - Delta_m*kappa*lambda_s1 + Delta_m*lambda_s1 + 2*kappa**2*lambda_s1 + kappa**2 - 2*kappa*lambda_s1 - kappa + 2*lambda_s1))
+  (4.8 s)
+
+S4 Limit (iii): ls1 = 1/eps, ls2 = rho/eps (rows multiplied by eps and eps/rho), eps -> 0
+  det(M3): coefficient of the lowest power of eps: eps^0 -> 0
+  [identical (0)] det(M3)[eps^0] = 0 (null space of rigid rotation at eps=0)
+  [identical (0)] C4 numerator [eps^0] = 0
+  [identical (0)] C4 numerator [eps^1] = 0
+  [identical (0)] G1 = -Y1 Y2/(Y1+Y2)
+  [identical (0)] C1 numerator [eps^0] = 0
+  [identical (0)] c0 C1 -> c = Y1/(Y1+Y2)
+  [identical (0)] rho = Dm (line ls2 = Dm ls1 of Fig. 3): c = (1+lm^-2)/(1+kap^3+(1+kap) lm^-2)
+  (9.7 s)
+
+S5 Adjoint identity and sensitivities (ls1, ls2 symbolic; with the Wronskian)
+  (set up, 9.9 s)
+  [identical (0)] [M^T S adj(M) b - (2+Dm) det(M) e4]_1 = 0
+  [identical (0)] [M^T S adj(M) b - (2+Dm) det(M) e4]_2 = 0
+  [identical (0)] [M^T S adj(M) b - (2+Dm) det(M) e4]_3 = 0
+  [identical (0)] [M^T S adj(M) b - (2+Dm) det(M) e4]_4 = 0
+  Result: w = S C, M^T w = (2+Dm) e4 (adjoint solution). dC/dls = -M^-1 (dM/dls) C =>
+  dG/dls1 = w^T (dM/dls1) C = T(1)^2 + kap T(kap)^2 ;  dG/dls2 = g[psi'(1)^2 + kap psi'(kap)^2]  (all ls1, ls2)
+  (dM/dls1 rows: -T(1), +T(kap), 0, 0 ; dM/dls2: 0, 0, -psi'(1), +psi'(kap)) - by hand, algebraic.
+  (91.0 s)
+
+S6 Numerical check: symbolic formulas vs solver_wall_conditions (WallConditionSolution, chi=1, n=0), real Bessel values
+  kap    Dm     lm    ls2/ls1  |  G_i(formula)      G(solver, ls1=1e8)  relative |  G_ii(formula)     G(solver, ls2=1e8) relative
+  2.00  0.50   2.00   0.05/0.10 | -2.2921202943e-01  -2.2921204410e-01  6.4e-08 | -2.4242424242e+00  -2.4242424262e+00  8.0e-10
+        L_q = 0.9406931919
+  2.00  0.50   2.00   0.00/0.50 | -2.6576146416e-01  -2.6576148082e-01  6.3e-08 | -1.1594202899e+00  -1.1594202912e+00  1.2e-09
+        L_q = 0.9406931919
+  2.00  5.00   2.00   0.50/0.10 | -9.8680624796e-01  -9.8680626103e-01  1.3e-08 | -4.5528455285e+00  -4.5528455440e+00  3.4e-09
+        L_q = 1.0334253863
+  1.25  1.00  10.00   1.00/1.00 | -5.1731337936e-03  -5.1731407438e-03  1.3e-06 | -6.1274509804e-01  -6.1274509811e-01  1.2e-10
+        L_q = 0.1663303133
+  4.00  2.00   0.50   0.01/0.01 | -6.8132109742e+00  -6.8132109565e+00  2.6e-09 | -4.0894568690e+00  -4.0894569607e+00  2.2e-08
+        L_q = 4.6467575379
+  (iii) G1 vs 1e6*G(solver) (ls1 = 1e6, ls2 = rho*1e6):
+   kap=2, Dm=0.5, lm=2, rho=0.5: 1e6*G(solver) = -1.08974327, G1 = -1.08974359, relative 3.0e-07
+   kap=2, Dm=0.5, lm=2, rho=0.05: 1e6*G(solver) = -2.75756486, G1 = -2.75757576, relative 4.0e-06
+   kap=2, Dm=0.5, lm=2, rho=5.0: 1e6*G(solver) = -0.90922842, G1 = -0.90922865, relative 2.6e-07
+   kap=1.25, Dm=5, lm=10, rho=1.0: 1e6*G(solver) = -0.69036695, G1 = -0.69036697, relative 3.4e-08
+
+Total 35 sympy checks; all identical: True.  Time 91.1 s
