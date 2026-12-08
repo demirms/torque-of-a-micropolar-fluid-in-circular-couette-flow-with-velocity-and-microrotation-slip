@@ -27,7 +27,7 @@ python run_all.py --only fig2_torque_vs_slip fig3_torque_map_regimes
 python scripts/fig2_torque_vs_slip.py   # one script on its own, console output on screen
 ```
 
-Scripts run one after the other (one process at a time, `OPENBLAS_NUM_THREADS=1`). The order in `run_all.py` matters, because some scripts read the data or the recorded output of an earlier one (for example `fig5_two_radius_slip` before `results_identifiability_two_radii`). Heavy scripts (not in the quick list): `check_symbolic_large_lm_asymptotics` (about 8 min), `check_symbolic_variational_identity` (about 6 min), `results_identifiability_two_radii` (about 13 min) and `check_numerical_wall_dissipation_extended` (more than 20 min with one worker; option `--workers N`, default 1).
+Scripts run one after the other (one process at a time, `OPENBLAS_NUM_THREADS=1`). The order in `run_all.py` matters, because some scripts read the data or the recorded output of an earlier one (for example `fig5_two_radius_slip` before `results_identifiability_two_radii`). Heavy scripts (not in the quick list): `check_symbolic_large_lm_asymptotics` (about 8 min), `check_symbolic_variational_identity` (about 6 min), `results_identifiability_two_radii` (about 13 min) and `check_numerical_wall_dissipation_extended` (about 13 min with `--workers 3`; default one worker, more than 20 min).
 
 ## Layout
 
@@ -128,7 +128,7 @@ The run times are those of the recorded run (8 GB laptop, one process).
 | `check_numerical_bvp_closed_form.py` | Solves the field equations (13) with the slip conditions (15) by scipy solve_bvp (tolerance 1e-10) and by Chebyshev-Gauss-Lobatto collocation and compares them with the closed form; also imported as a module. | Eqs. (13), (15), (21), Sect. 3.3 (verification against two numerical solutions) | 21 s |
 | `check_numerical_bvp_four_slip_lengths.py` | solve_bvp check of the solution with four unequal slip lengths: 30 random parameter sets, torque agreement 1.1e-13. | Sect. 3.3, Eq. (21), Eqs. (22), (24), Eq. (30) | 5 s |
 | `check_numerical_bvp_wall_conditions.py` | Numerical check of the generalised wall condition (five conditions x eight parameter sets) with solve_bvp and Chebyshev collocation; also imported as a module. | Sect. 2 (family of wall conditions chi, n), Sect. 3.3 (numerical verification), Sect. 4 (comparison of wall conditions) | 8 s |
-| `check_numerical_collocation_vs_closed_form.py` | Closed form versus two numerical solutions for six independent pairs (lambda_s1, lambda_s2). | Sect. 3.3 (differences of at most 6.3e-14 for solve_bvp and 7.5e-12 for Chebyshev collocation). | 2 s |
+| `check_numerical_collocation_vs_closed_form.py` | Closed form versus two numerical solutions for six independent pairs (lambda_s1, lambda_s2). | Sect. 3.3 (differences of at most 6.3e-14 for solve_bvp and 1.8e-11 for Chebyshev collocation). | 2 s |
 | `check_numerical_limit_cases.py` | Newtonian and no-slip limits of the closed form, including the classical torque -2 kappa^2/(kappa^2-1) = -8/3. | Eq. (24), Sect. 3.1 (limiting cases) | 1 s |
 | `check_numerical_limits_and_sensitivities.py` | Numerical check of the perfect-slip limits and of the torque map; slip sensitivities (30) against central finite differences (9.3e-9). | Eqs. (22)-(24), Eq. (30), Sect. 3.3, Conclusion 1 | 7 s |
 | `check_numerical_power_balance.py` | Power balance: input power -G equals bulk plus wall dissipation (relative difference <= 1.6e-16) and the bulk dissipation is non-negative. | Eqs. (27)-(28), Sect. 3.2 | 3 s |
@@ -146,15 +146,14 @@ The run times are those of the recorded run (8 GB laptop, one process).
 
 The SHA-256 checksum of every script that produced the recorded outputs is listed in `SHA256SUMS.txt`; `sha256sum -c SHA256SUMS.txt` confirms that the scripts are unchanged.
 
-All scripts of the repository were run one at a time from the repository root, and their console output was recorded in `outputs/`. Of the 47 runnable scripts, 46 finished without error and without warnings (one script, `results_identifiability_two_radii.py`, prints four harmless `RuntimeWarning: invalid value encountered in sqrt` messages for rank-deficient cases, which yield NaN entries). Numbers in the recorded outputs agree with the numbers printed in the paper, with these exceptions, which are round-off-limited quantities:
+All scripts of the repository were run one at a time from the repository root, and their console output was recorded in `outputs/`. All 47 runnable scripts finished without error and without warnings (except that one script, `results_identifiability_two_radii.py`, prints four harmless `RuntimeWarning: invalid value encountered in sqrt` messages for rank-deficient cases, which yield NaN entries). Numbers in the recorded outputs agree with the numbers printed in the paper, with these exceptions, which are round-off-limited quantities and do not change any result:
 
-* Chebyshev collocation (N = 32) against the closed form (`check_numerical_collocation_vs_closed_form.py`): the largest difference is 1.8e-11 in this recording; the collocation matrix amplifies round-off, and the value depends on the numerical library build. The `solve_bvp` differences (6.3e-14) are reproduced exactly.
-* Closure of the power balance over the parameter scans (`check_numerical_power_balance_scans.py`): worst relative closure 2.2e-12.
-* Central-difference check of the sensitivities (30) (`check_numerical_limits_and_sensitivities.py`): largest relative difference 9.4e-09.
+* Closure of the power balance over the parameter scans (`check_numerical_power_balance_scans.py`): worst relative closure 2.2e-12 (paper: 2.0e-12).
+* Central-difference check of the sensitivities (30) (`check_numerical_limits_and_sensitivities.py`): largest relative difference 9.4e-09 (paper: 9.3e-9).
 
 The figures `figures/fig1_schematic.pdf` to `fig5_two_radius_slip.pdf` are vector-identical to the figures of the paper (same page size, same drawing paths, same text).
 
-Two scripts depend on run time or resources: the Monte Carlo part (c2) of `results_identifiability_two_radii.py` stops after a fixed time budget of 780 s, so the number of completed cases (4 of 32 in the recorded run) depends on the machine; its analytical parts do not. `check_numerical_wall_dissipation_extended.py` (one worker) did not finish within a 20-minute limit on the recording machine; an earlier run with four processes needed 8 to 12 minutes. Its output in `outputs/` is therefore incomplete; the closely related `check_numerical_wall_dissipation_sign.py` (8820 parameter sets) is complete.
+Two scripts depend on run time or resources: the Monte Carlo part (c2) of `results_identifiability_two_radii.py` stops after a fixed time budget of 780 s, so the number of completed cases (4 of 32 in the recorded run) depends on the machine; its analytical parts do not. `check_numerical_wall_dissipation_extended.py` was recorded with `--workers 3` (783 s); the results do not depend on the number of workers.
 
 ## Citation
 
